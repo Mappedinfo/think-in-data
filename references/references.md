@@ -2,7 +2,7 @@
 
 > 本文件由 `scripts/build_references.py build` 从 `sources.json` 生成，请勿手改——增删文献改 `sources.json` 后重新 build。
 > 每条的作者、年份、卷期页与 DOI 取自 Crossref / DataCite 的注册记录；HTML 注释里是 DOI 或手工条目编号。
-> 共 122 条。
+> 共 124 条。
 
 Gitelman, L. (Ed.). (2013). *Raw data is an oxymoron*. MIT Press. https://doi.org/10.7551/mitpress/9302.001.0001
 <!-- 2013-raw-data-is -->
@@ -154,6 +154,9 @@ Ioannidis, J. P. A. (2005). Why most published research findings are false. *PLo
 Jacobs, A. Z., & Wallach, H. (2021). Measurement and fairness. In *Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency* (pp. 375–385). ACM. https://doi.org/10.1145/3442188.3445901
 <!-- 10.1145/3442188.3445901 -->
 
+Jain, A., Patel, H., Nagalapatti, L., Gupta, N., Mehta, S., Guttula, S., Mujumdar, S., Afzal, S., Sharma Mittal, R., & Munigala, V. (2020). Overview and importance of data quality for machine learning tasks. In *Proceedings of the 26th ACM SIGKDD International Conference on Knowledge Discovery & Data Mining* (pp. 3561–3562). ACM. https://doi.org/10.1145/3394486.3406477
+<!-- 10.1145/3394486.3406477 -->
+
 Kaplan, J., McCandlish, S., Henighan, T., Brown, T. B., Chess, B., Child, R., Gray, S., Radford, A., Wu, J., & Amodei, D. (2020). *Scaling laws for neural language models* (arXiv:2001.08361). arXiv. https://doi.org/10.48550/arXiv.2001.08361
 <!-- 10.48550/arXiv.2001.08361 -->
 
@@ -261,6 +264,9 @@ Rajpurkar, P., Zhang, J., Lopyrev, K., & Liang, P. (2016). SQuAD: 100,000+ quest
 
 Roberts, D. R., Bahn, V., Ciuti, S., Boyce, M. S., Elith, J., Guillera‐Arroita, G., Hauenstein, S., Lahoz‐Monfort, J. J., Schröder, B., Thuiller, W., Warton, D. I., Wintle, B. A., Hartig, F., & Dormann, C. F. (2017). Cross‐validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. *Ecography*, *40*(8), 913–929. https://doi.org/10.1111/ecog.02881
 <!-- 10.1111/ecog.02881 -->
+
+Roh, Y., Heo, G., & Whang, S. E. (2021). A survey on data collection for machine learning: A big data -- AI integration perspective. *IEEE Transactions on Knowledge and Data Engineering*, *33*(4), 1328–1347. https://doi.org/10.1109/tkde.2019.2946162
+<!-- 10.1109/tkde.2019.2946162 -->
 
 Rubin, D. B. (1976). Inference and missing data. *Biometrika*, *63*(3), 581–592. https://doi.org/10.1093/biomet/63.3.581
 <!-- 10.1093/biomet/63.3.581 -->

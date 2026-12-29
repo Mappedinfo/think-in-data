@@ -12,15 +12,15 @@
 
 | 文件 | 说明 |
 |---|---|
-| `SKILL.md` | 入口：数据看世界的方式、核心概念速查、常见误区、**招牌模板「数据集七问」**、常见做法、回答流程、引用规则、路由表 |
-| `references/<主题>.md` | 12 个主题文件（见下） |
-| `references/references.md` | 参考文献表（122 条，APA 第 7 版） |
+| `SKILL.md` | 入口：数据看世界的方式、研究范式与学科地图、核心概念速查、常见误区、**招牌模板「数据集七问」**、常见做法、回答流程、引用规则、路由表 |
+| `references/<主题>.md` | 13 个主题文件（见下） |
+| `references/references.md` | 参考文献表（124 条，APA 第 7 版） |
 | `references/source-notes.md` | 要点卡：短引用 → 主张转述 → 引用边界 |
 | `references/sources.json` | 文献元数据快照（Crossref / DataCite / 官方文件与书页核对） |
 | `scripts/build_references.py` | 文献入库、生成与核对脚本 |
 
-主题文件：`data-thinking-foundations` · `dataset-construction` · `dataset-evaluation` · `data-quantity-vs-quality` ·
-`data-limitations-and-bias` · `ai-data-and-benchmarks` · `urban-data` · `geoai-data-and-china` ·
+主题文件：`research-paradigms` · `data-thinking-foundations` · `dataset-construction` · `dataset-evaluation` ·
+`data-quantity-vs-quality` · `data-limitations-and-bias` · `ai-data-and-benchmarks` · `urban-data` · `geoai-data-and-china` ·
 `research-data-reproducibility` · `complexity-network-data` · `data-ethics-and-governance` · `data-protection-by-region`
 
 ## 使用

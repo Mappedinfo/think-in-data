@@ -9682,6 +9682,256 @@
       "cite_year": "2021b",
       "year_label": "2021, June 10b",
       "cite_as": "数据安全法"
+    },
+    {
+      "id": "10.1109/tkde.2019.2946162",
+      "kind": "doi",
+      "theme": "研究范式综述",
+      "meta": {
+        "registry": "crossref",
+        "type": "journal-article",
+        "title": "A Survey on Data Collection for Machine Learning: A Big Data - AI Integration Perspective",
+        "container": "IEEE Transactions on Knowledge and Data Engineering",
+        "authors": [
+          {
+            "ORCID": "https://orcid.org/0000-0001-8110-5397",
+            "authenticated-orcid": false,
+            "given": "Yuji",
+            "family": "Roh",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-0370-2732",
+            "authenticated-orcid": false,
+            "given": "Geon",
+            "family": "Heo",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0001-6419-931X",
+            "authenticated-orcid": false,
+            "given": "Steven Euijong",
+            "family": "Whang",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "editors": [],
+        "year": 2021,
+        "volume": "33",
+        "issue": "4",
+        "page": "1328-1347",
+        "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+        "isbn": "",
+        "edition": "",
+        "doi": "10.1109/tkde.2019.2946162"
+      },
+      "note": "综述机器学习的数据收集：把数据收集拆为数据获取（data acquisition）、数据标注（labeling）与对已有数据/模型的改进，梳理各技术适用场景、数据管理视角下的取舍与研究挑战，并指出深度学习使标注数据需求更大。",
+      "caveat": "从数据管理与机器学习交叉视角写的综述，覆盖到 2019 年前后的技术；不提供统一的质量度量或法规合规条款。"
+    },
+    {
+      "id": "10.1145/3394486.3406477",
+      "kind": "doi",
+      "theme": "研究范式综述",
+      "meta": {
+        "registry": "crossref",
+        "type": "proceedings-article",
+        "title": "Overview and Importance of Data Quality for Machine Learning Tasks",
+        "container": "Proceedings of the 26th ACM SIGKDD International Conference on Knowledge Discovery & Data Mining",
+        "authors": [
+          {
+            "given": "Abhinav",
+            "family": "Jain",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "IBM Research India, New Delhi, India"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Hima",
+            "family": "Patel",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "IBM Research India, Bengaluru, India"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Lokesh",
+            "family": "Nagalapatti",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "IBM Research India, Bengaluru, India"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Nitin",
+            "family": "Gupta",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "IBM Research India, New Delhi, India"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Sameep",
+            "family": "Mehta",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "IBM Research India, Bengaluru, India"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Shanmukha",
+            "family": "Guttula",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "IBM Research India, Bengaluru, India"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Shashank",
+            "family": "Mujumdar",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "IBM Research India, New Delhi, India"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Shazia",
+            "family": "Afzal",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "IBM Research India, New Delhi, India"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Ruhi",
+            "family": "Sharma Mittal",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "IBM Research India, Bengaluru, India"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Vitobha",
+            "family": "Munigala",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "IBM Research India, Bengaluru, India"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "editors": [],
+        "year": 2020,
+        "volume": "",
+        "issue": "",
+        "page": "3561-3562",
+        "publisher": "ACM",
+        "isbn": "",
+        "edition": "",
+        "doi": "10.1145/3394486.3406477"
+      },
+      "note": "从机器学习任务角度综述数据质量：模型性能上界由数据质量决定；主张按设计好的指标评估数据质量并配套转换操作，强调使用数据集前先理解数据，否则分析不可靠、决策不可信。",
+      "caveat": "KDD 2020 教程短文（2 页），为概览性综述而非实证评估；具体质量指标与阈值需按任务设计。"
     }
   ]
 }
