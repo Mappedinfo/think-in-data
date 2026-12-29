@@ -1,166 +1,93 @@
-# 数据集的构建：从用途到数据规格，怎么造出一个可用、可查、可复用的数据集
+# Dataset construction: from purpose to data spec — how to build a usable, auditable, reusable dataset
 
-这个主题回答"怎么从零构建一个数据集"：先写什么、怎么抽样、从哪采集、怎么标注与清洗、写什么文档、
-怎么管版本与许可。用户问"我要做一个数据集该从哪开始""标注一致性怎么算""数据怎么去重和补缺""发布
-数据集要附什么"时读。评价与审计已有数据集用 `dataset-evaluation.md`。
+This topic answers “how to build a dataset from scratch”: what to write first, how to sample, where to collect from, how to annotate and clean, what documentation to write, and how to manage versions and licenses. Read it when the user asks “Where do I start if I want to build a dataset?”, “How do I compute annotation agreement?”, “How do I deduplicate and fill gaps in data?”, or “What should accompany a released dataset?” For evaluating and auditing an existing dataset use `dataset-evaluation.md`.
 
-## 核心观点
+## Core claims
 
-1. **数据集是设计出来的产品：先写用途与数据规格（data spec），再决定采什么。** Gebru et al. (2021) 的
-   Datasheets 把动机、构成、采集过程、清洗与标注、用途、分发与维护列为必须交代的项；Paullada et al.
-   (2021) 综述机器学习数据集的生命周期，指出采集、标注与文档化中的价值判断会进入模型。所以第一步不是
-   抓数据，而是写下：分析单位是什么、要测哪个构念、覆盖谁、粒度多细、标签空间多大、给谁用、不能用来
-   干什么、谁负责维护。证据强度：规范性共识（Datasheets 已成常见惯例）；没有统一验收标准。
+1. **A dataset is a designed product: write the purpose and the data spec first, then decide what to collect.** Gebru et al. (2021) require Datasheets to account for motivation, composition, the collection process, cleaning and labeling, uses, distribution, and maintenance; Paullada et al. (2021) review the lifecycle of machine-learning datasets and show that value judgments in collection, annotation, and documentation enter the model. So the first step is not to scrape data but to write down: what the unit of analysis is, which construct is being measured, whom it covers, how fine the granularity is, how large the label space is, who will use it, what it must not be used for, and who maintains it. Evidence strength: normative consensus (Datasheets have become common practice); there is no unified acceptance standard.
 
-2. **抽样框决定你能说谁；非概率样本要显式承认边界。** Groves & Lyberg (2010) 的总调查误差框架指出
-   覆盖误差、抽样误差、无回答与测量误差相互权衡；Rubin (1976) 的 MCAR / MAR / MNAR 决定缺失处理能否
-   成立；Little & Rubin (2019) 给出完整案例分析、加权、多重插补与似然的适用条件。抓取或平台数据往往
-   没有抽样框，只能算便利样本：Torralba & Efros (2011) 显示数据集有系统性采样与命名偏差，Shankar et
-   al. (2017) 显示"全球"视觉数据集里全球南方样本严重不足。证据强度：抽样统计的学界共识；偏差大小依
-   数据集而定。
+2. **The sampling frame determines whom you can speak about; non-probability samples must explicitly acknowledge their boundaries.** The total survey error framework of Groves & Lyberg (2010) shows that coverage error, sampling error, nonresponse, and measurement error trade off against one another; the MCAR / MAR / MNAR mechanisms of Rubin (1976) determine whether a missing-data treatment is valid; Little & Rubin (2019) give the conditions under which complete-case analysis, weighting, multiple imputation, and likelihood methods apply. Scraped or platform data often have no sampling frame and can only count as convenience samples: Torralba & Efros (2011) show that datasets carry systematic sampling and naming bias, and Shankar et al. (2017) show that “global” vision datasets are severely undersampled in the Global South. Evidence strength: consensus in sampling statistics; the size of the bias depends on the dataset.
 
-3. **采集渠道自带系统误差：没有中性的"抓取"。** 每个渠道有自己的来源人群与制度约束：传感器覆盖位置与
-   设备，行政记录沿用机构分类与上报口径，问卷有响应与回忆偏差，实验有样本与需求特征，众包有工人群体与
-   激励机制，模拟依赖生成模型的假设。众包便宜且快，但非专家多数投票只有在合理冗余与质量控制下才接近
-   专家，且任务限于分类、情感一类 (Snow et al., 2008)。大规模数据集的常见配方——众包标注加 WordNet
-   层级类别 (Deng et al., 2009)、
-   非图标式场景与多任务标注 (Lin et al., 2014)、从 Common Crawl 抓取再用 CLIP 过滤且只保留 URL
-   (Schuhmann et al., 2022)、记录各来源构成与去重方法 (Gao et al., 2021)、公开语料并附过滤去重工具与
-   数据文档 (Soldaini et al., 2024)——都说明渠道选择同时决定了覆盖、许可与可复现性。证据强度：案例
-   与设计经验；各数据集的偏差范围不同。
+3. **Collection channels carry systematic error: there is no neutral “scrape.”** Each channel has its own source population and institutional constraints: sensors cover locations and devices; administrative records inherit agency categories and reporting definitions; questionnaires carry response and recall bias; experiments have sample and demand characteristics; crowdsourcing has worker populations and incentive structures; simulation depends on the assumptions of the generative model. Crowdsourcing is cheap and fast, but majority voting by non-experts approaches experts only with reasonable redundancy and quality control, and the tasks are limited to the likes of classification and sentiment (Snow et al., 2008). The common recipes of large-scale datasets — crowdsourced annotation plus hierarchical WordNet categories (Deng et al., 2009), non-iconic scenes and multi-task annotation (Lin et al., 2014), crawling from Common Crawl and filtering with CLIP while keeping only URLs (Schuhmann et al., 2022), recording each source's composition and the deduplication method (Gao et al., 2021), and releasing a corpus with filtering/deduplication tools and data documentation (Soldaini et al., 2024) — all show that channel choice determines coverage, license, and reproducibility at the same time. Evidence strength: case studies and design experience; the bias range differs by dataset.
 
-4. **标注是测量：编码本、预试、培训、一致性与仲裁缺一不可；一致性高不等于正确。** Cohen (1960) 的
-   kappa 扣除随机一致后衡量两名评定者在名义类别上的一致；Hayes & Krippendorff (2007) 的 alpha 可处理
-   多名编码者、多种尺度与缺失值，并要求报告指标与抽样设计。Snow et al. (2008) 说明冗余与质检是关键。
-   Plank (2022) 主张人工标注分歧常是数据的固有属性而非噪声，唯一金标准会抹平多解性；Northcutt et al.
-   (2021) 估计常用基准测试集存在显著比例的标签错误，修正后模型排名会变。证据强度：报告一致性是共识；
-   如何对待多解性仍有争议（见"争议与前沿"）。
+4. **Annotation is measurement: codebook, pilot, training, agreement, and arbitration are all necessary; high agreement does not mean correct.** Cohen (1960) defines kappa to measure agreement between two raters on nominal categories after subtracting chance agreement; Hayes & Krippendorff (2007) propose alpha, which handles multiple coders, multiple scales, and missing values, and requires reporting the metric and the sampling design. Snow et al. (2008) show that redundancy and quality control are key. Plank (2022) argues that human annotation disagreement is often an inherent property of the data rather than noise, and that a single gold standard flattens the variation; Northcutt et al. (2021) estimate a substantial share of label errors in commonly used benchmark test sets, and correcting them changes model rankings. Evidence strength: reporting agreement is consensus; how to treat variation is still debated (see “Controversies and frontiers”).
 
-5. **清洗、去重、异常值与缺失处理、记录链接都是分析决策，要留痕、要写理由。** Batini et al. (2009) 把数据质量
-   改进看作组织层面的方法论（以数据、流程与元数据为中心的多种路径）；Rubin (1976) 与 Little & Rubin
-   (2019) 说明缺失处理依赖缺失机制假设，删除完整案例与简单插补都可能引入偏倚。Paullada et al. (2021)
-   提醒预处理规则里带着价值判断；Sambasivan et al. (2021) 的"数据级联"说明上游省略的本地情境会在下游
-   放大。链接还要防泄漏：与目标相关的代理特征、未来信息混进特征会让离线评估虚高 (Kaufman et al.,
-   2012; Kapoor & Narayanan, 2023)。证据强度：方法学共识；具体清洗规则没有统一标准。
+5. **Cleaning, deduplication, outlier and missing-data handling, and record linkage are all analytic decisions: keep an audit trail and write down the rationale.** Batini et al. (2009) treat data quality improvement as an organization-level methodology (several paths centered on data, processes, and metadata); Rubin (1976) and Little & Rubin (2019) show that missing-data handling depends on assumptions about the missingness mechanism, and that dropping complete cases or simple imputation can both introduce bias. Paullada et al. (2021) remind us that preprocessing rules carry value judgments; the “data cascades” of Sambasivan et al. (2021) show that local context omitted upstream gets amplified downstream. Linkage must also guard against leakage: proxy features correlated with the target and future information mixed into features make offline evaluation optimistic (Kaufman et al., 2012; Kapoor & Narayanan, 2023). Evidence strength: methodological consensus; there is no unified standard for specific cleaning rules.
 
-6. **数据集文档是数据产品的一部分——Datasheets、Data Statements、Data Cards、Croissant 各管一段。**
-   Gebru et al. (2021) 的 Datasheets 面向通用数据集（动机、构成、采集、清洗标注、用途、分发维护）；
-   Bender & Friedman (2018) 的 Data Statements 面向 NLP（语言变体、说话人与标注者特征、采集与标注
-   方法、用途限制）；Pushkarna et al. (2022) 的 Data Cards 用结构化模板记录来源、意图、构成、代表性、
-   公平性与使用边界；Akhtar et al. (2024) 的 Croissant 用机器可读的 schema 描述文件、特征、划分、许可
-   与来源。Vanschoren et al. (2014) 的 OpenML 早把数据集的元数据标准化以便复用与比较。模型侧的对应物是
-   模型卡 (Mitchell et al., 2019)，不要与数据文档混为一谈。证据强度：规范性提案加平台实践；采用程度与
-   内容真实性没有外部强制。
+6. **Dataset documentation is part of the data product — Datasheets, Data Statements, Data Cards, and Croissant each cover a piece.** Gebru et al. (2021) address general datasets (motivation, composition, collection, cleaning and labeling, uses, distribution and maintenance); Bender & Friedman (2018) address NLP (language variety, speaker and annotator characteristics, collection and annotation methods, use limits); Pushkarna et al. (2022) record provenance, intent, composition, representativeness, fairness, and use boundaries in a structured template; Akhtar et al. (2024) use a machine-readable schema to describe files, features, splits, licenses, and sources. Vanschoren et al. (2014) standardized dataset metadata early on with OpenML so that datasets could be reused and compared. On the model side the counterpart is the model card (Mitchell et al., 2019), which must not be confused with data documentation. Evidence strength: normative proposals plus platform practice; adoption and truthfulness of content are not externally enforced.
 
-7. **版本、快照、许可与隐私要在发布前定好，而不是事后补。** FAIR 要求持久标识符、元数据、开放许可与
-   溯源 (Wilkinson et al., 2016)；数据引用要有持久标识并关联文献 (Starr et al., 2015)。发布快照要固定
-   划分与版本号、记录变更【经验】。许可要逐源核对：抓取语料常含版权与条款问题，只存 URL 的语料会面临
-   链接失效 (Schuhmann et al., 2022)；个人数据受个人信息与数据安全法律约束 (个人信息保护法, 2021;
-   数据安全法, 2021)，要满足告知同意与最小必要；去标识化不等于匿名化，轨迹数据用少数时空点就能重识别
-   (de Montjoye et al., 2013)，需要差分隐私等可证明机制 (Dwork & Roth, 2014)。证据强度：法规义务与
-   领域共识；许可合规依来源与法域而定。
+7. **Versions, snapshots, licenses, and privacy must be settled before release, not patched afterwards.** FAIR requires persistent identifiers, metadata, open licenses, and provenance (Wilkinson et al., 2016); data citations need persistent identifiers tied to the literature (Starr et al., 2015). A released snapshot should fix the splits and version number and record changes [Experience]. Licenses must be checked source by source: scraped corpora often carry copyright and terms-of-service problems, and URL-only corpora face link rot (Schuhmann et al., 2022); personal data are bound by the Personal Information Protection Law (PIPL, 2021) and the Data Security Law (DSL, 2021) and must meet notice-and-consent and data-minimization requirements; de-identification is not anonymization, and trajectory data can be re-identified from a few spatiotemporal points (de Montjoye et al., 2013), requiring provable mechanisms such as differential privacy (Dwork & Roth, 2014). Evidence strength: legal obligations and domain consensus; license compliance depends on the source and jurisdiction.
 
-8. **预防数据级联：把数据工作当第一等公民，在目标情境里做试点与验收。** Sambasivan et al. (2021) 访谈
-   高风险 AI 团队发现，上游采集、标注与本地情境缺失会在下游复合放大，根源常是数据工作被系统性低估；
-   Paullada et al. (2021) 说明数据责任会进入模型并被"有用即真理"式地正当化。做法：在目标场景做小规模
-   试点、让本地数据与领域专家参与定义和标注、建立从标签回溯到来源的链条、把"数据集验收"写进项目
-   里程碑【经验】。证据强度：质性研究、样本有限，不能量化失败率；方向性结论可推广。
+8. **Prevent data cascades: treat data work as a first-class citizen, and pilot and accept in the target context.** Sambasivan et al. (2021) interview high-stakes AI teams and find that gaps in upstream collection, annotation, and local context compound downstream, with the root cause often being systematic underestimation of data work; Paullada et al. (2021) show that data responsibilities enter the model and get justified in a “useful = true” fashion. Practice: run a small pilot in the target setting, involve local data and domain experts in defining and annotating, build a chain from labels back to sources, and write “dataset acceptance” into project milestones [Experience]. Evidence strength: qualitative research with a limited sample, cannot quantify failure rates; the directional conclusions generalize.
 
-## 给建议时怎么用
+## How to use this when giving advice
 
-**用户要"从零构建一个数据集"：按七步走**
-1. 用途句 + 数据规格：分析单位、构念、覆盖、粒度、标签空间、许可与隐私要求 (Gebru et al., 2021;
-   Paullada et al., 2021)。
-2. 定总体、抽样框与抽样设计；概率抽样写清各层样本量，非概率样本写清"不代表谁" (Groves & Lyberg,
-   2010)。
-3. 选渠道并记录来源、时间、条款与许可；抓取要存快照与来源字段，众包要设计冗余与质检 (Snow et al.,
-   2008)。
-4. 写编码本 → 小规模预试 → 修订 → 培训标注者 → 多标注者独立标注 → 报告一致性与抽样设计 → 仲裁
-   (Cohen, 1960; Hayes & Krippendorff, 2007)。
-5. 清洗、去重、异常值处理、缺失处理、标准化与链接：每条规则写明理由与影响范围；缺失先判断机制
-   (Rubin, 1976; Little & Rubin, 2019)。
-6. 写文档：通用数据集用 Datasheets，NLP 加 Data Statements，组织内用 Data Cards，机器可读元数据用
-   Croissant (Gebru et al., 2021; Bender & Friedman, 2018; Pushkarna et al., 2022; Akhtar et al., 2024)。
-7. 试点与验收 → 固定版本快照、分配持久标识符与 DOI → 发布文档、许可与变更记录 (Wilkinson et al.,
-   2016; Starr et al., 2015)。
+**The user wants to “build a dataset from scratch”: follow seven steps**
+1. Purpose statement + data spec: unit of analysis, construct, coverage, granularity, label space, license, and privacy requirements (Gebru et al., 2021; Paullada et al., 2021).
+2. Define the population, sampling frame, and sampling design; for probability sampling, state the sample size in each stratum; for non-probability samples, state “whom it does not represent” (Groves & Lyberg, 2010).
+3. Choose channels and record sources, dates, terms, and licenses; for scraping, keep snapshots and provenance fields; for crowdsourcing, design redundancy and quality control (Snow et al., 2008).
+4. Write the codebook → small-scale pilot → revise → train annotators → independent multi-annotator labeling → report agreement and sampling design → arbitration (Cohen, 1960; Hayes & Krippendorff, 2007).
+5. Cleaning, deduplication, outlier handling, missing-data handling, standardization, and linkage: state the rationale and scope of effect for each rule; identify the missingness mechanism first (Rubin, 1976; Little & Rubin, 2019).
+6. Write documentation: Datasheets for general datasets, Data Statements in addition for NLP, Data Cards inside organizations, Croissant for machine-readable metadata (Gebru et al., 2021; Bender & Friedman, 2018; Pushkarna et al., 2022; Akhtar et al., 2024).
+7. Pilot and acceptance → fix the version snapshot, assign a persistent identifier and DOI → release documentation, license, and changelog (Wilkinson et al., 2016; Starr et al., 2015).
 
-**标注设计：一致性怎么算、怎么报**
-- 两名标注者、名义类别、无缺失 → kappa 可用 (Cohen, 1960)；多名标注者、多尺度或有缺失 → 用
-  Krippendorff's alpha，并报告置信区间与抽样方案 (Hayes & Krippendorff, 2007)。
-- 先预试再定稿编码本；一致性低先回头查定义与培训，而不是直接改标签【经验】。
-- 把"一致"与"正确"分开说：一致性只说明彼此一致；构念效度另做检查 (Cronbach & Meehl, 1955)。
-- 允许合理多解的任务（情感、讽喻、可接受性判断），保留标注分布或说明仲裁规则，而不是只留一个多数票
-  (Plank, 2022)【经验】。
+**Annotation design: how to compute and report agreement**
+- Two annotators, nominal categories, no missing data → kappa works (Cohen, 1960); multiple annotators, multiple scales, or missing data → use Krippendorff's alpha, and report confidence intervals and the sampling scheme (Hayes & Krippendorff, 2007).
+- Pilot before finalizing the codebook; if agreement is low, check definitions and training first rather than changing labels directly [Experience].
+- Keep “agreement” and “correctness” separate: agreement shows only that raters agree with each other; construct validity is checked separately (Cronbach & Meehl, 1955).
+- For tasks that legitimately allow multiple answers (sentiment, sarcasm, acceptability judgments), retain the annotation distribution or state the arbitration rule, rather than keeping only a majority vote (Plank, 2022) [Experience].
 
-**众包标注**
-- 用冗余（多人标注同一题）、金题与工人筛选做质检；多数投票在分类、情感等任务上可接近专家，但别外推到
-  需要专业判断的任务 (Snow et al., 2008)。
-- 记录标注者特征与招募、激励方式；这些直接决定偏差方向 (Bender & Friedman, 2018)。
+**Crowdsourced annotation**
+- Use redundancy (several workers label the same item), gold items, and worker screening for quality control; majority voting can approach experts on tasks such as classification and sentiment, but do not extrapolate to tasks that require expert judgment (Snow et al., 2008).
+- Record annotator characteristics, recruitment, and incentives; these directly determine the direction of bias (Bender & Friedman, 2018).
 
-**抓取 / 语料型数据集**
-- 记录抓取时间、来源清单、robots 与平台条款、去重与过滤规则；保留可复现的构建脚本 (Schuhmann et al.,
-  2022; Soldaini et al., 2024)。
-- 只存 URL 的数据集要预期链接失效与内容变动，发布时同时给出哈希或快照【经验】。
-- 过滤阈值（如按模型分数筛选）是设计选择，会改变数据分布，需写进文档 (Schuhmann et al., 2022)。
+**Scraped / corpus-type datasets**
+- Record crawl time, source list, robots and platform terms, deduplication and filtering rules; keep reproducible build scripts (Schuhmann et al., 2022; Soldaini et al., 2024).
+- URL-only datasets should expect link rot and content drift; release hashes or snapshots alongside [Experience].
+- Filtering thresholds (e.g., selecting by model score) are design choices that change the data distribution and must be documented (Schuhmann et al., 2022).
 
-**清洗、去重与缺失**
-- 缺失先判断机制；MAR 下可用多重插补或似然，MNAR 要做敏感性分析 (Rubin, 1976; Little & Rubin, 2019)。
-- 去重跨划分同样要查：重复样本进训练与测试两侧就是泄漏 (Kaufman et al., 2012; Kapoor & Narayanan,
-  2023)。
-- 保留原始字段与清洗日志，让每一步可回溯【经验】。
+**Cleaning, deduplication, and missing data**
+- Identify the missingness mechanism first; under MAR, multiple imputation or likelihood methods work; under MNAR, run sensitivity analyses (Rubin, 1976; Little & Rubin, 2019).
+- Check for duplicates across splits too: duplicates on both the training and test side are leakage (Kaufman et al., 2012; Kapoor & Narayanan, 2023).
+- Keep the original fields and a cleaning log so that every step is traceable [Experience].
 
-**中国语境下构建数据集的额外检查**
-- 含个人信息的：明确合法性基础、告知同意与最小必要 (个人信息保护法, 2021)；重要数据与分类分级看
-  数据安全法 (2021)。
-- 含地图或地理要素的：按标准版图完整表示中国疆域，公开使用走审图号或送审 (国务院, 2015; 自然资源部,
-  2023)，涉密地理信息依测绘法处理 (全国人大常委会, 2017)。
+**Extra checks for building datasets in the Chinese context**
+- Containing personal information: specify the legal basis, notice-and-consent, and data minimization (PIPL, 2021); for important data and classification/grading see DSL (2021).
+- Containing maps or geographic features: represent China's territory in full according to the standard map, and for public use obtain a map approval number or submit for review under the Regulations on Map Administration (State Council, 2015) and the Specifications for Content Representation on Public Maps (MNR, 2023); classified geographic information is handled under the Surveying and Mapping Law (NPCSC, 2017).
 
-## 常见误区
+## Common misconceptions
 
-| 常见说法 | 学科内怎么看 | 依据 |
+| Common claim | How the field sees it | Basis |
 |---|---|---|
-| 先抓数据，用途和规格以后再说 | 用途与规格决定采什么、怎么标、怎么评；价值判断会进入模型 | (Gebru et al., 2021; Paullada et al., 2021) |
-| 数据量够大就能代表总体 | 没有抽样框的抓取只是便利样本；覆盖与无回答决定代表性 | (Groves & Lyberg, 2010; Torralba & Efros, 2011) |
-| 众包便宜，质量肯定不行；或众包万能 | 分类任务上冗余加质检可接近专家；专业判断不行 | (Snow et al., 2008) |
-| 一致性高就说明标对了 | 一致性只说明一致，不说明正确；效度要另做检查 | (Cohen, 1960; Hayes & Krippendorff, 2007; Cronbach & Meehl, 1955) |
-| 标注分歧是噪声，取多数票就行 | 多解性可能是数据固有属性；唯一金标准会抹平它 | (Plank, 2022) |
-| 清洗是杂务，不影响结论 | 缺失机制、预处理与去重规则都会改变结果 | (Rubin, 1976; Little & Rubin, 2019; Paullada et al., 2021) |
-| 去标识化后就能公开共享 | 轨迹数据高度独特，粗化与哈希挡不住重识别 | (de Montjoye et al., 2013) |
-| 文档是给审稿人看的附属品 | 文档是数据产品的一部分，决定复用与误用 | (Gebru et al., 2021; Pushkarna et al., 2022) |
-| 版本和许可发布后再补 | 许可要逐源核对；快照与持久标识是引用与复用的前提 | (Wilkinson et al., 2016; Starr et al., 2015) |
-| 模型效果差是模型问题 | 很多失败来自上游数据；数据工作被低估会复合成数据级联 | (Sambasivan et al., 2021) |
+| Scrape the data first; purpose and spec can come later | Purpose and spec determine what to collect, how to label, and how to evaluate; value judgments enter the model | (Gebru et al., 2021; Paullada et al., 2021) |
+| A large enough dataset represents the population | Scraping without a sampling frame is only a convenience sample; coverage and nonresponse determine representativeness | (Groves & Lyberg, 2010; Torralba & Efros, 2011) |
+| Crowdsourcing is cheap and surely bad; or crowdsourcing is a panacea | With redundancy and quality control it can approach experts on classification tasks; not for expert judgment | (Snow et al., 2008) |
+| High agreement means the labels are right | Agreement shows agreement only, not correctness; validity is checked separately | (Cohen, 1960; Hayes & Krippendorff, 2007; Cronbach & Meehl, 1955) |
+| Annotation disagreement is noise; majority vote will do | Variation may be an inherent property of the data; a single gold standard flattens it | (Plank, 2022) |
+| Cleaning is chores that do not affect conclusions | Missingness mechanisms, preprocessing, and deduplication rules all change results | (Rubin, 1976; Little & Rubin, 2019; Paullada et al., 2021) |
+| De-identified data can be shared publicly | Trajectory data are highly unique; coarsening and hashing cannot stop re-identification | (de Montjoye et al., 2013) |
+| Documentation is an appendix for reviewers | Documentation is part of the data product and determines reuse and misuse | (Gebru et al., 2021; Pushkarna et al., 2022) |
+| Versions and licenses can be patched after release | Licenses must be checked source by source; snapshots and persistent identifiers are prerequisites for citation and reuse | (Wilkinson et al., 2016; Starr et al., 2015) |
+| Poor model performance is a model problem | Many failures come from upstream data; underestimated data work compounds into data cascades | (Sambasivan et al., 2021) |
 
-## 争议与前沿
+## Controversies and frontiers
 
-- **一致性指标选哪个。** kappa 只适用于两名评定者与名义尺度、对类别不平衡敏感 (Cohen, 1960)；alpha
-  支持多名编码者、多尺度与缺失并报告置信区间 (Hayes & Krippendorff, 2007)。两派并非对立，但"该报什么
-  指标、怎么抽样"仍无统一法规【经验】。
-- **"金标准"假设是否成立。** Plank (2022) 主张把标注分布当作要建模的对象，而不是噪声；传统做法仍以
-  唯一标签与一致性阈值验收。这是近年才升温的争论，证据以立场与综述为主。
-- **文档标准之争。** Datasheets、Data Statements、Data Cards、Croissant 互补：前几者面向人读叙述，后者
-  面向机器可读元数据 (Gebru et al., 2021; Bender & Friedman, 2018; Pushkarna et al., 2022; Akhtar et
-  al., 2024)。采用率在上升，但内容真实性依赖填写者，尚无外部审计标准。
-- **规模与筛选的投入分配。** DataComp 在固定计算预算下比较数据筛选策略，显示质量与筛选对下游性能影响
-  巨大 (Gadre et al., 2023)，但结论针对图文对比学习；语言数据与其他模态是否同样成立仍需证据（初步）。
-- **合成与模拟数据**作为采集渠道：可以补稀有情形、保护隐私，但没有统一质量评估标准；本文不展开，见
-  `ai-data-and-benchmarks.md` 与 `data-quantity-vs-quality.md`。
+- **Which agreement metric to choose.** Kappa applies only to two raters and a nominal scale, and is sensitive to class imbalance (Cohen, 1960); alpha supports multiple coders, multiple scales, and missing data, and reports confidence intervals (Hayes & Krippendorff, 2007). The two camps are not opposed, but there is still no unified rule for “which metric to report and how to sample” [Experience].
+- **Does the “gold standard” assumption hold?** Plank (2022) argues for treating the annotation distribution as the object to be modeled rather than as noise; traditional practice still accepts a single label plus an agreement threshold. The debate has heated up only in recent years, and the evidence is mostly position papers and reviews.
+- **Documentation standards.** Datasheets, Data Statements, Data Cards, and Croissant are complementary: the first few are human-readable narratives, the last is machine-readable metadata (Gebru et al., 2021; Bender & Friedman, 2018; Pushkarna et al., 2022; Akhtar et al., 2024). Adoption is rising, but truthfulness depends on the person filling them in, and there is no external audit standard.
+- **Allocating effort between scale and filtering.** DataComp compares data-filtering strategies under a fixed compute budget and shows that quality and filtering strongly affect downstream performance (Gadre et al., 2023), but the conclusion is specific to image-text contrastive learning; whether it holds for language data and other modalities still needs evidence (preliminary).
+- **Synthetic and simulated data** as a collection channel: can fill in rare cases and protect privacy, but there is no unified quality-assessment standard; this document does not expand on it — see `ai-data-and-benchmarks.md` and `data-quantity-vs-quality.md`.
 
-## 引用边界
+## Citation boundaries
 
-- Snow et al. (2008) 的任务以分类、情感为主，依赖众包平台与当时的任务设计，不能推广到需要专业判断
-  的标注。
-- Cohen (1960) 仅适用两名评定者与名义尺度；高 kappa 只说明一致，不等于标注正确或有效。
-- Hayes & Krippendorff (2007) 的指标选择与抽样会影响结果；高信度不说明内容效度。
-- Gebru et al. (2021) 是文档模板与流程主张，不保证所填内容真实完整；CACM 版与 arXiv 2018 版细节略有
-  差异。Mitchell et al. (2019) 针对模型而非数据集本身，性能指标依赖报告者选择的评测集与划分。
-- Bender & Friedman (2018) 主要是规范性提案，实施效果取决于作者是否如实填写。
-- Akhtar et al. (2024) 是 arXiv 预印本，格式普及与工具生态仍在发展中；Vanschoren et al. (2014) 的平台
-  以经典机器学习任务为主。
-- Paullada et al. (2021) 是综述，覆盖以计算机视觉与 NLP 为主，不提供统一的量化评估指标。
-- Sambasivan et al. (2021) 是质性研究、样本有限，不能量化某类系统的失败率。
-- Schuhmann et al. (2022) 的数据只含 URL，未逐条人工审核，存在链接失效、安全过滤与版权问题；Deng et
-  al. (2009) 的类别体系与图片来源、Lin et al. (2014) 的类别覆盖，都带有当时的选择偏差。
-- de Montjoye et al. (2013) 基于单一国家的手机数据，"四个时空点"的结论依赖时空分辨率；Dwork & Roth
-  (2014) 不给出位置数据特有的处理方法。
-- 个人信息保护法 (2021)、数据安全法 (2021)、测绘法、地图管理条例与公开地图内容表示规范均为概览性
-  转述，具体适用以官方最新文本为准。
+- The tasks in Snow et al. (2008) are mainly classification and sentiment, depend on the crowdsourcing platform and task design of the time, and do not generalize to annotation requiring expert judgment.
+- Cohen (1960) applies only to two raters and a nominal scale; high kappa shows agreement only, not that labels are correct or valid.
+- In Hayes & Krippendorff (2007), metric choice and sampling affect the result; high reliability does not show content validity.
+- Gebru et al. (2021) is a documentation template and process proposal, and does not guarantee that the content is truthful or complete; the CACM version and the arXiv 2018 version differ slightly in detail. Mitchell et al. (2019) target models rather than datasets themselves, and the performance metrics depend on the evaluation set and split chosen by the reporter.
+- Bender & Friedman (2018) is mainly a normative proposal; its effect depends on whether authors fill it in honestly.
+- Akhtar et al. (2024) is an arXiv preprint, and adoption of the format and the tool ecosystem are still developing; the Vanschoren et al. (2014) platform focuses on classic machine-learning tasks.
+- Paullada et al. (2021) is a review, mostly covering computer vision and NLP, and provides no unified quantitative evaluation metrics.
+- Sambasivan et al. (2021) is qualitative research with a limited sample; it cannot quantify the failure rate of any system type.
+- The data in Schuhmann et al. (2022) contain URLs only and were not manually reviewed item by item; there are link-rot, safety-filtering, and copyright issues. The category system and image sources of Deng et al. (2009), and the category coverage of Lin et al. (2014), both carry the selection bias of their time.
+- de Montjoye et al. (2013) is based on mobile phone data from a single country, and the “four spatiotemporal points” conclusion depends on spatiotemporal resolution; Dwork & Roth (2014) do not give handling methods specific to location data.
+- The Personal Information Protection Law (PIPL, 2021), the Data Security Law (DSL, 2021), the Surveying and Mapping Law, the Regulations on Map Administration, and the Specifications for Content Representation on Public Maps are all summarized at the overview level; for specific application follow the latest official text.

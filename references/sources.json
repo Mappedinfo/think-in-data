@@ -31,7 +31,9 @@
       "caveat": "以科学史、信息史与档案史的案例为主的概念性文集，不提供量化方法或可操作的评估指标。",
       "cite_year": "2013",
       "year_label": "2013",
-      "cite_as": "Gitelman"
+      "cite_as": "Gitelman",
+      "note_en": "'Raw data' is not a naturally occurring neutral fact but is produced within particular institutions, technologies, and conventions: each step of collection, curation, annotation, and presentation involves choices and interpretation, so one must ask where data come from and whom they are made for.",
+      "caveat_en": "A conceptual edited volume drawing mainly on cases from the history of science, information, and archives; it offers no quantitative methods or operational evaluation metrics."
     },
     {
       "id": "10.4135/9781473909472",
@@ -72,7 +74,9 @@
       "year_label": "2014a",
       "override": {
         "title": "The data revolution: Big data, open data, data infrastructures and their consequences"
-      }
+      },
+      "note_en": "The data revolution is made up of three forces—big data, open data, and data infrastructures; data are not a neutral resource but a product shaped by platforms, institutions, and policies, and must be re-examined through epistemological, political-economic, and ethical lenses.",
+      "caveat_en": "A conceptual monograph, not an empirical study; written in 2014, so questions about generative-AI training data require later literature."
     },
     {
       "id": "10.7551/mitpress/9963.001.0001",
@@ -110,7 +114,9 @@
       "note": "通过考察科学实践指出，“大数据”“小数据”与“没有数据”是同一知识基础的不同面向：数据的价值取决于可持续的数据管理与社群实践，而不是规模本身；主张把研究数据当作基础设施来治理。",
       "caveat": "基于 2010 年代中期的科研数据实践，偏信息学与科学社会学；不涉及生成式模型训练数据。",
       "cite_year": "2015",
-      "year_label": "2015"
+      "year_label": "2015",
+      "note_en": "Examining scientific practice, the book argues that 'big data,' 'small data,' and 'no data' are different facets of the same knowledge infrastructure: the value of data depends on sustainable data management and community practices rather than scale itself, and research data should be governed as infrastructure.",
+      "caveat_en": "Based on research-data practices of the mid-2010s, with an informatics and sociology-of-science orientation; it does not address training data for generative models."
     },
     {
       "id": "drucker-2011-humanities-approaches",
@@ -142,7 +148,9 @@
       "note": "批评“数据可视化就是把数据忠实地翻译成图形”的朴素观，提出“capta”等概念：图表是对数据的解释性再表达而非镜像，比例、分层与时间性等设计选择会构造读者对数据的理解。",
       "caveat": "理论性/方法性论文，不提供实证评估或具体统计规范；要点据摘要与通识，未核全文。",
       "cite_year": "2011",
-      "year_label": "2011"
+      "year_label": "2011",
+      "note_en": "Criticizes the naive view that data visualization faithfully translates data into graphics and proposes concepts such as 'capta': charts are interpretive re-presentations rather than mirrors of data, and design choices about scale, layering, and temporality construct how readers understand the data.",
+      "caveat_en": "A theoretical/methodological essay that offers no empirical evaluation or specific statistical conventions; the summary relies on the abstract and general knowledge, not a full-text check."
     },
     {
       "id": "10.1126/science.103.2684.677",
@@ -184,7 +192,9 @@
       "note": "把测量分为定类、定序、定距、定比四种标度，并指出不同标度允许的运算与统计量不同：先问测量尺度，才能判断什么统计有意义。",
       "caveat": "四种标度的划分后来受到批评（如心理物理学与统计教育中的争议），不能机械套用；短文，不涉及现代测量模型。",
       "cite_year": "1946",
-      "year_label": "1946"
+      "year_label": "1946",
+      "note_en": "Distinguishes four scales of measurement—nominal, ordinal, interval, and ratio—and notes that each permits different operations and statistics: one must first ask what scale a measure uses before deciding which statistics are meaningful.",
+      "caveat_en": "The four-scale taxonomy has since been criticized (e.g., in psychophysics and statistics education) and should not be applied mechanically; a short paper that does not address modern measurement models."
     },
     {
       "id": "10.1037/h0040957",
@@ -237,7 +247,9 @@
       "year_label": "1955",
       "override": {
         "title": "Construct validity in psychological tests"
-      }
+      },
+      "note_en": "Introduces construct validity: whether a measure is valid depends on whether it coheres with theoretical constructs and predicted relations in a 'nomological network'; high reliability does not equal validity, and sharing a variable name does not mean measuring the same thing.",
+      "caveat_en": "A classic framework for psychological tests that does not address machine-learning benchmarks or large-scale datasets; it is a conceptual basis, not an operational manual."
     },
     {
       "id": "10.1080/10618600.2017.1384734",
@@ -279,7 +291,9 @@
       "note": "把“数据科学”追溯为统计学、计算与数据分析的结合：区分大数据科学的若干“学派”与传统统计学的严谨推断，核心主张是数据科学要成为科学，需要可复现、可检验的方法论而不只是工具。",
       "caveat": "立场性综述，不是技术方法论文；不评估具体统计方法的优劣。",
       "cite_year": "2017",
-      "year_label": "2017"
+      "year_label": "2017",
+      "note_en": "Traces 'data science' to the confluence of statistics, computing, and data analysis: it distinguishes several 'schools' of big-data science from the rigorous inference of traditional statistics, arguing that for data science to be a science it needs reproducible, testable methodology, not just tools.",
+      "caveat_en": "A position-oriented review rather than a technical methods paper; it does not evaluate the merits of specific statistical methods."
     },
     {
       "id": "10.7208/chicago/9780226416502.001.0001",
@@ -317,7 +331,9 @@
       "note": "以生物学为例论证“以数据为中心”的科学中，数据是开放、可重用的对象：数据的意义不能脱离采集、标注、打包与流通的基础设施及使用社群；哲学上应把数据视为可操作的资源而非孤立事实。",
       "caveat": "案例集中在生物学与模式生物数据库；不涉及商业数据或中文语境。",
       "cite_year": "2016",
-      "year_label": "2016"
+      "year_label": "2016",
+      "note_en": "Using biology as its case, argues that in data-centric science data are open, reusable objects whose meaning cannot be separated from the infrastructures and user communities of collection, annotation, packaging, and circulation; philosophically, data should be treated as actionable resources rather than isolated facts.",
+      "caveat_en": "Cases focus on biology and model-organism databases; it does not cover commercial data or Chinese-language contexts."
     },
     {
       "id": "mayer-schonberger-2013-big",
@@ -353,7 +369,9 @@
       "note": "大众化地提出大数据带来的三个转变：从样本到全量（N=all）、从追求精确到接受混杂、从寻找因果到寻找相关；主张数据化（datafication）与相关性足以指导决策。",
       "caveat": "面向商业与公众的论点式著作，其中“N=all”与“相关即够”后来被大量统计与社会科学文献批评，不可当作方法论依据。",
       "cite_year": "2013",
-      "year_label": "2013"
+      "year_label": "2013",
+      "note_en": "Popularly presents three shifts brought by big data: from samples to the full population (N=all), from exactness to messiness, and from causal explanation to correlation; it argues that datafication and correlation suffice to guide decisions.",
+      "caveat_en": "An argument-driven book for business and general readers; its claims that N=all and that correlation is enough have since been criticized by much statistical and social-science work and should not be treated as a methodological basis."
     },
     {
       "id": "10.1214/aoms/1177704711",
@@ -391,7 +409,9 @@
       "note": "主张“数据分析”应被当作一门独立科学：它关心的是从数据中提取结论的整个过程（探索、绘图、检验与迭代），而不只是把统计当作正式概率推断；为后来的探索性数据分析（EDA）与数据科学铺路。",
       "caveat": "展望性/方法论文，未提供可操作的数据质量评估框架。",
       "cite_year": "1962",
-      "year_label": "1962"
+      "year_label": "1962",
+      "note_en": "Argues that 'data analysis' should be treated as an independent science concerned with the whole process of drawing conclusions from data (exploration, graphing, testing, and iteration), not merely statistics as formal probabilistic inference; it laid groundwork for later exploratory data analysis (EDA) and data science.",
+      "caveat_en": "A prospective/methodological essay that provides no operational data-quality assessment framework."
     },
     {
       "id": "10.1145/3458723",
@@ -561,7 +581,9 @@
             "given": "Kate"
           }
         ]
-      }
+      },
+      "note_en": "Borrowing the software-engineering idea of datasheets, proposes documenting a dataset's motivation, composition, collection process, cleaning and labeling, uses, distribution, and maintenance; it argues that dataset documentation should be released with the dataset as part of the data product.",
+      "caveat_en": "Proposes documentation templates and process expectations but does not guarantee that the content entered is truthful or complete; the CACM version and the 2018 arXiv version differ slightly in detail."
     },
     {
       "id": "10.1162/tacl_a_00041",
@@ -619,7 +641,9 @@
       "note": "面向 NLP 提出“数据声明”（data statements）：记录语言变体、说话人与标注者特征、采集与标注方法、用途限制等，让数据集偏差可追溯、可比较，并让使用者知道数据能代表谁。",
       "caveat": "主要是规范性提案，未提供质量评分方法；实施效果取决于作者是否如实填写。",
       "cite_year": "2018",
-      "year_label": "2018"
+      "year_label": "2018",
+      "note_en": "Proposes 'data statements' for NLP that record language variety, speaker and annotator characteristics, collection and annotation methods, and usage constraints, so that dataset bias can be traced and compared and users know whom the data represent.",
+      "caveat_en": "Primarily a normative proposal without a quality-scoring method; its effectiveness depends on authors completing it faithfully."
     },
     {
       "id": "10.1145/3287560.3287596",
@@ -753,7 +777,9 @@
       "note": "提出“模型卡”（model cards）：为模型记录用途、按子群分层的性能、适用与不适用场景、局限与伦理考量；主张模型报告应像产品说明一样标准化、透明。",
       "caveat": "针对模型而非数据集本身；性能指标依赖报告者选择的评测集与划分。",
       "cite_year": "2019",
-      "year_label": "2019"
+      "year_label": "2019",
+      "note_en": "Proposes 'model cards' that document a model's intended use, performance disaggregated by subgroup, applicable and inapplicable settings, limitations, and ethical considerations; it argues that model reporting should be standardized and transparent like product documentation.",
+      "caveat_en": "Focuses on models rather than datasets themselves; performance figures depend on the evaluation sets and splits chosen by the reporter."
     },
     {
       "id": "10.3115/1613715.1613751",
@@ -832,7 +858,9 @@
         "title": "Cheap and fast—but is it good? Evaluating non-expert annotations for natural language tasks",
         "container": "Proceedings of the 2008 Conference on Empirical Methods in Natural Language Processing",
         "page": "254-263"
-      }
+      },
+      "note_en": "Experiments with non-expert annotation on Mechanical Turk show that, for several large-scale NLP tasks, majority voting among non-experts can approach expert annotation quality, provided there is reasonable redundancy and quality control, at far lower cost.",
+      "caveat_en": "Tasks are mainly classification, sentiment, and similar; findings depend on the crowdsourcing platform and task designs of the time and do not generalize to annotation requiring professional judgment."
     },
     {
       "id": "10.1177/001316446002000104",
@@ -874,7 +902,9 @@
       "note": "提出 Cohen's kappa：在扣除随机一致之后衡量两名评定者在名义类别上的一致程度，使“标注一致性”有了可比较的基准。",
       "caveat": "仅适用于两名评定者与名义尺度；对类别不平衡敏感，且高 kappa 只说明一致，不等于标注正确或有效。",
       "cite_year": "1960",
-      "year_label": "1960"
+      "year_label": "1960",
+      "note_en": "Introduces Cohen's kappa, which measures agreement between two raters on nominal categories after correcting for chance, giving 'inter-annotator agreement' a comparable baseline.",
+      "caveat_en": "Applies only to two raters and nominal scales; it is sensitive to class imbalance, and high kappa indicates agreement only, not that annotations are correct or valid."
     },
     {
       "id": "10.1080/19312450709336664",
@@ -924,7 +954,9 @@
       "note": "介绍并用示例说明 Krippendorff's alpha 作为标准化信度指标：可处理多名编码者、多种测量尺度与缺失值，并报告置信区间；主张研究报告编码信度应交代指标与抽样设计。",
       "caveat": "指标选择与抽样方式会影响结果；高信度只说明一致性，不说明内容效度。",
       "cite_year": "2007",
-      "year_label": "2007"
+      "year_label": "2007",
+      "note_en": "Introduces and illustrates Krippendorff's alpha as a standardized reliability statistic that handles multiple coders, multiple measurement scales, and missing values and reports confidence intervals; it argues that studies should state the reliability index and sampling design.",
+      "caveat_en": "The choice of index and sampling scheme affect results; high reliability indicates consistency only, not content validity."
     },
     {
       "id": "10.1145/3411764.3445518",
@@ -1046,7 +1078,9 @@
       "note": "基于对高风险 AI 项目（如印度、非洲的健康与农业应用）的访谈提出“数据级联”：上游的数据采集、标注与本地情境缺失会在下游复合放大，损害模型性能与信任；根源常是数据工作被系统性低估。",
       "caveat": "质性研究、样本有限，不能量化某类系统的失败率；结论针对高收入与低收入地区的高风险 AI 团队。",
       "cite_year": "2021",
-      "year_label": "2021"
+      "year_label": "2021",
+      "note_en": "Drawing on interviews about high-stakes AI projects (such as health and agriculture applications in India and Africa), identifies 'data cascades': upstream data collection, annotation, and missing local context compound downstream, harming model performance and trust; a common root cause is systematic undervaluation of data work.",
+      "caveat_en": "A qualitative study with a limited sample that cannot quantify failure rates for a class of systems; findings concern high-stakes AI teams in high- and low-income regions."
     },
     {
       "id": "10.48550/arXiv.2403.19546",
@@ -1197,7 +1231,9 @@
       "note": "提出 Croissant 元数据格式：用统一的、可被工具读取的 schema 描述机器学习数据集的结构、文件、特征、划分、许可与来源，使数据集可发现、可验证、可复用，并与数据卡/数据说明书互补。",
       "caveat": "arXiv 预印本（对应 NeurIPS 2024 Datasets & Benchmarks 版）；格式普及与工具生态仍在发展中。",
       "cite_year": "2024",
-      "year_label": "2024"
+      "year_label": "2024",
+      "note_en": "Introduces the Croissant metadata format, a unified, tool-readable schema describing a machine-learning dataset's structure, files, features, splits, licenses, and provenance, making datasets discoverable, verifiable, and reusable; it complements data cards and datasheets.",
+      "caveat_en": "An arXiv preprint (corresponding to the NeurIPS 2024 Datasets & Benchmarks version); adoption of the format and its tooling ecosystem are still developing."
     },
     {
       "id": "10.1145/2641190.2641198",
@@ -1287,7 +1323,9 @@
       "note": "介绍 OpenML：一个开放、联网的机器学习实验平台，把数据集、任务、算法与实验结果标准化并共享，使数据集的元数据（特征、来源、任务）可被机器读取与复用。",
       "caveat": "平台覆盖面以经典机器学习任务为主，不等于所有领域数据集的治理方案；要点据摘要与通识，未核全文。",
       "cite_year": "2014",
-      "year_label": "2014"
+      "year_label": "2014",
+      "note_en": "Introduces OpenML, an open, networked platform for machine-learning experiments that standardizes and shares datasets, tasks, algorithms, and results, so dataset metadata (features, provenance, tasks) are machine-readable and reusable.",
+      "caveat_en": "The platform mainly covers classic machine-learning tasks and is not a governance solution for datasets in every domain; the summary relies on the abstract and general knowledge, not a full-text check."
     },
     {
       "id": "10.1016/j.patter.2021.100336",
@@ -1373,7 +1411,9 @@
       "note": "综述机器学习数据集从构想到使用的生命周期：采集、标注、文档化中的价值判断会进入模型，评估数据与基准也存在代表性、污染与“有用即真理”的循环；呼吁把数据集当作有政治与认识论后果的基础设施来审视。",
       "caveat": "综述性文章，覆盖以计算机视觉与 NLP 为主，不提供统一的量化评估指标。",
       "cite_year": "2021",
-      "year_label": "2021"
+      "year_label": "2021",
+      "note_en": "Reviews the lifecycle of machine-learning datasets from conception to use: value judgments in collection, annotation, and documentation enter models, and evaluation data and benchmarks face problems of representation, contamination, and the circularity of treating what is useful as true; it calls for examining datasets as infrastructures with political and epistemological consequences.",
+      "caveat_en": "A review covering mainly computer vision and NLP; it provides no unified quantitative evaluation metrics."
     },
     {
       "id": "10.1080/07421222.1996.11518099",
@@ -1423,7 +1463,9 @@
       "note": "从数据消费者视角提出数据质量的多维框架：除准确性外还包括完整性、一致性、时效性、可解释性与可访问性等，并归纳为内在、情境、表征、可及四类；质量是“适合使用”（fitness for use），取决于使用者与任务。",
       "caveat": "基于信息系统用户问卷，维度权重随任务而变；不是自动化的质量度量方法。",
       "cite_year": "1996",
-      "year_label": "1996"
+      "year_label": "1996",
+      "note_en": "From a data-consumer perspective, proposes a multidimensional framework of data quality: besides accuracy, it includes completeness, consistency, timeliness, interpretability, accessibility, and more, grouped into intrinsic, contextual, representational, and accessibility categories; quality is 'fitness for use' and depends on users and tasks.",
+      "caveat_en": "Based on a questionnaire of information-system users; the weights of dimensions vary by task; it is not an automated quality-measurement method."
     },
     {
       "id": "10.1145/1541880.1541883",
@@ -1513,7 +1555,9 @@
       "note": "系统梳理数据质量评估与改进的方法论：从质量维度、度量指标、评估流程到改进策略，比较以数据、流程与元数据为中心的多种方法；主张数据质量需要组织层面的治理而不只是清洗。",
       "caveat": "综述偏信息系统与数据库领域、止于 2010 年前；不涉及机器学习数据的标签质量与基准评估。",
       "cite_year": "2009",
-      "year_label": "2009"
+      "year_label": "2009",
+      "note_en": "Systematically reviews methodologies for data-quality assessment and improvement, from quality dimensions and metrics to assessment processes and improvement strategies, comparing data-, process-, and metadata-centred approaches; it argues that data quality requires organizational governance, not just cleaning.",
+      "caveat_en": "A review oriented to information systems and databases and ending before 2010; it does not cover label quality or benchmark evaluation for machine-learning data."
     },
     {
       "id": "10.48550/arXiv.2103.14749",
@@ -1552,7 +1596,9 @@
       "note": "用模型辅助的置信学习估计测试集标签错误，发现常用基准（如 ImageNet、CIFAR-10）的测试集存在显著比例的标注错误；修正测试集后，许多模型的排名与精度会明显变化，说明基准分数部分反映的是标签噪声。",
       "caveat": "错误率是统计估计而非人工逐一核验；主要针对分类基准，不直接外推到生成式模型评测。",
       "cite_year": "2021",
-      "year_label": "2021"
+      "year_label": "2021",
+      "note_en": "Uses model-assisted confident learning to estimate label errors in test sets and finds substantial annotation error rates in common benchmarks such as ImageNet and CIFAR-10; after correcting the test sets, the rankings and accuracy of many models change markedly, showing that benchmark scores partly reflect label noise.",
+      "caveat_en": "Error rates are statistical estimates, not manual case-by-case verification; findings target classification benchmarks and do not directly extrapolate to generative-model evaluation."
     },
     {
       "id": "10.1145/3442188.3445901",
@@ -1610,7 +1656,9 @@
       "note": "从测量理论看“公平性”：公平性指标是对构念（如“公平”）的操作化，选择哪个指标本身包含价值判断；主张用效度（构念效度、收敛效度、内容效度）评估公平性测量，而不是把某个指标当作公平本身。",
       "caveat": "概念与方法论论文，不提供新的公平性算法；对效度检验的具体操作仍需研究者自行设计。",
       "cite_year": "2021",
-      "year_label": "2021"
+      "year_label": "2021",
+      "note_en": "Examines 'fairness' through measurement theory: fairness metrics operationalize constructs (such as fairness), and the choice of metric embeds value judgments; it argues for evaluating fairness measurements with validity (construct, convergent, and content validity) rather than equating fairness with any single metric.",
+      "caveat_en": "A conceptual and methodological paper that offers no new fairness algorithm; researchers must still design the concrete validity checks themselves."
     },
     {
       "id": "10.18653/v1/2023.findings-emnlp.722",
@@ -1708,7 +1756,9 @@
       "note": "指出 LLM 评测面临“数据污染”危机：训练语料可能已包含基准测试样本，使分数失真；主张对每个基准建立可复现的污染检测流程并报告污染水平。",
       "caveat": "聚焦基准污染，不讨论模型能力本身或评测饱和；检测依赖基准与训练语料的可获得性。",
       "cite_year": "2023",
-      "year_label": "2023"
+      "year_label": "2023",
+      "note_en": "Identifies a 'data contamination' crisis in LLM evaluation: training corpora may already contain benchmark test items, distorting scores; it argues for a reproducible contamination-detection procedure for each benchmark and reporting of contamination levels.",
+      "caveat_en": "Focuses on benchmark contamination rather than model capability or evaluation saturation; detection depends on the availability of benchmarks and training corpora."
     },
     {
       "id": "10.18653/v1/2021.naacl-main.324",
@@ -1962,7 +2012,9 @@
       "note": "提出 Dynabench：用“人在回路”的动态数据收集与模型对抗来评测 NLP，让模型与数据共同演化，以缓解静态基准的饱和、过拟合与刷榜问题；主张评测是持续过程而非一次性榜单。",
       "caveat": "平台依赖人工标注与持续投入；对抗数据会随时间被模型再次适应。",
       "cite_year": "2021",
-      "year_label": "2021"
+      "year_label": "2021",
+      "note_en": "Introduces Dynabench, which evaluates NLP through human-in-the-loop dynamic data collection and adversarial model probing so that models and data co-evolve, mitigating saturation, overfitting, and leaderboard gaming on static benchmarks; it argues that evaluation is a continuous process, not a one-off leaderboard.",
+      "caveat_en": "The platform depends on human annotation and sustained investment; adversarial data are eventually adapted to by models over time."
     },
     {
       "id": "10.1145/3531146.3533231",
@@ -2036,7 +2088,9 @@
       "note": "提出 Data Cards：在数据集文档中记录来源、意图、构成、代表性、公平性与使用边界，并用可视化与结构化模板降低书写成本，把数据集透明性嵌入负责式 AI 的产品流程。",
       "caveat": "偏产品与组织实践的规范性框架；卡片内容与格式由团队自选，不是强制审计标准。",
       "cite_year": "2022",
-      "year_label": "2022"
+      "year_label": "2022",
+      "note_en": "Proposes Data Cards, which record a dataset's provenance, intent, composition, representativeness, fairness, and usage boundaries in dataset documentation, using visualizations and structured templates to lower the writing burden and embed dataset transparency in responsible-AI product workflows.",
+      "caveat_en": "A normative framework oriented to product and organizational practice; teams choose card content and format, and it is not a mandatory audit standard."
     },
     {
       "id": "10.18653/v1/2022.emnlp-main.731",
@@ -2074,7 +2128,9 @@
       "note": "指出“人工标注分歧”不是噪声而是数据固有属性：同一文本可有多种合理标注，唯一金标准与一致性指标会抹平这种多解性；主张在数据、模型与评估中显式建模标注分布与解释多样性。",
       "caveat": "立场性/综述性论文，不提供统一的多标注建模方法。",
       "cite_year": "2022",
-      "year_label": "2022"
+      "year_label": "2022",
+      "note_en": "Argues that human annotator disagreement is an intrinsic property of data rather than noise: the same text can have several reasonable annotations, and a single gold standard with agreement metrics erases this multiplicity; it calls for explicitly modeling annotation distributions and interpretive diversity in data, models, and evaluation.",
+      "caveat_en": "A position/review paper that provides no unified method for modeling multiple annotations."
     },
     {
       "id": "10.1109/CVPR.2011.5995347",
@@ -2124,7 +2180,9 @@
       "note": "用跨数据集的“数据集偏差实验”揭示常用视觉数据集的样本选择与命名偏差：在一个数据集上训练的模型换到另一个数据集时性能显著下降，数据集名称会把隐含的拍摄与采样偏差带入模型。",
       "caveat": "基于 2010 年前后的数个视觉数据集，不能直接量化今天大规模数据集的偏差。",
       "cite_year": "2011",
-      "year_label": "2011"
+      "year_label": "2011",
+      "note_en": "Uses cross-dataset 'dataset bias experiments' to reveal sample-selection and naming biases in common vision datasets: models trained on one dataset degrade markedly on another, and dataset names carry implicit capture and sampling biases into models.",
+      "caveat_en": "Based on several vision datasets from around 2010 and cannot directly quantify bias in today's large-scale datasets."
     },
     {
       "id": "10.48550/arXiv.1711.08536",
@@ -2175,7 +2233,9 @@
       "note": "审计图像分类数据集的国别分布，指出开放数据集中“全球南方”国家的样本严重不足，导致模型在这些地区的精度下降；主张报告数据集的代表性与地理多样性。",
       "caveat": "分析的是 ImageNet、Open Images 等视觉数据集与特定标签（如消费品），结论不能直接外推到其他模态。",
       "cite_year": "2017",
-      "year_label": "2017"
+      "year_label": "2017",
+      "note_en": "Audits the country distribution of image-classification datasets and finds that 'Global South' countries are severely underrepresented in open datasets, which lowers model accuracy in those regions; it argues for reporting dataset representativeness and geographic diversity.",
+      "caveat_en": "Analyzes vision datasets such as ImageNet and Open Images for specific labels (e.g., consumer goods); findings do not directly extrapolate to other modalities."
     },
     {
       "id": "10.48550/arXiv.2001.08361",
@@ -2242,7 +2302,9 @@
       "note": "在语言模型上系统拟合缩放律：测试损失随模型参数量、数据量与计算量呈平滑的幂律下降，且三者需要协调扩展；为“继续加大规模”提供了经验规律。",
       "caveat": "arXiv 预印本；基于 2020 年前后、以网络文本训练的模型，不保证对指令微调或多模态模型同样成立。",
       "cite_year": "2020",
-      "year_label": "2020"
+      "year_label": "2020",
+      "note_en": "Systematically fits scaling laws for language models: test loss declines smoothly as a power law with model parameters, data, and compute, and the three must be scaled in coordination; this provides an empirical regularity behind 'keep scaling up.'",
+      "caveat_en": "An arXiv preprint; based on models from around 2020 trained on web text, it is not guaranteed to hold for instruction-tuned or multimodal models."
     },
     {
       "id": "10.48550/arXiv.2203.15556",
@@ -2357,7 +2419,9 @@
       "note": "重新拟合计算最优训练：在固定计算预算下，模型参数与训练 token 应大致等比例扩展（约每个参数 20 个 token），当时的主流大模型普遍训练不足；同等计算量下 Chinchilla 优于更大的模型。",
       "caveat": "arXiv 预印本；结论依赖其拟合公式与实验设置，对数据质量、架构和训练方法的变化敏感。",
       "cite_year": "2022",
-      "year_label": "2022"
+      "year_label": "2022",
+      "note_en": "Refits compute-optimal training: under a fixed compute budget, model parameters and training tokens should scale roughly in proportion (about 20 tokens per parameter), and mainstream large models of the time were generally undertrained; at equal compute, Chinchilla outperforms larger models.",
+      "caveat_en": "An arXiv preprint; conclusions depend on its fitting formula and experimental setup and are sensitive to changes in data quality, architecture, and training methods."
     },
     {
       "id": "10.48550/arXiv.2206.14486",
@@ -2404,7 +2468,9 @@
       "note": "通过理论分析与实验提出“数据剪枝”可以改变化石般的数据缩放律：保留信息量大或难例样本、剪掉冗余后，相同数据量下测试损失可低于幂律外推，甚至提高缩放指数；说明数据的选择性比数量更关键。",
       "caveat": "arXiv 预印本（对应 NeurIPS 2022 版）；依赖参考模型与置信度估计，剪枝效果随任务与模型而变。",
       "cite_year": "2022",
-      "year_label": "2022"
+      "year_label": "2022",
+      "note_en": "Through theory and experiments, shows that data pruning can change seemingly fossilized data-scaling laws: after keeping informative or hard examples and pruning redundancy, test loss at the same data volume can fall below the power-law extrapolation, and the scaling exponent can even improve, indicating that which data are selected matters more than how many.",
+      "caveat_en": "An arXiv preprint (corresponding to the NeurIPS 2022 version); it relies on a reference model and confidence estimates, and pruning gains vary with task and model."
     },
     {
       "id": "10.1145/3357713.3384290",
@@ -2449,7 +2515,9 @@
       "year_label": "2020",
       "override": {
         "title": "Does learning require memorization? A short tale about a long tail"
-      }
+      },
+      "note_en": "Proves theoretically that under long-tailed distributions, achieving high accuracy without seeing the test distribution requires a model to 'memorize' rare-class examples; memorizing minority examples is necessary for generalization, and memorization should not be equated simply with overfitting.",
+      "caveat_en": "A theoretical paper (STOC 2020) whose assumptions about models and data distributions are idealized; it does not give an engineering recipe."
     },
     {
       "id": "10.48550/arXiv.2305.16264",
@@ -2512,7 +2580,9 @@
       "note": "研究“数据受限”下的缩放：当可用数据少于计算最优所需时，重复训练数据仍有收益但边际递减，过度重复（超过约 4 个 epoch）几乎无益，可用小幅增加参数量来补偿；数据受限时应优先考虑质量与去重。",
       "caveat": "arXiv 预印本（对应 NeurIPS 2023 版）；基于特定语料与训练配方，重复训练的收益随数据与模型规模变化。",
       "cite_year": "2023",
-      "year_label": "2023"
+      "year_label": "2023",
+      "note_en": "Studies scaling under data constraints: when available data fall short of what compute-optimal training requires, repeating data still helps but with diminishing returns, excessive repetition (beyond about 4 epochs) yields almost no gain, and a small increase in parameters can compensate; under data constraints, quality and deduplication should take priority.",
+      "caveat_en": "An arXiv preprint (corresponding to the NeurIPS 2023 version); based on specific corpora and training recipes, the returns to repeated training vary with data and model scale."
     },
     {
       "id": "10.48550/arXiv.2303.10158",
@@ -2567,7 +2637,9 @@
       "note": "综述 data-centric AI：把重心从模型架构转向数据（训练数据、标签与评估数据）的开发、评估与维护，梳理数据获取、标注、增强、质量控制与数据管理中的方法与挑战。",
       "caveat": "arXiv 预印本综述；覆盖面广但缺乏统一实验基准，所引性能数字不可直接比较。",
       "cite_year": "2023",
-      "year_label": "2023"
+      "year_label": "2023",
+      "note_en": "Surveys data-centric AI, which shifts focus from model architecture to the development, evaluation, and maintenance of data (training data, labels, and evaluation data), and reviews methods and challenges in data acquisition, labeling, augmentation, quality control, and data management.",
+      "caveat_en": "An arXiv preprint survey; broad in coverage but lacking a unified experimental benchmark, so the performance numbers it cites cannot be compared directly."
     },
     {
       "id": "10.48550/arXiv.2107.07075",
@@ -2606,7 +2678,9 @@
       "note": "提出“data diet”视角：在训练早期根据样本对损失的贡献（如梯度范数等指标）就能识别重要样本，剪掉大量“易学”样本后仍能保持精度，说明并非所有数据都同等有价值。",
       "caveat": "arXiv 预印本（对应 NeurIPS 2021 版）；指标与剪枝比例依赖模型与数据集，未给出通用最优策略。",
       "cite_year": "2021",
-      "year_label": "2021"
+      "year_label": "2021",
+      "note_en": "Introduces the 'data diet' perspective: important examples can be identified early in training from their contribution to the loss (e.g., gradient norm), and pruning many 'easy-to-learn' examples preserves accuracy, showing that not all data are equally valuable.",
+      "caveat_en": "An arXiv preprint (corresponding to the NeurIPS 2021 version); the metric and pruning rate depend on model and dataset, and no general optimal strategy is given."
     },
     {
       "id": "10.1145/3442188.3445922",
@@ -2699,7 +2773,9 @@
       "year_label": "2021",
       "override": {
         "title": "On the dangers of stochastic parrots: Can language models be too big?"
-      }
+      },
+      "note_en": "Criticizes unbounded scaling of language models on grounds of environmental cost, bias, and auditability: training and inference consume substantial resources, the scale of web text does not guarantee diversity or representativeness, and models may entrench and amplify social biases; it argues for asking 'is it worth it' before building.",
+      "caveat_en": "A position paper (FAccT 2021); it does not reject every use of large models and offers no effectiveness evidence for alternatives."
     },
     {
       "id": "10.48550/arXiv.2304.14108",
@@ -2862,7 +2938,9 @@
       "note": "提出 DataComp：以“固定计算预算下的下游性能”为标准的受控数据筛选基准，比较过滤、去重、CLIP 分数等不同策展方法在 12.8B 图像-文本对上的效果；表明数据质量与筛选策略对模型性能影响巨大。",
       "caveat": "arXiv 预印本（对应 NeurIPS 2023 版）；结论针对图像-文本对比学习，不自动适用于语言模型数据。",
       "cite_year": "2023",
-      "year_label": "2023"
+      "year_label": "2023",
+      "note_en": "Introduces DataComp, a controlled benchmark for data curation that judges curation methods by downstream performance under a fixed compute budget, comparing filtering, deduplication, CLIP-score-based selection, and other approaches on 12.8B image-text pairs; it shows that data quality and curation strategy strongly affect model performance.",
+      "caveat_en": "An arXiv preprint (corresponding to the NeurIPS 2023 version); findings concern image-text contrastive learning and do not automatically apply to language-model data."
     },
     {
       "id": "10.1109/MIS.2009.36",
@@ -2924,7 +3002,9 @@
       "note": "反驳“复杂模型或语义网能解决一切”的路线，主张简单模型配上海量数据往往更有效；数据的规模与覆盖可以弥补算法的朴素，促使业界把注意力转向数据获取与清洗。",
       "caveat": "观点性文章（IEEE Intelligent Systems），写于 2009 年；不讨论数据偏差、隐私与标注质量。",
       "cite_year": "2009",
-      "year_label": "2009"
+      "year_label": "2009",
+      "note_en": "Argues against the view that complex models or the Semantic Web can solve everything, contending that simple models with massive data are often more effective; data scale and coverage can compensate for algorithmic simplicity, pushing industry attention toward data acquisition and cleaning.",
+      "caveat_en": "An opinion piece (IEEE Intelligent Systems) written in 2009; it does not discuss data bias, privacy, or annotation quality."
     },
     {
       "id": "10.1093/poq/nfq065",
@@ -2974,7 +3054,9 @@
       "note": "总结“总调查误差”框架：调查估计的误差来自代表性（抽样、覆盖、无响应、调整）与测量（问卷、受访者、访谈员、处理）两大部分，各误差源相互权衡；评估调查数据应报告整体误差结构而非只看抽样误差。",
       "caveat": "框架以传统抽样调查为主，不直接处理大数据与非概率样本的误差；用于概念性评估而非数值校正。",
       "cite_year": "2010",
-      "year_label": "2010"
+      "year_label": "2010",
+      "note_en": "Summarizes the total survey error framework: errors in survey estimates arise from representation (sampling, coverage, nonresponse, adjustment) and measurement (questionnaire, respondent, interviewer, processing), with trade-offs among error sources; evaluating survey data should report the full error structure rather than sampling error alone.",
+      "caveat_en": "The framework centers on traditional sample surveys and does not directly handle errors in big data or nonprobability samples; it serves conceptual assessment, not numerical correction."
     },
     {
       "id": "10.1093/biomet/63.3.581",
@@ -3012,7 +3094,9 @@
       "note": "提出缺失数据的三种机制（MCAR、MAR、MNAR）与基于似然的推断框架：在 MAR 下忽略缺失机制的似然推断仍可得到有效估计，而简单删除或完整案例分析可能产生偏倚。",
       "caveat": "经典统计框架，依赖模型正确设定；对不可检验的 MNAR 需做敏感性分析。",
       "cite_year": "1976",
-      "year_label": "1976"
+      "year_label": "1976",
+      "note_en": "Introduces three missing-data mechanisms (MCAR, MAR, MNAR) and a likelihood-based inferential framework: under MAR, likelihood inference that ignores the missingness mechanism remains valid, whereas naive deletion or complete-case analysis can be biased.",
+      "caveat_en": "A classic statistical framework that relies on correct model specification; untestable MNAR assumptions require sensitivity analysis."
     },
     {
       "id": "10.1002/9781119482260",
@@ -3066,7 +3150,9 @@
       "override": {
         "title": "Statistical analysis with missing data",
         "edition": "3"
-      }
+      },
+      "note_en": "A systematic textbook on missing-data analysis covering missingness mechanisms, complete-case analysis, weighting, multiple imputation, and likelihood and Bayesian methods; it explains which methods work under which mechanisms and stresses that assumptions about the missingness mechanism must be stated explicitly.",
+      "caveat_en": "A textbook focused on statistical methods; it does not cover engineering details of missing-value handling in machine learning."
     },
     {
       "id": "10.1145/2382577.2382579",
@@ -3156,7 +3242,9 @@
       "note": "形式化数据挖掘中的“泄漏”（leakage）：训练与评估过程中混入了真实预测时不可获得的信息（如未来信息、与目标相关的特征）；给出泄漏的成因、检测与避免方法，强调泄漏会让离线评估严重高估模型。",
       "caveat": "面向表格与商业数据挖掘；不覆盖深度学习中的预训练数据污染等问题。",
       "cite_year": "2012",
-      "year_label": "2012"
+      "year_label": "2012",
+      "note_en": "Formalizes 'leakage' in data mining, where training and evaluation incorporate information unavailable at real prediction time (such as future information or features related to the target); it presents causes, detection, and avoidance methods and stresses that leakage makes offline evaluation severely overestimate models.",
+      "caveat_en": "Oriented to tabular and business data mining; it does not cover issues such as pretraining-data contamination in deep learning."
     },
     {
       "id": "10.1016/j.patter.2023.100804",
@@ -3208,7 +3296,9 @@
       "note": "系统审查基于机器学习的科学论文中的泄漏问题：常见模式包括用整个数据集做预处理或特征选择、划分不当、时间/空间/个体层面的信息泄漏等；调查发现大量论文存在可复现性风险，并给出检测清单。",
       "caveat": "覆盖 2010 年代后的 ML 科学应用文献，不代表所有领域；清单是诊断性的，不保证消除泄漏。",
       "cite_year": "2023",
-      "year_label": "2023"
+      "year_label": "2023",
+      "note_en": "Systematically reviews leakage in machine-learning-based scientific papers: common patterns include preprocessing or feature selection on the whole dataset, improper data splits, and information leakage across time, space, or individuals; the survey finds reproducibility risks in many papers and provides a detection checklist.",
+      "caveat_en": "Covers machine-learning applications in science since the 2010s and does not represent all fields; the checklist is diagnostic and does not guarantee elimination of leakage."
     },
     {
       "id": "10.1145/3457607",
@@ -3314,7 +3404,9 @@
       "note": "综述机器学习中的偏差与公平性：从数据偏差（历史偏差、代表性不足、测量偏差、标签偏差）到算法偏差与评估偏差，梳理定义、指标与缓解方法（预处理、处理中、后处理），并指出公平性定义之间的冲突。",
       "caveat": "综述性文章，覆盖到 2020 年左右；本条年份按 Crossref 注册记录为 2022（ACM CSUR 54(6)），引用时以 source-notes 的短引用为准。",
       "cite_year": "2022",
-      "year_label": "2022"
+      "year_label": "2022",
+      "note_en": "Surveys bias and fairness in machine learning, from data bias (historical bias, underrepresentation, measurement bias, label bias) to algorithmic and evaluation bias, reviewing definitions, metrics, and mitigation methods (pre-processing, in-processing, post-processing) and noting conflicts among fairness definitions.",
+      "caveat_en": "A review covering work up to around 2020; its year is 2022 per the Crossref registration (ACM CSUR 54(6)), and citations should follow the short citation in source-notes."
     },
     {
       "id": "10.1093/actrade/9780199233564.001.0001",
@@ -3352,7 +3444,9 @@
       "note": "以“变化与不确定性”为主线介绍统计学：从数据收集、描述、抽样、推断到模型，强调统计是对不确定性的测量与沟通，而不是产生确定性结论的机器。",
       "caveat": "入门教材，不提供技术细节；要点据摘要与通识，未核全文。",
       "cite_year": "2008",
-      "year_label": "2008"
+      "year_label": "2008",
+      "note_en": "Introduces statistics along the theme of variation and uncertainty, from data collection, description, sampling, and inference to models, emphasizing that statistics measures and communicates uncertainty rather than producing certainty.",
+      "caveat_en": "An introductory textbook without technical detail; the summary relies on the abstract and general knowledge, not a full-text check."
     },
     {
       "id": "10.1126/science.aax2342",
@@ -3449,7 +3543,9 @@
       "note": "分析美国医疗系统中用于分配健康管理资源的风险预测算法：算法用医疗费用作为“健康需求”的代理，因不同群体在医疗可及性上的差异，黑人患者在同等疾病负担下被系统性低估并得到更少资源；说明标签（代理变量）本身携带结构性偏差。",
       "caveat": "基于美国特定医疗系统与一个商业算法；说明的是代理标签问题，不是所有医疗算法的普遍结论。",
       "cite_year": "2019",
-      "year_label": "2019"
+      "year_label": "2019",
+      "note_en": "Analyzes a risk-prediction algorithm used to allocate health-management resources in the US health system: it uses medical costs as a proxy for health needs, and because groups differ in access to care, Black patients with the same illness burden are systematically underestimated and receive fewer resources, showing that labels (proxy variables) themselves carry structural bias.",
+      "caveat_en": "Based on a specific US health system and one commercial algorithm; it illustrates the proxy-label problem and is not a general conclusion about all health algorithms."
     },
     {
       "id": "10.3389/fdata.2019.00013",
@@ -3526,7 +3622,9 @@
       "year_label": "2019",
       "override": {
         "page": "13"
-      }
+      },
+      "note_en": "Systematically reviews biases and pitfalls in social-media 'social data': bias enters at data generation, selection, filtering, and interpretation (e.g., platform users are not representative of the population, algorithmic recommendation and content moderation), and it discusses ethical boundaries of research; it argues for reporting how data were produced and their limitations.",
+      "caveat_en": "A review focused mainly on Western social-media platforms; it provides no specific bias-correction formulas."
     },
     {
       "id": "10.1145/3465416.3483305",
@@ -3584,7 +3682,9 @@
       "note": "提出贯穿机器学习生命周期的“危害来源”框架：数据创建、问题设定、模型构建与部署各阶段都可能产生分配性、代表性、质量与测量层面的危害；主张在生命周期各环节识别与缓解。",
       "caveat": "概念框架，不是实证评估；覆盖面广但不深入单一技术方案。",
       "cite_year": "2021",
-      "year_label": "2021"
+      "year_label": "2021",
+      "note_en": "Proposes a framework of harm sources across the machine-learning lifecycle: data creation, problem formulation, model construction, and deployment can each produce harms of allocation, representation, quality, and measurement; it argues for identifying and mitigating them at every stage.",
+      "caveat_en": "A conceptual framework, not an empirical evaluation; broad in coverage but not deep on any single technical solution."
     },
     {
       "id": "10.1109/CVPR.2009.5206848",
@@ -3708,7 +3808,9 @@
             "given": "Fei-Fei"
           }
         ]
-      }
+      },
+      "note_en": "Introduces ImageNet, a large-scale annotated image database organized by the WordNet hierarchy (at the time over 1.2 million images and more than 1,000 classes), which moved visual recognition from hand-crafted features to large-scale data-driven methods and established the 'crowdsourced annotation plus hierarchical categories' paradigm of dataset construction.",
+      "caveat_en": "Oriented to image-classification benchmarks; its category scheme and image sources (search engines, Flickr) carry the selection biases of the time."
     },
     {
       "id": "10.1007/978-3-319-10602-1_48",
@@ -3834,7 +3936,9 @@
       "override": {
         "container": "Computer Vision – ECCV 2014",
         "volume": "8693"
-      }
+      },
+      "note_en": "Introduces Microsoft COCO, a dataset for scene understanding with over 300,000 images and 80 common object categories, providing pixel-level segmentation, keypoints, and multiple captions; it emphasizes non-iconic scenes and multi-task annotation and became a standard benchmark for detection, segmentation, and captioning.",
+      "caveat_en": "Categories focus on everyday objects and scenes and do not cover specialized imagery such as medical or remote-sensing images; annotations and splits are versioned (e.g., the 2017 split)."
     },
     {
       "id": "10.48550/arXiv.2101.00027",
@@ -3909,7 +4013,9 @@
       "note": "发布 The Pile：约 800GB、22 个子集组成的英文文本语料（学术、代码、网页、对话等），并记录各来源的构成与去重方法，用于语言模型预训练研究；也引发对数据许可与污染的讨论。",
       "caveat": "arXiv 预印本（年份按 arXiv 为 2021，种子常写 2020）；语料含大量网络内容，存在偏差与版权争议。",
       "cite_year": "2021",
-      "year_label": "2021"
+      "year_label": "2021",
+      "note_en": "Releases The Pile, an English text corpus of about 800GB across 22 subsets (academic, code, web, dialogue, and more) with documented composition and deduplication of each source, for language-model pretraining research; it also prompted discussion of data licensing and contamination.",
+      "caveat_en": "An arXiv preprint (arXiv year 2021, often cited in the seed as 2020); the corpus contains large amounts of web content and carries bias and copyright concerns."
     },
     {
       "id": "10.48550/arXiv.2210.08402",
@@ -4000,7 +4106,9 @@
       "note": "发布 LAION-5B：从 Common Crawl 抓取并用 CLIP 过滤的 58.5 亿图像-文本对，配有 LAION-2B 等子集与工具，使大规模图文对比学习成为可能，并公开了可复现的构建流程。",
       "caveat": "arXiv 预印本（对应 NeurIPS 2022 版）；数据不含原图只含 URL，存在链接失效、安全过滤与版权问题，未逐条人工审核。",
       "cite_year": "2022",
-      "year_label": "2022"
+      "year_label": "2022",
+      "note_en": "Releases LAION-5B, 5.85 billion image-text pairs crawled from Common Crawl and filtered with CLIP, together with subsets such as LAION-2B and tooling; it enabled large-scale image-text contrastive learning and publishes a reproducible construction pipeline.",
+      "caveat_en": "An arXiv preprint (corresponding to the NeurIPS 2022 version); it contains URLs rather than original images, with issues of dead links, safety filtering, and copyright, and no item-by-item human review."
     },
     {
       "id": "10.48550/arXiv.2009.03300",
@@ -4055,7 +4163,9 @@
       "note": "提出 MMLU：覆盖 57 个学科、约 1.6 万道多项选择题的大规模多任务语言理解基准，用来评估模型的知识广度与推理能力；当时最大的 GPT-3 也远未达到人类专家水平。",
       "caveat": "arXiv 预印本（年份按 arXiv 为 2020，ICLR 2021 版常被引作 2021）；题目来自考试与教材，存在数据污染与“知识记忆”混杂的问题。",
       "cite_year": "2020",
-      "year_label": "2020"
+      "year_label": "2020",
+      "note_en": "Introduces MMLU, a large-scale multitask language-understanding benchmark covering 57 subjects and about 16,000 multiple-choice questions to evaluate models' breadth of knowledge and reasoning; even the largest GPT-3 of the time fell far short of human expert performance.",
+      "caveat_en": "An arXiv preprint (arXiv year 2020; the ICLR 2021 version is often cited as 2021); questions come from exams and textbooks, raising problems of data contamination and confounding with knowledge memorization."
     },
     {
       "id": "10.48550/arXiv.2203.02155",
@@ -4162,7 +4272,9 @@
       "note": "用人类反馈强化学习（RLHF）对 GPT-3 做指令微调：先收集人工示范做监督微调，再用偏好排序训练奖励模型并做 PPO；13 亿参数的 InstructGPT 在人类偏好评估上优于 1750 亿参数的 GPT-3。",
       "caveat": "arXiv 预印本（对应 NeurIPS 2022 版）；依赖大量人工标注与特定标注者群体，偏好评估的主观性与标注规范会影响结果。",
       "cite_year": "2022",
-      "year_label": "2022"
+      "year_label": "2022",
+      "note_en": "Fine-tunes GPT-3 with reinforcement learning from human feedback (RLHF): supervised fine-tuning on human demonstrations, then a reward model trained on preference rankings and PPO; the 1.3B-parameter InstructGPT is preferred by humans over the 175B-parameter GPT-3.",
+      "caveat_en": "An arXiv preprint (corresponding to the NeurIPS 2022 version); it relies on extensive human annotation by particular annotator groups, and the subjectivity of preference evaluation and annotation guidelines affect results."
     },
     {
       "id": "10.48550/arXiv.2204.05862",
@@ -4313,7 +4425,9 @@
       "note": "发布 Helpful and Harmless 助手的人类反馈训练方法：先做有用性与无害性的偏好标注，再训练奖励模型与策略模型；强调无害性评估需要红队测试与对齐，并公开了部分数据与模型。",
       "caveat": "arXiv 预印本；无害性标注依赖标注者与准则，不能保证对所有文化与语境的适用性。",
       "cite_year": "2022",
-      "year_label": "2022"
+      "year_label": "2022",
+      "note_en": "Presents a human-feedback training method for a Helpful and Harmless assistant: preference annotation for helpfulness and harmlessness, followed by reward-model and policy training; it stresses red-teaming and alignment for harmlessness evaluation and releases some data and models.",
+      "caveat_en": "An arXiv preprint; harmlessness annotation depends on annotators and guidelines and cannot guarantee applicability across cultures and contexts."
     },
     {
       "id": "10.48550/arXiv.2402.00159",
@@ -4484,7 +4598,9 @@
       "note": "发布 Dolma：包含约 3 万亿 token 的开放英文预训练语料，并详细记录来源（Common Crawl、学术、代码、书籍、Reddit 等）、过滤与去重流程；同时发布 Dolma Toolkit 与数据文档，便于复现与审计。",
       "caveat": "arXiv 预印本；以英文为主，过滤器与去重策略会改变语料构成，未逐一核对版权与许可。",
       "cite_year": "2024",
-      "year_label": "2024"
+      "year_label": "2024",
+      "note_en": "Releases Dolma, an open English pretraining corpus of about 3 trillion tokens, with detailed documentation of sources (Common Crawl, academic text, code, books, Reddit, etc.), filtering, and deduplication; it also releases the Dolma Toolkit and data documentation to support reproducibility and auditing.",
+      "caveat_en": "An arXiv preprint; English-dominant, with filter and deduplication choices that change corpus composition, and no item-by-item check of copyright and licensing."
     },
     {
       "id": "10.18653/v1/D16-1264",
@@ -4558,7 +4674,9 @@
       "note": "发布 SQuAD：10 万以上由众包工人基于维基百科段落提出的阅读理解问题，答案是从段落中抽取的片段；作为抽取式阅读理解的标准基准，推动了机器阅读理解研究。",
       "caveat": "基于维基百科，领域与语言受限；评测用精确匹配与词重叠，存在标注与答案歧义。",
       "cite_year": "2016",
-      "year_label": "2016"
+      "year_label": "2016",
+      "note_en": "Releases SQuAD, over 100,000 reading-comprehension questions written by crowdworkers on Wikipedia paragraphs, with answers extracted as spans from the paragraphs; as a standard benchmark for extractive reading comprehension, it advanced machine reading-comprehension research.",
+      "caveat_en": "Built on Wikipedia, so domain and language are limited; evaluation uses exact match and word overlap, and annotation and answer ambiguities exist."
     },
     {
       "id": "10.48550/arXiv.1804.07461",
@@ -4609,7 +4727,9 @@
       "note": "提出 GLUE：包含 9 个自然语言理解任务的多任务基准与诊断集，统一评估模型在蕴含、相似度、情感等任务上的迁移能力，并为各任务设定指标与人类基线。",
       "caveat": "arXiv 预印本（ICLR 2019 版常被引作 2019）；后续 GLUE 出现饱和与版本更新（SuperGLUE），基准的构念覆盖有限。",
       "cite_year": "2018",
-      "year_label": "2018"
+      "year_label": "2018",
+      "note_en": "Introduces GLUE, a multitask benchmark and diagnostic set of nine natural-language-understanding tasks that uniformly evaluates transfer across entailment, similarity, sentiment, and other tasks, with metrics and human baselines for each task.",
+      "caveat_en": "An arXiv preprint (the ICLR 2019 version is often cited as 2019); GLUE later saturated and was followed by SuperGLUE, and the benchmark's construct coverage is limited."
     },
     {
       "id": "10.1073/pnas.0610172104",
@@ -4718,7 +4838,9 @@
       "note": "用美国都市区数据发现城市规模与大量社会经济指标（GDP、专利、工资、犯罪等）呈超线性标度律（约 N^1.15），而与基础设施（道路长度、加油站等）呈亚线性（约 N^0.85）；提出城市标度源于社会互动密度，规模越大“生活节奏”越快。",
       "caveat": "基于美国都市区截面数据；标度指数随国家、城市边界定义与指标而变，不是因果律。",
       "cite_year": "2007",
-      "year_label": "2007"
+      "year_label": "2007",
+      "note_en": "Using US metropolitan data, finds that city size scales superlinearly with many socioeconomic indicators (GDP, patents, wages, crime, etc.; about N^1.15) and sublinearly with infrastructure (road length, gas stations, etc.; about N^0.85); it proposes that urban scaling stems from interaction density, with larger cities having a faster 'pace of life.'",
+      "caveat_en": "Based on cross-sectional US metropolitan data; scaling exponents vary with country, city-boundary definitions, and indicator and are not causal laws."
     },
     {
       "id": "10.1007/s10708-013-9516-8",
@@ -4756,7 +4878,9 @@
       "note": "讨论“实时城市”：大数据与城市传感器让城市治理趋向实时监测与预报；但数据是选择性的、算法与仪表盘并非中立，城市应由“数据驱动的实时治理”转向对数据政治与城市权力的反思。",
       "caveat": "理论性评论，案例为西方智慧城市，不是实证评估。与 Kitchin (2014a) 的专著同年，故正文写作须用 Kitchin (2014a) 与 Kitchin (2014b)，以 source-notes 的短引用为准。",
       "cite_year": "2014b",
-      "year_label": "2014b"
+      "year_label": "2014b",
+      "note_en": "Discusses the 'real-time city': big data and urban sensors push urban governance toward real-time monitoring and forecasting, but data are selective and algorithms and dashboards are not neutral; cities should move from 'data-driven real-time governance' toward reflection on data politics and urban power.",
+      "caveat_en": "A theoretical commentary using Western smart-city cases, not an empirical evaluation. It is the same year as Kitchin's (2014a) monograph, so the text must use Kitchin (2014a) and Kitchin (2014b), following the short citations in source-notes."
     },
     {
       "id": "10.7551/mitpress/9399.001.0001",
@@ -4794,7 +4918,9 @@
       "note": "提出“新城市科学”：城市是网络与流构成的复杂系统，形态、规模与标度源于个体互动与流动；应以流与关系（而非单纯位置）重新定义城市，连接复杂性科学、空间分析与城市计算。",
       "caveat": "理论性专著，不涉及具体预测模型或数据采集规范；案例多来自西方城市。",
       "cite_year": "2013",
-      "year_label": "2013"
+      "year_label": "2013",
+      "note_en": "Proposes a 'new science of cities': cities are complex systems of networks and flows whose form, size, and scaling arise from individual interactions and movement; cities should be redefined by flows and relations rather than location alone, linking complexity science, spatial analysis, and urban computing.",
+      "caveat_en": "A theoretical monograph that does not address specific predictive models or data-collection standards; its cases are mostly Western cities."
     },
     {
       "id": "10.1098/rsif.2014.0745",
@@ -4925,7 +5051,9 @@
       "note": "用英国不同“城市”定义（行政边界、通勤流、聚类等）检验标度律：标度指数对不同边界定义与城市划分方式高度敏感，部分结论不再显著；“城市”本身的界定是标度研究的关键选择。",
       "caveat": "基于英国数据；说明的是城市定义与标度估计的敏感性，不是否定城市标度现象。",
       "cite_year": "2015",
-      "year_label": "2015"
+      "year_label": "2015",
+      "note_en": "Tests scaling laws under different definitions of a 'city' in the UK (administrative boundaries, commuting flows, clustering, etc.): scaling exponents are highly sensitive to boundary definition and city delineation, and some findings cease to be significant; how 'the city' is defined is a key choice in scaling research.",
+      "caveat_en": "Based on UK data; it demonstrates the sensitivity of city definitions and scaling estimates rather than denying urban scaling."
     },
     {
       "id": "10.1140/epjds/s13688-015-0046-0",
@@ -4990,7 +5118,9 @@
       "year_label": "2015",
       "override": {
         "page": "10"
-      }
+      },
+      "note_en": "Reviews statistical findings and methods from mobile-phone data analysis: phone data can study population movement, social networks, the economy, and public services, but there are limitations of coverage, sampling bias (single operator, user groups), privacy, and data access; it stresses interdisciplinary methods and data governance.",
+      "caveat_en": "A review from around 2015 covering operator call and location data; it does not address later changes in phone positioning accuracy and platform data."
     },
     {
       "id": "10.1145/2629592",
@@ -5080,7 +5210,9 @@
       "note": "提出“城市计算”的概念、方法与框架：以城市大数据（交通、轨迹、POI、社交媒体、环境传感器等）为输入，结合数据挖掘、机器学习与可视化解决城市问题；综述城市感知、城市数据分析与城市服务设计。",
       "caveat": "综述性文章，以 2014 年前的案例为主；不提供统一的数据质量标准。",
       "cite_year": "2014",
-      "year_label": "2014"
+      "year_label": "2014",
+      "note_en": "Proposes the concept, methods, and framework of 'urban computing': using urban big data (traffic, trajectories, POIs, social media, environmental sensors, etc.) with data mining, machine learning, and visualization to address urban problems; it reviews urban sensing, urban data analysis, and urban service design.",
+      "caveat_en": "A review mostly of cases before 2014; it provides no uniform data-quality standards."
     },
     {
       "id": "10.1145/2743025",
@@ -5122,7 +5254,9 @@
       "note": "综述轨迹数据挖掘：从轨迹预处理、停留点检测、异常与模式挖掘到交通预测与位置推荐，把轨迹数据视为城市计算的核心数据类型；强调数据质量、隐私与可解释性。",
       "caveat": "综述性文章；方法以当时的 GPS、手机与出租车轨迹为主，未覆盖深度学习时代的新模型。",
       "cite_year": "2015",
-      "year_label": "2015"
+      "year_label": "2015",
+      "note_en": "Surveys trajectory data mining, from trajectory preprocessing, stop detection, and anomaly and pattern mining to traffic prediction and location recommendation, treating trajectory data as a core data type in urban computing; it emphasizes data quality, privacy, and interpretability.",
+      "caveat_en": "A review; methods center on GPS, mobile-phone, and taxi trajectories of the time and do not cover newer deep-learning models."
     },
     {
       "id": "10.1038/ncomms9166",
@@ -5223,7 +5357,9 @@
       "year_label": "2015",
       "override": {
         "page": "8166"
-      }
+      },
+      "note_en": "Using large-scale mobile-phone and travel-survey data, identifies a 'returners versus explorers' split in human mobility: individuals differ greatly in the number of places they visit, with some mainly returning to a few familiar places (returners) and others continually exploring new ones (explorers); individuals can be classified reliably by mobility entropy, and this distinction affects models such as epidemic models.",
+      "caveat_en": "Based on European and American mobile-phone data and survey samples; classification depends on the data's time window and place-detection method."
     },
     {
       "id": "10.2747/1538-7216.46.4.272",
@@ -5281,7 +5417,9 @@
       "note": "系统评估中国城市人口统计口径：由于行政区划（市辖区、县级市、常住人口与户籍人口）定义变化，不同数据源给出的中国城市化率差异很大；使用中国城市人口数据必须先统一口径并说明数据来源。",
       "caveat": "讨论的是 2000 年前后的统计口径与数据；不涉及之后的普查与常住人口制度变化。",
       "cite_year": "2005",
-      "year_label": "2005"
+      "year_label": "2005",
+      "note_en": "Systematically evaluates definitions of Chinese urban population: because administrative divisions (municipal districts, county-level cities, permanent residents versus registered residents) have changed, different data sources yield widely differing urbanization rates for China; using Chinese urban population data requires first harmonizing definitions and stating the data source.",
+      "caveat_en": "Discusses statistical definitions and data around 2000; it does not cover later census and permanent-resident system changes."
     },
     {
       "id": "10.1016/j.rse.2014.02.015",
@@ -5379,7 +5517,9 @@
       "note": "给出土地变化面积估计与精度评估的“良好实践”：用概率抽样（推荐分层随机抽样）获取参考数据，以混淆矩阵为基础、按各层地图面积加权估计用户精度、生产者精度与总体精度，并用误差调整得到无偏面积估计与置信区间。",
       "caveat": "面向基于样本的精度评估；参考数据本身的质量与时空一致性是前提，不适用于便利样本。",
       "cite_year": "2014",
-      "year_label": "2014"
+      "year_label": "2014",
+      "note_en": "Provides good practices for land-change area estimation and accuracy assessment: collect reference data by probability sampling (stratified random sampling recommended), estimate user's, producer's, and overall accuracy from a confusion matrix weighted by mapped area in each stratum, and derive unbiased area estimates with confidence intervals via error adjustment.",
+      "caveat_en": "Oriented to sample-based accuracy assessment; the quality and spatiotemporal consistency of reference data are prerequisites, and it does not apply to convenience samples."
     },
     {
       "id": "10.1111/ecog.02881",
@@ -5632,7 +5772,9 @@
       "note": "系统说明交叉验证在具有时间、空间、层级或系统发育结构的数据上会失效：随机划分会让训练与测试样本相关，导致过高的泛化估计；给出分块（block）、留一区域等划分策略与选择建议。",
       "caveat": "方法学综述，不提供自动选择划分方案的算法；效果依赖块大小与数据的相关结构。",
       "cite_year": "2017",
-      "year_label": "2017"
+      "year_label": "2017",
+      "note_en": "Explains systematically why cross-validation fails on data with temporal, spatial, hierarchical, or phylogenetic structure: random splits make training and test samples dependent, producing overly optimistic generalization estimates; it presents blocking, leave-one-region-out, and other splitting strategies with guidance on choosing among them.",
+      "caveat_en": "A methodological review that offers no algorithm for automatically choosing a splitting scheme; effectiveness depends on block size and the data's dependence structure."
     },
     {
       "id": "10.1038/s41467-020-18321-y",
@@ -5833,7 +5975,9 @@
       "year_label": "2020",
       "override": {
         "page": "4540"
-      }
+      },
+      "note_en": "Compares random versus spatial cross-validation for large-scale ecological mapping models: high accuracy under random splits drops sharply under spatially independent validation, showing that spatial autocorrelation makes random validation severely overestimate a model's extrapolation ability.",
+      "caveat_en": "Based on a specific ecological remote-sensing mapping case; the conclusion emphasizes validation design rather than rejecting particular models."
     },
     {
       "id": "openshaw-1984-modifiable-areal",
@@ -5865,7 +6009,9 @@
       "note": "提出可塑性面积单元问题（MAUP）：普查区、网格、行政区等统计单元并非自然单元，聚合分析的结果同时依赖单元大小（尺度效应）与划分方式（分区效应）；分析者应检验结论对单元划分的敏感性。",
       "caveat": "1984 年专著，偏统计敏感性分析；对个体层面数据不适用。出版记录标为 1983，通行引用为 1984。",
       "cite_year": "1984",
-      "year_label": "1984"
+      "year_label": "1984",
+      "note_en": "Introduces the modifiable areal unit problem (MAUP): statistical units such as census tracts, grid cells, and administrative districts are not natural units, and aggregated results depend on both unit size (scale effect) and zoning (zoning effect); analysts should test how sensitive conclusions are to unit delineation.",
+      "caveat_en": "A 1984 monograph focused on statistical sensitivity analysis; it does not apply to individual-level data. Publication records list 1983, while common citations use 1984."
     },
     {
       "id": "10.4324/9780203016114",
@@ -5903,7 +6049,9 @@
       "note": "系统论述 GIS 与环境模型中的误差传播：输入不确定性可用随机场误差模型刻画，经空间操作与模型运算后传播到输出，可通过泰勒近似或蒙特卡洛模拟量化；结果对模型非线性与输入误差的空间相关结构敏感。",
       "caveat": "1998 年专著，侧重连续型数值误差与确定性环境模型；不涉及分类误差、深度学习或现代时空误差方法。",
       "cite_year": "1998",
-      "year_label": "1998"
+      "year_label": "1998",
+      "note_en": "Systematically treats error propagation in GIS and environmental models: input uncertainty can be represented by random-field error models and propagated through spatial operations and model computations to outputs, quantified via Taylor approximations or Monte Carlo simulation; results are sensitive to model nonlinearity and the spatial correlation structure of input errors.",
+      "caveat_en": "A 1998 monograph focused on continuous numerical error and deterministic environmental models; it does not cover classification error, deep learning, or modern spatiotemporal error methods."
     },
     {
       "id": "10.4324/9780203471326",
@@ -5953,7 +6101,9 @@
       "note": "从地理信息科学角度系统讨论“不确定性”：区分位置、属性、时间与关系的不确定性，介绍概率、模糊与证据等表示与传播方法，主张把不确定性显式纳入 GIS 数据模型与分析流程。",
       "caveat": "2002 年专著，偏经典空间数据模型；不涉及机器学习与遥感深度学习的预测不确定性。",
       "cite_year": "2002",
-      "year_label": "2002"
+      "year_label": "2002",
+      "note_en": "Discusses 'uncertainty' from a GIScience perspective: it distinguishes uncertainty in location, attributes, time, and relations, introduces probabilistic, fuzzy, and evidential representation and propagation methods, and argues for explicitly incorporating uncertainty into GIS data models and analytical workflows.",
+      "caveat_en": "A 2002 monograph centered on classic spatial data models; it does not cover predictive uncertainty in machine learning or remote-sensing deep learning."
     },
     {
       "id": "10.1007/978-3-319-08180-9_14",
@@ -6003,7 +6153,9 @@
       "note": "以百度地图为参照评估中国 OpenStreetMap 的完整性与位置精度：2011–2013 年全国超过 94% 的区域属于要素很少或没有的“不完整区域”，北京、上海最完整；约 71% 的 OSM 数据比百度简略，平均约 66% 的数据准确。",
       "caveat": "数据为 2011–2013 年；参照是百度地图而非权威测绘数据；不能当作今天中国 OSM 的现状。",
       "cite_year": "2014",
-      "year_label": "2014"
+      "year_label": "2014",
+      "note_en": "Assesses the completeness and positional accuracy of OpenStreetMap in China against Baidu Maps as a reference: in 2011–2013, over 94% of the country fell into 'incomplete areas' with few or no features, with Beijing and Shanghai most complete; about 71% of OSM data were less detailed than Baidu's, and on average about 66% of the data were accurate.",
+      "caveat_en": "Data are from 2011–2013; the reference is Baidu Maps rather than authoritative surveying data; it should not be taken as the current state of OSM in China."
     },
     {
       "id": "10.1016/j.jum.2015.10.001",
@@ -6089,7 +6241,9 @@
       "note": "用 2014 年 5 月中国 OSM 路网分析 340 个地级市的道路密度与类型多样性：东部整体较高、中部差异明显、西部路网密度低；并讨论了 OSM 的信息采集机制。",
       "caveat": "只反映 2014 年 5 月的 OSM 路网；分析的是密度与类型多样性，不是完整性或位置精度评估。",
       "cite_year": "2015",
-      "year_label": "2015"
+      "year_label": "2015",
+      "note_en": "Uses the May 2014 OpenStreetMap road network in China to analyze road density and type diversity in 340 prefecture-level cities: values are generally higher in the east, vary markedly in the center, and road density is low in the west; it also discusses how OSM information is collected.",
+      "caveat_en": "Reflects only the May 2014 OSM road network; it analyzes density and type diversity, not completeness or positional accuracy."
     },
     {
       "id": "10.1080/10095020.2024.2356238",
@@ -6222,7 +6376,9 @@
       "note": "用 EWM-TOPSIS 与 GDP 建模评估 2014–2020 年中国多尺度 OSM 数据质量：全国尺度质量先升后降再趋稳，省、市尺度差异显著并受人口与地理环境影响；评价指标包括路网长度完整性、道路名称属性完整度、POI 名称属性完整度与 POI 更新频率等。",
       "caveat": "评价指标与权重是作者构建的；数据截至 2020 年，不保证今天仍相同。",
       "cite_year": "2025",
-      "year_label": "2025"
+      "year_label": "2025",
+      "note_en": "Uses EWM-TOPSIS and GDP modeling to evaluate the quality of multiscale OpenStreetMap data in China from 2014 to 2020: quality at the national scale first rose, then fell, then stabilized, while provincial and city differences are pronounced and influenced by population and geography; indicators include road-length completeness, road-name attribute completeness, POI-name attribute completeness, and POI update frequency.",
+      "caveat_en": "The evaluation indicators and weights are constructed by the authors; data end in 2020 and are not guaranteed to hold today."
     },
     {
       "id": "10.1038/sdata.2016.18",
@@ -6979,7 +7135,9 @@
       "year_label": "2016",
       "override": {
         "page": "160018"
-      }
+      },
+      "note_en": "Introduces the FAIR principles: scientific data should be Findable, Accessible, Interoperable, and Reusable, with specific requirements for each (persistent identifiers, metadata, open licenses, provenance, etc.); it argues that data management should make data discoverable and usable by machines as well.",
+      "caveat_en": "A principles framework, not a compliance standard or certification; implementation requires domain metadata standards and infrastructure."
     },
     {
       "id": "10.1371/journal.pcbi.1004525",
@@ -7030,7 +7188,9 @@
       "note": "给出撰写数据管理计划的十条简单规则：说明数据的类型、格式、标准与元数据，明确存储、备份、安全、归档与共享安排，以及角色与预算；强调数据管理计划应贯穿项目全周期。",
       "caveat": "面向科研项目的数据管理建议，不涉及具体法规合规；要点据摘要与通识，未核全文。",
       "cite_year": "2015",
-      "year_label": "2015"
+      "year_label": "2015",
+      "note_en": "Offers ten simple rules for writing a data management plan: specify data types, formats, standards, and metadata; define storage, backup, security, archiving, and sharing arrangements; and assign roles and budget; it stresses that the plan should cover the full project lifecycle.",
+      "caveat_en": "Advice on data management for research projects that does not address specific legal compliance; the summary relies on the abstract and general knowledge, not a full-text check."
     },
     {
       "id": "10.7717/peerj-cs.1",
@@ -7392,7 +7552,9 @@
       "note": "提出实现“被引用数据”的人机可访问性的建议：用持久标识符（如 DOI）标识数据集，把数据引用与文献引用关联，提供机器可读的元数据与许可，让数据可被发现、引用与重用。",
       "caveat": "立场性/建议性文章；实施依赖数据仓储与出版商的协作。",
       "cite_year": "2015",
-      "year_label": "2015"
+      "year_label": "2015",
+      "note_en": "Proposes recommendations for making 'cited data' accessible to humans and machines: identify datasets with persistent identifiers (such as DOIs), link data citations to literature citations, and provide machine-readable metadata and licenses so that data can be discovered, cited, and reused.",
+      "caveat_en": "A position/recommendation paper; implementation depends on collaboration among data repositories and publishers."
     },
     {
       "id": "10.1126/science.aac4716",
@@ -7432,7 +7594,9 @@
       "year_label": "2015",
       "override": {
         "page": "aac4716"
-      }
+      },
+      "note_en": "A large-scale replication of 100 psychology studies finds that only about 36% of replications reached statistical significance and effect sizes averaged about half of the original estimates, indicating that the reproducibility of published psychology findings has been overestimated.",
+      "caveat_en": "Covers psychology journal articles from around 2008; the sample and field are limited, and replication criteria and selective inclusion affect the results."
     },
     {
       "id": "10.1177/0956797611417632",
@@ -7506,7 +7670,9 @@
       "note": "通过实验与模拟表明，研究者未披露的“分析自由度”（选择因变量、剔除被试、增加协变量、选择分组等）可以轻易把不显著结果变成显著；主张报告所有变量、样本与分析决策，或做预注册。",
       "caveat": "模拟基于心理学常见做法；不意味着所有显著结果都不可信。",
       "cite_year": "2011",
-      "year_label": "2011"
+      "year_label": "2011",
+      "note_en": "Experiments and simulations show that undisclosed 'researcher degrees of freedom' (choosing dependent variables, dropping participants, adding covariates, selecting subgroups, etc.) can easily turn a nonsignificant result into a significant one; it argues for reporting all variables, samples, and analytical decisions, or preregistering.",
+      "caveat_en": "Simulations are based on common practices in psychology; this does not imply that all significant results are untrustworthy."
     },
     {
       "id": "10.1511/2014.111.460",
@@ -7556,7 +7722,9 @@
       "note": "提出“研究者自由度”与“分岔路径的花园”（garden of forking paths）：即使没有显式 p-hacking，数据依赖的分析选择也会导致假阳性；主张预先指定分析计划并报告不确定性。",
       "caveat": "评论性文章，案例来自心理学；不提供如何纠正已发表结果的统一方法。",
       "cite_year": "2014",
-      "year_label": "2014"
+      "year_label": "2014",
+      "note_en": "Introduces 'researcher degrees of freedom' and the 'garden of forking paths': even without explicit p-hacking, data-dependent analytical choices can produce false positives; it argues for prespecifying analysis plans and reporting uncertainty.",
+      "caveat_en": "A commentary using examples from psychology; it offers no uniform method for correcting published results."
     },
     {
       "id": "10.1371/journal.pmed.0020124",
@@ -7594,7 +7762,9 @@
       "note": "论证在多数研究设计下，已发表的研究发现为真的概率可能低于 50%：小样本、小效应、大量检验、研究者灵活性、利益冲突与热门领域都会降低正预测值；给出提高可靠性的原则。",
       "caveat": "是概率论证与元研究，不是对某个具体领域的实证审计；“多数为假”的结论依赖假设参数。",
       "cite_year": "2005",
-      "year_label": "2005"
+      "year_label": "2005",
+      "note_en": "Argues that for many research designs the probability that a published finding is true may be below 50%: small samples, small effects, many tests, researcher flexibility, conflicts of interest, and hot fields all lower the positive predictive value; it offers principles for improving reliability.",
+      "caveat_en": "A probabilistic argument and meta-research, not an empirical audit of a specific field; the conclusion that most findings are false depends on assumed parameters."
     },
     {
       "id": "10.1038/s41562-016-0021",
@@ -7743,7 +7913,9 @@
       "year_label": "2017",
       "override": {
         "page": "0021"
-      }
+      },
+      "note_en": "A manifesto for reproducible science that proposes systemic reform across study design, preregistration, open data and code, reporting standards, peer review, and incentives; it treats reproducibility as central to the scientific method rather than an after-the-fact fix.",
+      "caveat_en": "A programmatic article; the effects of specific reforms need to be evaluated individually."
     },
     {
       "id": "10.1073/pnas.1708274114",
@@ -7844,7 +8016,9 @@
       "note": "倡导预注册（preregistration）：在收集或分析数据前公开研究设计与分析计划，区分验证性研究与探索性研究，减少研究者自由度与报告偏倚；并讨论预注册的模板、平台与局限。",
       "caveat": "预注册不能消除设计本身的缺陷；探索性研究需要以不同方式报告。",
       "cite_year": "2018",
-      "year_label": "2018"
+      "year_label": "2018",
+      "note_en": "Advocates preregistration: publicly stating the study design and analysis plan before collecting or analyzing data, distinguishing confirmatory from exploratory research, and reducing researcher degrees of freedom and reporting bias; it also discusses templates, platforms, and limits of preregistration.",
+      "caveat_en": "Preregistration cannot fix flawed designs; exploratory research needs to be reported differently."
     },
     {
       "id": "10.1126/scitranslmed.aaf5027",
@@ -7921,7 +8095,9 @@
       "year_label": "2016",
       "override": {
         "page": "341ps12"
-      }
+      },
+      "note_en": "Distinguishes several meanings of 'reproducibility'—methods reproducibility, results reproducibility, and inferential reproducibility—and discusses the requirements each places on data, code, and reporting.",
+      "caveat_en": "A conceptual article; terminology remains used inconsistently across disciplines."
     },
     {
       "id": "10.1089/big.2013.0042",
@@ -7966,7 +8142,9 @@
       "note": "讨论大数据在城市科学中的用途：把规划形式化为计算问题，并指出即使数据充足，大规模城市的全面规划在计算上也不可行；城市本质上是嵌入空间的自组织社会网络，大数据的首要作用是促进信息流动、学习与协调。",
       "caveat": "观点性/综述性文章，不提供具体数据集或实证模型。",
       "cite_year": "2014",
-      "year_label": "2014"
+      "year_label": "2014",
+      "note_en": "Discusses the use of big data in urban science: it formalizes planning as a computational problem and notes that even with abundant data, comprehensive planning of large cities is computationally infeasible; cities are fundamentally spatially embedded self-organizing social networks, and the main role of big data is to foster information flow, learning, and coordination.",
+      "caveat_en": "An opinion/review article that provides no specific datasets or empirical models."
     },
     {
       "id": "10.1093/acprof:oso/9780199206650.001.0001",
@@ -8007,7 +8185,9 @@
       "year_label": "2010",
       "override": {
         "title": "Networks: An introduction"
-      }
+      },
+      "note_en": "A systematic textbook on network science, from graph theory and network measures, random graphs and configuration models, and community structure to dynamics and spreading on networks; it provides a unified framework for network data collection, statistical analysis, and modeling.",
+      "caveat_en": "A textbook (2010 edition); it does not cover later graph neural networks or large models."
     },
     {
       "id": "10.1126/science.286.5439.509",
@@ -8065,7 +8245,9 @@
       "note": "提出增长与优先连接（preferential attachment）机制，解释为什么许多真实网络呈幂律度分布（无标度网络）：新节点更倾向于连接度数高的节点，产生“富者愈富”的枢纽。",
       "caveat": "给出的是理想化的生成机制；真实网络是否符合幂律需要统计检验，不能仅凭双对数图判断（见 Clauset et al., 2009）。",
       "cite_year": "1999",
-      "year_label": "1999"
+      "year_label": "1999",
+      "note_en": "Proposes growth and preferential attachment to explain why many real networks show power-law degree distributions (scale-free networks): new nodes tend to connect to high-degree nodes, producing 'rich-get-richer' hubs.",
+      "caveat_en": "It offers an idealized generative mechanism; whether real networks follow a power law requires statistical testing and cannot be judged from a log-log plot alone (see Clauset et al., 2009)."
     },
     {
       "id": "10.1145/1150402.1150479",
@@ -8123,7 +8305,9 @@
       "note": "系统比较大规模图的各种抽样方法（随机节点、随机边、随机游走、森林火灾等），发现随机游走与森林火灾抽样能较好保留度分布与路径等结构性质；为网络数据的抽样偏差与可扩展分析提供依据。",
       "caveat": "比较基于特定大型真实网络；抽样效果依赖图类型与目标统计量。",
       "cite_year": "2006",
-      "year_label": "2006"
+      "year_label": "2006",
+      "note_en": "Systematically compares sampling methods for large graphs (random nodes, random edges, random walks, forest fire, etc.) and finds that random-walk and forest-fire sampling preserve structural properties such as degree distribution and path lengths relatively well; this informs sampling bias and scalable analysis of network data.",
+      "caveat_en": "Comparisons are based on specific large real networks; sampling performance depends on graph type and the target statistic."
     },
     {
       "id": "10.1038/nature06830",
@@ -8185,7 +8369,9 @@
       "note": "提出用层次随机图模型（HRG）预测网络中的缺失边：真实网络（如蛋白质网络、社交网络）常呈层次模块结构，HRG 能较好拟合网络结构并预测未观测到的连接。",
       "caveat": "模型假设网络具有层次模块性；对不存在层次结构的网络效果有限。",
       "cite_year": "2008",
-      "year_label": "2008"
+      "year_label": "2008",
+      "note_en": "Proposes using hierarchical random graph (HRG) models to predict missing edges in networks: real networks (such as protein and social networks) often have hierarchical modular structure, and HRGs fit network structure well and predict unobserved links.",
+      "caveat_en": "The model assumes hierarchical modularity; it is of limited use for networks without hierarchical structure."
     },
     {
       "id": "10.1073/pnas.0501179102",
@@ -8259,7 +8445,9 @@
       "note": "证明对无标度网络抽样得到的子网通常不再是标度无关的：有限的点或边抽样会截断尾部，并在小样本下产生近似指数型的度分布；提醒研究者区分“网络本身无标度”与“抽样导致的表象”。",
       "caveat": "理论/模拟分析，针对随机节点抽样；不同抽样机制（如按边抽样）结论不同。",
       "cite_year": "2005",
-      "year_label": "2005"
+      "year_label": "2005",
+      "note_en": "Shows that subnetworks sampled from scale-free networks are generally no longer scale-free: finite node or edge sampling truncates the tail and yields approximately exponential degree distributions in small samples; it warns researchers to distinguish a genuinely scale-free network from an artifact of sampling.",
+      "caveat_en": "A theoretical/simulation analysis for random node sampling; different sampling mechanisms (such as edge-based sampling) give different conclusions."
     },
     {
       "id": "10.1177/0049124111404820",
@@ -8317,7 +8505,9 @@
       "note": "论证在观测性社会网络研究中，同质性（homophily，相似的人相连）与传染/影响（contagion）在横截面数据上一般不可区分：两者都会产生相同的网络—行为相关性；需要纵向数据、工具变量或实验设计才能识别因果影响。",
       "caveat": "理论性论文；不否认影响的存在，而是指出识别条件。",
       "cite_year": "2011",
-      "year_label": "2011"
+      "year_label": "2011",
+      "note_en": "Argues that in observational social-network research, homophily (similar people connect) and contagion/influence are generally indistinguishable in cross-sectional data because both produce the same network–behavior association; longitudinal data, instrumental variables, or experimental designs are needed to identify causal influence.",
+      "caveat_en": "A theoretical paper; it does not deny that influence exists but identifies the conditions for identifying it."
     },
     {
       "id": "10.1137/070710111",
@@ -8379,7 +8569,9 @@
       "note": "给出幂律分布的经验数据检验与参数估计方法：用最大似然估计指数、KS 距离检验，并与对数正态、指数等备择分布做似然比比较；批评仅用直方图与双对数线性的做法。",
       "caveat": "方法依赖样本量与尾部选择；不能证明生成机制。",
       "cite_year": "2009",
-      "year_label": "2009"
+      "year_label": "2009",
+      "note_en": "Provides methods for testing and estimating power-law distributions in empirical data: maximum-likelihood estimation of the exponent, a Kolmogorov–Smirnov distance test, and likelihood-ratio comparisons with alternative distributions such as lognormal and exponential; it criticizes relying on histograms and log-log linearity alone.",
+      "caveat_en": "The method depends on sample size and choice of tail; it cannot establish a generative mechanism."
     },
     {
       "id": "10.1038/s41467-019-08746-5",
@@ -8434,7 +8626,9 @@
       "year_label": "2019",
       "override": {
         "page": "1017"
-      }
+      },
+      "note_en": "Reanalyzes nearly 1,000 real networks with rigorous statistical tests and finds that only a small fraction (about 4%) have degree distributions consistent with a power law, and most of those only over a limited tail; 'scale-free networks' are empirically far rarer than assumed.",
+      "caveat_en": "Conclusions depend on dataset selection and test criteria; it does not deny degree heterogeneity or the existence of hubs."
     },
     {
       "id": "10.1038/s42254-018-0002-6",
@@ -8534,7 +8728,9 @@
       "note": "综述真实网络的统计物理：从最大熵与指数随机图模型到配置模型与零模型，讨论度关联、社区、富人俱乐部等结构的统计检验，强调需要与零模型比较而不是只看描述性指标。",
       "caveat": "综述性文章；方法偏网络结构与零模型，不涉及深度学习。",
       "cite_year": "2019",
-      "year_label": "2019"
+      "year_label": "2019",
+      "note_en": "Reviews the statistical physics of real-world networks, from maximum-entropy and exponential random graph models to configuration models and null models, discussing statistical tests for degree correlations, communities, rich clubs, and other structures; it stresses comparison with null models rather than descriptive metrics alone.",
+      "caveat_en": "A review whose methods center on network structure and null models; it does not address deep learning."
     },
     {
       "id": "10.1007/978-1-4939-0983-4",
@@ -8584,7 +8780,9 @@
       "note": "网络数据分析的 R 实践教材：涵盖网络数据的导入与表示、描述性统计、图模型、社区发现、网络抽样与推断，并配套 igraph 等工具；把网络数据当作有依赖结构的统计数据来处理。",
       "caveat": "教材，侧重静态网络与 R 工具；不涉及时空网络或图神经网络。",
       "cite_year": "2014",
-      "year_label": "2014"
+      "year_label": "2014",
+      "note_en": "A practical R textbook for network data analysis covering import and representation, descriptive statistics, graph models, community detection, and network sampling and inference, with tools such as igraph; it treats network data as statistical data with dependence structure.",
+      "caveat_en": "A textbook focused on static networks and R tools; it does not cover spatiotemporal networks or graph neural networks."
     },
     {
       "id": "10.1038/srep01376",
@@ -8661,7 +8859,9 @@
       "year_label": "2013",
       "override": {
         "page": "1376"
-      }
+      },
+      "note_en": "Analyzes mobility metadata from 1.5 million anonymous mobile-phone users and finds human trajectories highly unique: just 4 spatiotemporal points (at hourly resolution) uniquely identify 95% of individuals; conventional anonymization (coarsening, hashing) poorly prevents re-identification, and mobility data need a new privacy framework.",
+      "caveat_en": "Mobile-phone data from a single country; the '4 points' finding depends on the data's spatiotemporal resolution."
     },
     {
       "id": "10.1561/0400000042",
@@ -8725,7 +8925,9 @@
       "note": "差分隐私的权威入门：通过在输出上加噪，使数据集中任何个体的存在与否几乎不改变输出分布，从而提供可证明、可组合的隐私保证；系统介绍 Laplace/指数机制、组合定理与差分隐私机器学习。",
       "caveat": "理论教材；隐私预算 ε 与效用之间的权衡需结合具体应用，不给出位置数据特有的处理方法。",
       "cite_year": "2014",
-      "year_label": "2014"
+      "year_label": "2014",
+      "note_en": "An authoritative introduction to differential privacy: adding noise to outputs makes the presence or absence of any individual in a dataset barely change the output distribution, yielding provable, composable privacy guarantees; it systematically covers the Laplace and exponential mechanisms, composition theorems, and differentially private machine learning.",
+      "caveat_en": "A theoretical textbook; the trade-off between the privacy budget ε and utility must be set for each application, and no location-data-specific treatment is given."
     },
     {
       "id": "10.7551/mitpress/11805.001.0001",
@@ -8775,7 +8977,9 @@
       "note": "提出数据女性主义：数据不是中立的，权力结构决定谁被计数、如何分类、为谁服务；主张用交叉性视角与参与式方法重新审视数据收集、可视化与算法，把数据实践与正义目标联系起来。",
       "caveat": "理论性/规范性著作，案例以欧美为主；不提供统一的技术方案。",
       "cite_year": "2020",
-      "year_label": "2020"
+      "year_label": "2020",
+      "note_en": "Proposes data feminism: data are not neutral, and power structures determine who is counted, how they are classified, and whom data serve; it argues for re-examining data collection, visualization, and algorithms through intersectional and participatory approaches, linking data practice to justice goals.",
+      "caveat_en": "A theoretical/normative book with mainly European and American cases; it offers no unified technical solution."
     },
     {
       "id": "zuboff-2019-age-surveillance",
@@ -8807,7 +9011,9 @@
       "note": "提出“监控资本主义”：平台把人类经验转化为可预测的行为数据，用于行为修正与商业变现；数据不是副产品而是核心资产，主张这种逻辑侵蚀个体自主与民主制度。",
       "caveat": "观点性/理论性著作，案例以大型科技公司为主；不是实证评估，也不代表所有数据商业模式的结论。",
       "cite_year": "2019",
-      "year_label": "2019"
+      "year_label": "2019",
+      "note_en": "Introduces 'surveillance capitalism': platforms turn human experience into predictable behavioral data used for behavioral modification and commercial monetization; data are a core asset rather than a byproduct, and this logic erodes individual autonomy and democratic institutions.",
+      "caveat_en": "An argument-driven/theoretical book with cases mainly from large technology companies; it is not an empirical evaluation and does not represent conclusions about all data-driven business models."
     },
     {
       "id": "10.1098/rsta.2016.0360",
@@ -8875,7 +9081,9 @@
       "note": "界定“数据伦理”的三大议题：信息与数据本身的价值与隐私、数据处理的伦理（如算法决策与责任）以及数据治理与政策；主张数据伦理是应对数字社会伦理问题的新框架，而非隐私法的附属。",
       "caveat": "纲领性文章，未给出具体规则或合规标准。",
       "cite_year": "2016",
-      "year_label": "2016"
+      "year_label": "2016",
+      "note_en": "Defines three core topics of 'data ethics': the value and privacy of information and data themselves, the ethics of data processing (such as algorithmic decision-making and responsibility), and data governance and policy; it argues that data ethics is a new framework for ethical problems in digital societies rather than an appendage to privacy law.",
+      "caveat_en": "A programmatic article that provides no specific rules or compliance standards."
     },
     {
       "id": "10.5334/dsj-2020-043",
@@ -9072,7 +9280,9 @@
       "year_label": "2020",
       "override": {
         "page": "43"
-      }
+      },
+      "note_en": "Introduces the CARE principles (Collective Benefit, Authority to Control, Responsibility, Ethics): Indigenous data governance should serve collective benefit, Indigenous control over data, responsibility, and ethics; they complement FAIR and emphasize data sovereignty.",
+      "caveat_en": "A normative framework for Indigenous data governance; it does not apply to ordinary commercial datasets."
     },
     {
       "id": "10.1145/1629175.1629210",
@@ -9130,7 +9340,9 @@
       "note": "提出数据治理的决策框架：明确决策权与问责制（谁决定、谁负责），围绕数据原则、数据质量、元数据、数据访问与数据生命周期五类决策领域；主张数据治理是组织层面的设计与协商，不只是 IT 项目。",
       "caveat": "面向企业数据治理，2010 年的框架；不涉及个人数据保护法的合规义务。",
       "cite_year": "2010",
-      "year_label": "2010"
+      "year_label": "2010",
+      "note_en": "Proposes a decision framework for data governance: clarify decision rights and accountability (who decides and who is responsible) across five decision domains—data principles, data quality, metadata, data access, and the data lifecycle; it argues that data governance is organizational design and negotiation, not just an IT project.",
+      "caveat_en": "A 2010 framework for enterprise data governance; it does not address compliance obligations under personal-data-protection law."
     },
     {
       "id": "10.2966/scrip.170220.389",
@@ -9168,7 +9380,9 @@
       "note": "讨论算法与 AI 在非洲的“殖民”问题：技术转移常以西方数据、概念与基础设施为中心，忽视非洲本地情境与知识；主张去殖民化的 AI 研究与实践，包括本地数据主权与参与。",
       "caveat": "评论性文章（SCRIPTed 2020，按 Crossref 注册年份为 2020；种子常写 2021）；非实证研究。",
       "cite_year": "2020",
-      "year_label": "2020"
+      "year_label": "2020",
+      "note_en": "Discusses the 'colonization' of algorithms and AI in Africa: technology transfer often centers on Western data, concepts, and infrastructures while neglecting local African contexts and knowledge; it argues for decolonial AI research and practice, including local data sovereignty and participation.",
+      "caveat_en": "A commentary (SCRIPTed 2020; the Crossref registration year is 2020, though the seed often says 2021); not an empirical study."
     },
     {
       "id": "european-union-2016-regulation",
@@ -9203,7 +9417,9 @@
       "override": {
         "title": "Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data (General Data Protection Regulation)"
       },
-      "cite_as": "GDPR"
+      "cite_as": "GDPR",
+      "note_en": "The baseline EU data-protection rules: they set out lawful bases for processing personal data (consent, contract, legal obligation, etc.), data-subject rights (access, rectification, erasure, portability, etc.), controller and processor obligations, data protection officers and impact assessments, cross-border transfer rules, and supervisory authorities; they apply to processors established in the EU and to non-EU processors that offer goods or services to EU residents or monitor their behavior.",
+      "caveat_en": "The latest official EUR-Lex version (including corrections) governs; this entry is an overview paraphrase, not legal advice, and does not verify the full text article by article."
     },
     {
       "id": "uk-parliament-2018-data",
@@ -9238,7 +9454,9 @@
       "override": {
         "title": "Data Protection Act 2018"
       },
-      "cite_as": "DPA 2018"
+      "cite_as": "DPA 2018",
+      "note_en": "The main UK legislation implementing the GDPR and establishing the 'UK GDPR' (2018 c. 12): it sets rules for personal-data processing, special treatment for law enforcement and intelligence purposes, the duties and penalties of the Information Commissioner's Office (ICO), and data-subject rights and exemptions.",
+      "caveat_en": "The latest version on legislation.gov.uk governs; this entry is an overview paraphrase, not legal advice, and does not verify the full text article by article."
     },
     {
       "id": "national-archives-uk-2014",
@@ -9273,7 +9491,9 @@
       "override": {
         "title": "Open Government Licence for public sector information (Version 3.0)"
       },
-      "cite_as": "OGL 3.0"
+      "cite_as": "OGL 3.0",
+      "note_en": "Permits copying, publishing, distributing, adapting, and commercially or non-commercially exploiting public-sector information, royalty-free, worldwide, perpetual, and non-exclusive; use requires attribution (identify the source and link to the license), must not imply official endorsement or distort the information, and grants no rights over personal data or third-party rights.",
+      "caveat_en": "The latest version from The National Archives governs; it covers only information marked with this license and does not extend to personal data or third-party content; this entry is an overview paraphrase."
     },
     {
       "id": "california-office-attorney-general",
@@ -9308,7 +9528,9 @@
       "override": {
         "title": "California Consumer Privacy Act (CCPA) (Cal. Civ. Code § 1798.100 et seq., as amended by the California Privacy Rights Act of 2020)"
       },
-      "cite_as": "CCPA"
+      "cite_as": "CCPA",
+      "note_en": "Grants California consumers rights to know, delete, correct, opt out of 'sale or sharing', and limit the use of sensitive personal information, and requires businesses to provide privacy notices and meet service-provider and contract-management obligations; the 2020 CPRA amendment (effective 2023-01-01) strengthened sensitive-information and data-minimization requirements and established the California Privacy Protection Agency.",
+      "caveat_en": "The official texts from the California Attorney General and the CPRA govern; this entry is an overview paraphrase, not legal advice, and does not verify the full text article by article."
     },
     {
       "id": "u-s-department-health",
@@ -9343,7 +9565,9 @@
       "override": {
         "title": "Health Insurance Portability and Accountability Act of 1996 (HIPAA), Public Law 104-191"
       },
-      "cite_as": "HIPAA"
+      "cite_as": "HIPAA",
+      "note_en": "The US federal framework for health-information privacy and security: HIPAA authorizes the Privacy Rule (use and disclosure, minimum necessary, patient rights) and the Security Rule (administrative, physical, and technical safeguards for electronic health information), applying to health-care providers, health plans, clearinghouses, and their business associates.",
+      "caveat_en": "Detailed rules are in 45 CFR Parts 160/164 and official HHS pages; this entry is an overview paraphrase, not legal advice, and does not verify the full text article by article."
     },
     {
       "id": "personal-information-protection-commission",
@@ -9378,7 +9602,9 @@
       "override": {
         "title": "Act on the Protection of Personal Information (Act No. 57 of 2003)"
       },
-      "cite_as": "APPI"
+      "cite_as": "APPI",
+      "note_en": "Japan's basic law on personal information protection: it sets obligations for personal-information handlers, protection of special-care-required personal information (sensitive information), rules for third-party and cross-border provision, handling of anonymized and pseudonymized information, and supervision by the Personal Information Protection Commission (PPC).",
+      "caveat_en": "Only the Japanese original has legal effect, and English translations are for reference only; the latest PPC version governs, and this entry is an overview paraphrase."
     },
     {
       "id": "digital-agency-japan-2024",
@@ -9413,7 +9639,9 @@
       "override": {
         "title": "Public Data License (Version 1.0)"
       },
-      "cite_as": "PDL 1.0"
+      "cite_as": "PDL 1.0",
+      "note_en": "Version 1.0 of Japan's Terms of Use for Public Data (established 2024-07-05, replacing the Government Standard Terms of Use 2.0): it is compatible with CC BY 4.0 and permits commercial and non-commercial use, copying, adaptation, and redistribution, provided the source is credited, the data are not distorted or passed off as official, and laws and public order are respected; it does not guarantee data accuracy.",
+      "caveat_en": "The English page is an unofficial reference translation, and the Japanese original governs; this entry is an overview paraphrase and does not verify the full text article by article."
     },
     {
       "id": "hong-kong-special-administrative",
@@ -9448,7 +9676,9 @@
       "override": {
         "title": "Personal Data (Privacy) Ordinance (Cap. 486)"
       },
-      "cite_as": "PDPO"
+      "cite_as": "PDPO",
+      "note_en": "Hong Kong's core personal-data privacy legislation (enacted 1995, substantially amended in 2012): six data protection principles (DPP1–6) govern collection (lawful, fair, purpose-limited), accuracy, retention, security, openness, and access and correction rights for personal data, applying to public and private bodies, and it also sets obligations for direct marketing and data disclosure.",
+      "caveat_en": "The latest version of Hong Kong's electronic legislation governs; this entry is an overview paraphrase, not legal advice, and does not verify the full text article by article."
     },
     {
       "id": "government-hong-kong-special",
@@ -9483,7 +9713,9 @@
       "override": {
         "title": "Terms and Conditions of Use of DATA.GOV.HK"
       },
-      "cite_as": "DATA.GOV.HK Terms"
+      "cite_as": "DATA.GOV.HK Terms",
+      "note_en": "Permits free browsing, downloading, distribution, copying, linking, and printing of data for commercial and non-commercial use, subject to the terms of use: users must clearly acknowledge the data source, recognize the intellectual property rights of the government and relevant bodies, indemnify against related claims, and not imply official endorsement; the page is marked Version 1.2 (updated 2025-05-26).",
+      "caveat_en": "The latest terms on data.gov.hk govern; this entry is an overview paraphrase and does not verify the full text article by article."
     },
     {
       "id": "10.2139/ssrn.3836348",
@@ -9523,7 +9755,9 @@
       "note": "统计全球已有 145 个司法辖区制定数据保护或隐私法，GDPR 已成为事实上的全球模板与“充分性”参照；同时指出各国在执法、豁免与跨境规则上仍有显著差异。",
       "caveat": "SSRN 工作论文/预印本，统计截至 2021 年；需与更新版本及各法域官方文本对照。",
       "cite_year": "2021",
-      "year_label": "2021"
+      "year_label": "2021",
+      "note_en": "Counts 145 jurisdictions worldwide with data-protection or privacy laws and notes that the GDPR has become the de facto global template and reference for 'adequacy'; it also points out significant cross-country differences in enforcement, exemptions, and cross-border rules.",
+      "caveat_en": "An SSRN working paper/preprint with counts as of 2021; it should be checked against updated versions and official texts in each jurisdiction."
     },
     {
       "id": "map-content-spec-2023",
@@ -9554,7 +9788,17 @@
       "note": "规定公开地图在表示中国版图、台湾、藏南、南海诸岛、钓鱼岛等时的内容要求与审图依据；编制和发布公开地图须按标准表示，不得漏绘、错绘（自然资规〔2023〕2号）。",
       "caveat": "部门规范性文件，具体条款以中国政府网发布的官方文本为准；本条为概览性转述，未逐条核对全文。",
       "cite_year": "2023",
-      "year_label": "2023, February 6"
+      "year_label": "2023, February 6",
+      "cite_as_en": "MNR",
+      "title_en": "Specifications for content representation on public maps",
+      "authors_en": [
+        {
+          "name": "Ministry of Natural Resources"
+        }
+      ],
+      "container_en": "State Council Gazette, gov.cn",
+      "note_en": "The Specifications for Content Representation on Public Maps set the content requirements and map approval basis for representing China's territory, Taiwan (Taiwan Province), the Zangnan region, the South China Sea islands, the Diaoyu Island and its affiliated islands, and other areas; compiling and publishing public maps must use standard representation, with no omissions or misdrawing (MNR Natural Resources Regulation [2023] No. 2).",
+      "caveat_en": "A departmental normative document; specific provisions are governed by the official text published on the Chinese government portal; this entry is an overview paraphrase and does not verify the full text article by article."
     },
     {
       "id": "map-regulation-2015",
@@ -9585,7 +9829,17 @@
       "note": "确立地图编制、审核（审图号）、出版、展示与互联网地图服务的管理制度；公开地图须依法送审，地图内容须符合国家有关规定（国务院令第664号，2016-01-01 施行）。",
       "caveat": "行政法规，具体适用以官方最新文本为准；本条为概览性转述，未逐条核对全文。",
       "cite_year": "2015",
-      "year_label": "2015, November 26"
+      "year_label": "2015, November 26",
+      "cite_as_en": "State Council",
+      "title_en": "Regulations on map administration",
+      "authors_en": [
+        {
+          "name": "State Council"
+        }
+      ],
+      "container_en": "State Council Gazette, gov.cn",
+      "note_en": "The Regulations on Map Administration establish the management regime for map compilation, review (map approval number), publication, display, and internet map services; public maps must be submitted for review according to law, and map content must comply with relevant national provisions (State Council Decree No. 664, effective 2016-01-01).",
+      "caveat_en": "An administrative regulation; application is governed by the latest official text; this entry is an overview paraphrase and does not verify the full text article by article."
     },
     {
       "id": "surveying-mapping-law-2017",
@@ -9617,7 +9871,17 @@
       "caveat": "2017 年修订，2017-07-01 施行；条文以中国人大网官方文本为准，本条为概览性转述。",
       "cite_year": "2017",
       "year_label": "2017, April 27",
-      "cite_as": "全国人大常委会"
+      "cite_as": "全国人大常委会",
+      "cite_as_en": "NPCSC",
+      "title_en": "Surveying and Mapping Law of the People's Republic of China",
+      "authors_en": [
+        {
+          "name": "Standing Committee of the National People's Congress"
+        }
+      ],
+      "container_en": "National People's Congress of the People's Republic of China",
+      "note_en": "The Surveying and Mapping Law sets the basic regime for surveying and mapping activities: qualifications, surveying datums and systems (including national surveying datums and coordinate systems), basic surveying and mapping, management and security of geographic information results, map administration, and legal liability; it provides the legal basis for collecting, producing, and using geographic data.",
+      "caveat_en": "Revised in 2017 and effective 2017-07-01; the official text on the NPC website governs, and this entry is an overview paraphrase."
     },
     {
       "id": "pipl-2021",
@@ -9649,7 +9913,17 @@
       "caveat": "2021-11-01 施行；具体适用以中国人大网官方文本与配套规定为准，本条为概览性转述。",
       "cite_year": "2021a",
       "year_label": "2021, August 20a",
-      "cite_as": "个人信息保护法"
+      "cite_as": "个人信息保护法",
+      "cite_as_en": "PIPL",
+      "title_en": "Personal Information Protection Law of the People's Republic of China",
+      "authors_en": [
+        {
+          "name": "Standing Committee of the National People's Congress"
+        }
+      ],
+      "container_en": "National People's Congress of the People's Republic of China",
+      "note_en": "The Personal Information Protection Law (PIPL) sets basic principles and lawful bases for processing personal information, notice and consent, sensitive personal information, cross-border provision, individual rights and processor obligations, and supervision and legal liability; it applies to processing the personal information of natural persons within China.",
+      "caveat_en": "Effective 2021-11-01; specific application is governed by the official text on the NPC website and supporting regulations; this entry is an overview paraphrase."
     },
     {
       "id": "dsl-2021",
@@ -9681,7 +9955,17 @@
       "caveat": "2021-09-01 施行；条文以中国人大网官方文本为准，本条为概览性转述。",
       "cite_year": "2021b",
       "year_label": "2021, June 10b",
-      "cite_as": "数据安全法"
+      "cite_as": "数据安全法",
+      "cite_as_en": "DSL",
+      "title_en": "Data Security Law of the People's Republic of China",
+      "authors_en": [
+        {
+          "name": "Standing Committee of the National People's Congress"
+        }
+      ],
+      "container_en": "National People's Congress of the People's Republic of China",
+      "note_en": "The Data Security Law (DSL) establishes systems for classified and graded data protection, data security review, data export control, and cross-border provision, and defines data processors' security obligations and legal liability; it applies to data processing activities conducted within China.",
+      "caveat_en": "Effective 2021-09-01; the official text on the NPC website governs, and this entry is an overview paraphrase."
     },
     {
       "id": "10.1109/tkde.2019.2946162",
@@ -9747,7 +10031,9 @@
         "doi": "10.1109/tkde.2019.2946162"
       },
       "note": "综述机器学习的数据收集：把数据收集拆为数据获取（data acquisition）、数据标注（labeling）与对已有数据/模型的改进，梳理各技术适用场景、数据管理视角下的取舍与研究挑战，并指出深度学习使标注数据需求更大。",
-      "caveat": "从数据管理与机器学习交叉视角写的综述，覆盖到 2019 年前后的技术；不提供统一的质量度量或法规合规条款。"
+      "caveat": "从数据管理与机器学习交叉视角写的综述，覆盖到 2019 年前后的技术；不提供统一的质量度量或法规合规条款。",
+      "note_en": "Reviews data collection for machine learning, dividing it into data acquisition, data labeling, and improvement of existing data or models; it surveys applicable scenarios, trade-offs from a data-management perspective, and research challenges, noting that deep learning increases the demand for labeled data.",
+      "caveat_en": "A review from the intersection of data management and machine learning covering work up to around 2019; it provides no unified quality metrics or regulatory compliance clauses."
     },
     {
       "id": "10.1145/3394486.3406477",
@@ -9931,7 +10217,24 @@
         "doi": "10.1145/3394486.3406477"
       },
       "note": "从机器学习任务角度综述数据质量：模型性能上界由数据质量决定；主张按设计好的指标评估数据质量并配套转换操作，强调使用数据集前先理解数据，否则分析不可靠、决策不可信。",
-      "caveat": "KDD 2020 教程短文（2 页），为概览性综述而非实证评估；具体质量指标与阈值需按任务设计。"
+      "caveat": "KDD 2020 教程短文（2 页），为概览性综述而非实证评估；具体质量指标与阈值需按任务设计。",
+      "note_en": "Reviews data quality from the perspective of machine-learning tasks: data quality sets the upper bound on model performance; it argues for assessing data quality with well-designed metrics paired with transformation operations and stresses understanding data before use, or analyses will be unreliable and decisions untrustworthy.",
+      "caveat_en": "A short KDD 2020 tutorial paper (2 pages), an overview rather than an empirical evaluation; specific quality metrics and thresholds must be designed per task."
     }
-  ]
+  ],
+  "themes_en": {
+    "数据思维的理论基础": "Foundations of data thinking",
+    "数据集的构建": "Dataset construction",
+    "数据集的评价": "Dataset evaluation",
+    "数据越多越好吗": "Is more data always better?",
+    "数据的局限与偏差": "Data limitations and bias",
+    "AI 数据与基准": "AI data and benchmarks",
+    "城市数据": "Urban data",
+    "地理数据与中国数据规范": "Geographic data and Chinese data standards",
+    "科研数据与可复现性": "Research data and reproducibility",
+    "复杂系统与网络数据": "Complex systems and network data",
+    "数据伦理与治理": "Data ethics and governance",
+    "数据保护与使用规则（主要国家与地区）": "Data protection and usage rules (major countries and regions)",
+    "研究范式综述": "Research paradigm reviews"
+  }
 }

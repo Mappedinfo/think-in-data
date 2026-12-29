@@ -1,160 +1,100 @@
-# 复杂系统与网络数据：节点和边是怎么造出来的、抽样和缺失如何改变网络统计，以及哪些结论能说、哪些不能说
+# Complex systems and network data: how nodes and edges are made, how sampling and missingness change network statistics, and which conclusions you can and cannot draw
 
-回答"用网络数据研究复杂系统时，哪些是系统性质、哪些是数据构造与观测过程的产物"的问题。用户问网络数据
-来源、节点与边/边界的定义、幂律与无标度（scale-free）、网络抽样、缺失边与网络重构、同质性与传染
-（homophily and contagion）、网络统计检验、模拟数据 vs 经验数据时读。平台数据的偏差与伦理另见
-`data-limitations-and-bias.md` 与 `data-ethics-and-governance.md`。
+Answers “when using network data to study complex systems, what is a property of the system and what is a product of data construction and the observation process”. Read this when the user asks about network data sources, the definition of nodes and edges/boundaries, power laws and scale-free networks, network sampling, missing edges and network reconstruction, homophily and contagion, network statistical tests, or simulated vs. empirical data. For bias and ethics of platform data see also `data-limitations-and-bias.md` and `data-ethics-and-governance.md`.
 
-## 核心观点
+## Core claims
 
-1. **网络数据的第一层选择发生在分析之前：节点是谁、边算什么、方向与权重如何、边界划到哪里，决定了后面所有指标的含义。**
-   Newman (2010) 把网络数据的采集、图表示、度量、随机图与配置模型、社区与传播放在统一框架里；同一批关系
-   记录，换一种节点（个人/机构/城市/国家）、换一种边（交易/引用/通信/共现）、换一个时间窗与阈值，就会得到
-   不同的网络。推论：没有"天然的网络"，只有"按某种规则构造的网络"；报告网络数据时，节点—边—边界规则
-   必须与结果一起写。证据强度：教材与方法论共识，非实证结论。
+1. **The first layer of choice in network data happens before analysis: who the nodes are, what counts as an edge, its direction and weight, and where the boundary is drawn determine the meaning of every later metric.** Newman (2010) puts the collection of network data, graph representation, measures, random graphs and configuration models, communities, and diffusion into a single framework; for the same set of recorded relations, changing the node (individual/organization/city/country), the edge (transaction/citation/communication/co-occurrence), the time window, or the threshold yields a different network. Inference: there is no “natural network”, only a “network constructed by some rule”; when reporting network data, the node–edge–boundary rules must be written alongside the results. Evidence strength: textbook and methodological consensus, not an empirical conclusion.
 
-2. **幂律/无标度是统计断言，不是双对数图上看起来像直线；严格检验后多数真实网络并不符合幂律。**
-   Barabási & Albert (1999) 用增长与优先连接（preferential attachment）给出幂律度分布的产生机制；但真实网络
-   是否符合幂律需要统计检验，不能凭双对数图判断 (Clauset et al., 2009)。Clauset et al. (2009) 的方法是用
-   最大似然估计指数、KS 距离检验，并与对数正态、指数等备择分布做似然比比较。Broido & Clauset (2019) 对
-   近 1000 个真实网络重新检验，发现只有少数（约 4%）的度分布符合幂律，且多数只在有限尾部成立。推论：
-   "存在枢纽"与"度分布是幂律"是两回事；不要把"无标度"当复杂网络的默认标签。
-   证据强度：检验方法已成熟；"无标度很罕见"的经验比例仍有分歧。
+2. **A power law/scale-free claim is a statistical assertion, not a line that looks straight on a log–log plot; after rigorous testing most real networks do not fit a power law.** Barabási & Albert (1999) give a generative mechanism for power-law degree distributions using growth and preferential attachment; but whether a real network follows a power law needs a statistical test and cannot be judged from a log–log plot (Clauset et al., 2009). The method of Clauset et al. (2009) estimates the exponent by maximum likelihood, tests with the KS distance, and compares likelihoods with alternative distributions such as log-normal and exponential. Broido & Clauset (2019) retest nearly 1,000 real networks and find that only a small minority (about 4%) of degree distributions fit a power law, and most only in a limited tail. Inference: “hubs exist” and “the degree distribution is a power law” are two different things; do not use “scale-free” as the default label for complex networks. Evidence strength: the testing methods are mature; the empirical proportion behind “scale-free is rare” is still disputed.
 
-3. **抽样会改写网络的基本统计：子网通常不是母网的缩影。**
-   Stumpf et al. (2005) 证明对无标度网络做有限点或边抽样时，子网通常不再是标度无关的：抽样截断尾部，
-   小样本下度分布近似指数型；要区分"网络本身无标度"与"抽样造成的表象"。Leskovec & Faloutsos (2006)
-   比较大规模图的各种抽样方法，发现随机游走与森林火灾（forest fire）抽样能较好保留度分布与路径等结构
-   性质，但效果依赖图类型与目标统计量。推论：报告抽样方式，并对关键结构量做抽样敏感性检查；用"我只抽了
-   一部分所以结论仍成立"来解释是站不住的。证据强度：理论分析与特定大型网络的比较为主；不同抽样机制结论不同。
+3. **Sampling rewrites the basic statistics of networks: a subnetwork is usually not a miniature of the full network.** Stumpf et al. (2005) prove that when a scale-free network is sampled by vertices or edges at a finite rate, the subnetwork usually is no longer scale-free: sampling truncates the tail, and under small samples the degree distribution is approximately exponential; one must distinguish “the network itself is scale-free” from “an artefact of sampling”. Leskovec & Faloutsos (2006) compare sampling methods for large graphs and find that random-walk and forest-fire sampling preserve structural properties such as the degree distribution and paths reasonably well, but the effect depends on the graph type and the target statistic. Inference: report the sampling method and run sampling-sensitivity checks on key structural quantities; explaining away with “I only sampled part of it, so the conclusion still holds” does not stand. Evidence strength: mainly theoretical analysis and comparisons on specific large networks; conclusions differ by sampling mechanism.
 
-4. **观测到的网络几乎总是残缺的，缺失边不是随机噪声；重构缺失边是一个带假设的统计推断问题。**
-   Clauset et al. (2008) 提出用层次随机图（hierarchical random graph, HRG）拟合网络并预测未观测到的连接，
-   依据是蛋白质网络、社交网络等常呈层次模块结构；但模型假设网络具有层次模块性，对没有这种结构的网络效果
-   有限。Cimini et al. (2019) 综述真实网络的统计物理：从最大熵、指数随机图模型（ERGM）到配置模型与零模型，
-   强调网络结构要与零模型比较，而不是只看描述性指标。推论：缺失机制可能与网络形成机制有关；把未观测到的边
-   当不存在，会系统性低估某些结构。证据强度：方法论文献与综述；重构效果依赖模型假设与验证方式。
+4. **The observed network is almost always incomplete, missing edges are not random noise, and reconstructing them is a statistical inference problem with assumptions.** Clauset et al. (2008) fit networks with hierarchical random graphs (HRGs) and predict unobserved connections, based on the hierarchical modular structure often seen in protein and social networks; but the model assumes the network has hierarchical modularity, and it works less well on networks without that structure. Cimini et al. (2019) review the statistical physics of real networks: from maximum entropy and exponential random graph models (ERGMs) to configuration models and null models, stressing that network structure must be compared with a null model rather than described by descriptive metrics alone. Inference: the missingness mechanism may be related to the network formation mechanism; treating unobserved edges as absent systematically underestimates some structures. Evidence strength: methodological literature and reviews; reconstruction performance depends on model assumptions and validation.
 
-5. **同质性与传染在横截面网络数据里一般不可区分，网络—行为的相关系数不能读成"影响"。**
-   Shalizi & Thomas (2011) 论证：观测性社会网络研究中，"相似的人相连"（homophily）与"相连的人互相影响"
-   （contagion）都会产生相同的网络—行为相关性，因此横截面数据上一般无法识别因果影响；需要纵向数据、工具
-   变量或实验。边界：该文不否认影响存在，而是指出识别条件；横截面相关只能作为描述性证据。推论：说"你的
-   朋友胖所以你胖"或"网络里信息传染导致行为变化"之前，先问设计能否排除同质性。
-   证据强度：理论论证，在网络因果推断中是共识；实际识别仍困难。
+5. **Homophily and contagion are generally indistinguishable in cross-sectional network data; a network–behavior correlation cannot be read as “influence”.** Shalizi & Thomas (2011) argue that in observational social-network research, “similar people connect” (homophily) and “connected people influence each other” (contagion) both produce the same network–behavior correlation, so causal influence is generally unidentifiable from cross-sectional data; longitudinal data, instrumental variables, or experiments are needed. Boundary: the paper does not deny that influence exists but points out identification conditions; cross-sectional correlation can only be descriptive evidence. Inference: before saying “your friends are fat so you are fat” or “information contagion in the network causes behavior change”, ask whether the design can rule out homophily. Evidence strength: theoretical argument, consensus in network causal inference; actual identification remains difficult.
 
-6. **零模型是网络分析的对照组：不跟合适的随机图/配置模型比较，社区、富人俱乐部、度关联都不算发现。**
-   Cimini et al. (2019) 强调度关联、社区、富人俱乐部（rich-club）等结构需要与零模型比较；Newman (2010) 的
-   随机图与配置模型提供了基准。网络数据的节点与边不独立，普通统计量（均值、比例、回归）的独立样本假设不
-   成立，需要置换检验、网络抽样推断等工具 (Kolaczyk & Csárdi, 2014)。推论：直接算模块度、同配性或中心性
-   再下结论，等于没有对照；要说明零模型保留了什么、破坏了什么。
-   证据强度：方法共识；零模型的具体选择存在争议。
+6. **Null models are the control group of network analysis: without comparison to an appropriate random graph/configuration model, communities, rich clubs, and degree correlations are not findings.** Cimini et al. (2019) stress that structure such as degree correlations, communities, and rich clubs must be compared with null models; the random graphs and configuration models of Newman (2010) provide the baseline. Nodes and edges in network data are not independent, so the i.i.d. assumptions of ordinary statistics (means, proportions, regression) do not hold; permutation tests, network-sampling inference, and similar tools are needed (Kolaczyk & Csárdi, 2014). Inference: computing modularity, assortativity, or centrality and drawing conclusions is the same as having no control; state what the null model preserves and what it destroys. Evidence strength: methodological consensus; the specific choice of null model is contested.
 
-7. **网络数据的来源不是中性的"采集"：平台、运营商、文献库各有覆盖偏差与制度边界。**
-   Olteanu et al. (2019) 系统梳理社交媒体数据在生成、选择、过滤与解释各环节的偏差：平台用户不代表总体，
-   推荐算法与内容审核会改变可见关系与内容，并涉及研究伦理边界。Blondel et al. (2015) 综述手机数据
-   （mobile phone data）的分析：可研究人口流动、社交网络与公共服务，但存在覆盖率、单运营商、用户群抽样
-   偏差、隐私与数据获取等局限。推论：用平台 API 或手机数据构造网络，先问"谁不在数据里、哪些边因平台规则
-   不可见"，这决定了外推边界。证据强度：综述与调查，覆盖西方平台与 2015 年前后的手机数据。
+7. **Network data sources are not neutral “collection”: platforms, carriers, and bibliographic databases each have coverage bias and institutional boundaries.** Olteanu et al. (2019) systematically sort the biases of social-media data across generation, selection, filtering, and interpretation: platform users do not represent the population, recommendation algorithms and content moderation change visible relations and content, and research-ethics boundaries are involved. Blondel et al. (2015) review the analysis of mobile phone data: it can study population mobility, social networks, and public services, but has limitations in coverage rate, single-carrier coverage, user-group sampling bias, privacy, and data access. Inference: when constructing a network from a platform API or mobile-phone data, first ask “who is not in the data and which edges are invisible because of platform rules”—this determines the boundary of generalization. Evidence strength: reviews and surveys, covering Western platforms and mobile-phone data around 2015.
 
-8. **模拟数据能检验"假设的机制会不会产生这种结构"，不能证明"真实系统就是这个机制"。**
-   Barabási & Albert (1999) 的优先连接模型是理想化生成机制：它说明增长与优先连接能产生幂律，不说明所有
-   真实网络的幂律都来自它。多个不同机制可以拟合出相似的度分布，经验数据需要用适当检验与备择分布比较
-   (Clauset et al., 2009)，严格的重新检验又显示真实网络的幂律并不普遍 (Broido & Clauset, 2019)。模拟也常被
-   用来复现一组"典型化事实"（stylized facts）：能同时再现若干经验规律只说明模型与事实相容，不说明机制为真。
-   推论：模拟可以当可能性证明与参数校准工具，不能当经验验证；报告时把模拟数据与经验数据分开写清。
-   证据强度：方法论共识 + 领域经验。
+8. **Simulation can test whether a hypothesized mechanism produces such a structure; it cannot prove that the real system uses that mechanism.** The preferential-attachment model of Barabási & Albert (1999) is an idealized generative mechanism: it shows that growth and preferential attachment can produce power laws, not that all real networks' power laws come from it. Several different mechanisms can fit similar degree distributions, and empirical data need appropriate tests and comparison with alternative distributions (Clauset et al., 2009); rigorous retesting further shows that power laws are not widespread in real networks (Broido & Clauset, 2019). Simulation is also often used to reproduce a set of “stylized facts”: reproducing several empirical regularities at once only shows that the model is compatible with the facts, not that the mechanism is true. Inference: simulation can serve as a possibility proof and a parameter-calibration tool, not as empirical validation; report simulated and empirical data separately and clearly. Evidence strength: methodological consensus + field experience.
 
-## 给建议时怎么用
+## How to use this when giving advice
 
-**用户要构建/评价一个网络数据集**
-- 先写网络规格：节点、边、方向、权重、时间窗、边界、阈值、来源、采集日期与缺失规则 (Newman, 2010)【经验】。
-- 先问来源偏差：平台用户是否代表总体、可见关系是否被推荐/审核改变 (Olteanu et al., 2019)；手机/运营商
-  数据注意单运营商与覆盖率 (Blondel et al., 2015)。
-- 做构造敏感性：换阈值、时间窗或边界后，关键指标与结论是否翻转；只在一个阈值下成立的结论要标明【经验】。
-- 保留原始边表与快照，记录清洗与去重步骤；网络数据同样要可复现 (Kolaczyk & Csárdi, 2014)【经验】。
+**The user wants to build/evaluate a network dataset**
+- Write the network specification first: nodes, edges, direction, weights, time window, boundary, threshold, source, collection date, and missingness rules (Newman, 2010) [Experience].
+- Ask about source bias first: do platform users represent the population, are visible relations changed by recommendation/moderation (Olteanu et al., 2019); for mobile/carrier data watch for single-carrier coverage and coverage rate (Blondel et al., 2015).
+- Do construction sensitivity: after changing the threshold, time window, or boundary, do the key metrics and conclusions flip; conclusions that hold at only one threshold must be flagged [Experience].
+- Keep the raw edge list and snapshots, and record cleaning and deduplication steps; network data must be reproducible too (Kolaczyk & Csárdi, 2014) [Experience].
 
-**用户问"我这个网络是不是无标度/幂律"**
-- 不用直方图或双对数图判断：最大似然估计指数 + KS 检验 + 与对数正态、指数等备择分布做似然比
-  (Clauset et al., 2009)。
-- 报告样本量、拟合的尾部范围与不确定性；"符合幂律"对样本量与尾部选择敏感 (Clauset et al., 2009)。
-- 不要把"枢纽很多"写成"无标度"；严格检验下真实网络符合幂律的比例很低 (Broido & Clauset, 2019)。
-- 若有抽样或截断，先说明它对度分布的影响 (Stumpf et al., 2005)。
+**The user asks “is my network scale-free/a power law”**
+- Do not judge by histogram or log–log plot: maximum-likelihood exponent + KS test + likelihood-ratio comparison with alternatives such as log-normal and exponential (Clauset et al., 2009).
+- Report sample size, the fitted tail range, and uncertainty; “fits a power law” is sensitive to sample size and tail choice (Clauset et al., 2009).
+- Do not write “many hubs” as “scale-free”; under rigorous testing the share of real networks fitting a power law is low (Broido & Clauset, 2019).
+- If there is sampling or truncation, state its effect on the degree distribution first (Stumpf et al., 2005).
 
-**用户抽样了一部分网络，问能不能推回全网络**
-- 没有普适最优抽样：随机游走、森林火灾在保留度分布与路径上较好，但取决于图类型与目标统计量
-  (Leskovec & Faloutsos, 2006)。
-- 同步报告抽样机制与目标统计量，并用不同抽样比例看指标稳定性 (Stumpf et al., 2005; Leskovec & Faloutsos, 2006)。
-- 对度分布、路径长度、中心性等对抽样敏感的量，避免把子网数字直接当全网络数字 (Stumpf et al., 2005)。
+**The user sampled part of a network and asks whether it can be extrapolated back**
+- There is no universally optimal sampling method: random walk and forest fire are better at preserving the degree distribution and paths, but it depends on graph type and target statistic (Leskovec & Faloutsos, 2006).
+- Report the sampling mechanism and target statistic together, and check metric stability at different sampling fractions (Stumpf et al., 2005; Leskovec & Faloutsos, 2006).
+- For quantities sensitive to sampling such as degree distribution, path length, and centrality, avoid treating subnetwork numbers as full-network numbers (Stumpf et al., 2005).
 
-**用户问缺失边/能不能补全网、推断未观测连接**
-- 把"缺失"当统计问题：先说明观测机制（什么边容易被记录、什么边不会被记录），再选模型
-  (Clauset et al., 2008; Cimini et al., 2019)。
-- 用层次随机图（HRG）等方法做链接预测时，要检验层次模块假设并留出边做验证 (Clauset et al., 2008)。
-- 用零模型/最大熵类方法与基线比较，报告假设与不确定性 (Cimini et al., 2019)。
-- 不要把补全后的边当观测事实；补全网是推断结果，原网络要保留【经验】。
+**The user asks about missing edges / whether the whole network can be completed / inferring unobserved connections**
+- Treat “missing” as a statistical problem: state the observation mechanism first (which edges are easily recorded, which are not), then choose a model (Clauset et al., 2008; Cimini et al., 2019).
+- When using methods such as hierarchical random graphs (HRGs) for link prediction, test the hierarchical-modularity assumption and hold out edges for validation (Clauset et al., 2008).
+- Compare with null-model/maximum-entropy baselines and report assumptions and uncertainty (Cimini et al., 2019).
+- Do not treat completed edges as observed facts; a completed network is an inference, and the original network must be kept [Experience].
 
-**用户问"网络里朋友相似，是不是互相影响/传染"**
-- 横截面数据上同质性与传染一般不可区分 (Shalizi & Thomas, 2011)；没有纵向、工具变量或实验设计时，只能
-  写相关/描述，不能写影响。
-- 若要做因果，优先找纵向面板、外生冲击、工具变量或随机实验 (Shalizi & Thomas, 2011)。
-- 论文里把"同质性 vs 传染"作为备择解释显式讨论【经验】。
+**The user asks “friends in the network are similar—is that mutual influence/contagion”**
+- In cross-sectional data homophily and contagion are generally indistinguishable (Shalizi & Thomas, 2011); without longitudinal, instrumental-variable, or experimental design, write correlation/description only, not influence.
+- For causal claims, prefer longitudinal panels, exogenous shocks, instrumental variables, or randomized experiments (Shalizi & Thomas, 2011).
+- Explicitly discuss “homophily vs. contagion” as alternative explanations in the paper [Experience].
 
-**用户问"社区/中心性/富人俱乐部/度关联这些结构靠不靠得住"**
-- 每个结构指标都配一个保留度序列或其他特征的零模型，看观测值是否显著偏离零模型 (Cimini et al., 2019)。
-- 网络数据不满足独立同分布，普通标准误与显著性检验不适用；用置换、重抽样或网络统计方法
-  (Kolaczyk & Csárdi, 2014)。
-- 结构结论同时报告算法参数与随机性（如社区发现不用单一划分定论）【经验】。
+**The user asks “are communities/centrality/rich clubs/degree correlations reliable”**
+- Pair each structural metric with a null model that preserves the degree sequence or other features, and see whether the observed value deviates significantly from it (Cimini et al., 2019).
+- Network data do not satisfy i.i.d.; ordinary standard errors and significance tests do not apply; use permutation, resampling, or network statistical methods (Kolaczyk & Csárdi, 2014).
+- Report algorithm parameters and randomness alongside structural conclusions (e.g., do not rest a community-detection conclusion on a single partition) [Experience].
 
-**用户做复杂系统模拟，问"模型对不对"**
-- 模拟是机制的可能性证明，不是经验验证；把"模型能产生某结构"与"真实系统就是该机制"分开写
-  (Barabási & Albert, 1999; Clauset et al., 2009)。
-- 多个机制能拟合同一统计量；用多个经验网络、多个统计量与备择模型比较 (Broido & Clauset, 2019)【经验】。
-- 模拟代码、参数与随机种子公开；模拟数据与经验数据分表报告【经验】。
+**The user runs complex-system simulations and asks “is the model right”**
+- Simulation is a possibility proof for a mechanism, not empirical validation; write “the model can produce this structure” separately from “the real system uses this mechanism” (Barabási & Albert, 1999; Clauset et al., 2009).
+- Several mechanisms can fit the same statistic; compare across several empirical networks, several statistics, and alternative models (Broido & Clauset, 2019) [Experience].
+- Release simulation code, parameters, and random seeds; report simulated and empirical data in separate tables [Experience].
 
-## 常见误区
+## Common misconceptions
 
-| 常见说法 | 学科内怎么看 | 依据 |
+| Common claim | How the field sees it | Basis |
 |---|---|---|
-| 双对数图看起来是直线，所以是幂律 | 要最大似然拟合、KS 检验并与备择分布做似然比比较 | (Clauset et al., 2009) |
-| 很多网络都是无标度的 | 严格检验下只有少数符合幂律；枢纽普遍存在，但不等于幂律 | (Broido & Clauset, 2019) |
-| 抽样后的子网能代表原网络 | 抽样截断尾部、改变度分布；抽样方法还影响路径等结构 | (Stumpf et al., 2005; Leskovec & Faloutsos, 2006) |
-| 网络里没观测到的边就是不存在 | 缺失边常见且机制相关；重构是带假设的推断，要验证 | (Clauset et al., 2008; Cimini et al., 2019) |
-| 朋友相似说明互相影响 | 横截面数据上同质性与传染一般不可区分 | (Shalizi & Thomas, 2011) |
-| 算出的社区/富人俱乐部是客观结构 | 不跟零模型比较就不算发现 | (Cimini et al., 2019) |
-| 节点间独立，能用普通统计检验 | 网络数据有依赖结构，独立样本假设不成立 | (Kolaczyk & Csárdi, 2014) |
-| 模拟复现了度分布就证明机制 | 多个机制能产生相似结构；模拟不是经验验证 | (Barabási & Albert, 1999; Clauset et al., 2009; Broido & Clauset, 2019) |
-| 平台社交网络就是社会网络 | 平台用户不代总体，可见关系被推荐与审核塑造 | (Olteanu et al., 2019; Blondel et al., 2015) |
-| 节点的度就是天然的属性 | 节点、边、边界先有定义，指标后有含义 | (Newman, 2010) |
+| The log–log plot looks straight, so it is a power law | Fit by maximum likelihood, run a KS test, and compare likelihoods with alternative distributions | (Clauset et al., 2009) |
+| Most networks are scale-free | Under rigorous testing only a minority fit a power law; hubs are common, but that does not equal a power law | (Broido & Clauset, 2019) |
+| A sampled subnetwork represents the original network | Sampling truncates the tail and changes the degree distribution; the sampling method also affects paths and other structure | (Stumpf et al., 2005; Leskovec & Faloutsos, 2006) |
+| Edges not observed in the network do not exist | Missing edges are common and mechanism-dependent; reconstruction is inference with assumptions that must be validated | (Clauset et al., 2008; Cimini et al., 2019) |
+| Similar friends show mutual influence | In cross-sectional data homophily and contagion are generally indistinguishable | (Shalizi & Thomas, 2011) |
+| Computed communities/rich clubs are objective structure | Without comparison to a null model it is not a finding | (Cimini et al., 2019) |
+| Nodes are independent, so ordinary statistical tests apply | Network data have dependency structure; the i.i.d. assumption does not hold | (Kolaczyk & Csárdi, 2014) |
+| Reproducing the degree distribution in simulation proves the mechanism | Several mechanisms can produce similar structure; simulation is not empirical validation | (Barabási & Albert, 1999; Clauset et al., 2009; Broido & Clauset, 2019) |
+| A platform social network is a social network | Platform users do not represent the population, and visible relations are shaped by recommendation and moderation | (Olteanu et al., 2019; Blondel et al., 2015) |
+| A node's degree is a natural attribute | Nodes, edges, and boundaries are defined first; metrics acquire meaning afterwards | (Newman, 2010) |
 
-## 争议与前沿
+## Controversies and frontiers
 
-- **无标度网络是否普遍**：严格统计检验认为符合幂律的网络只是少数 (Broido & Clauset, 2019)；另一派强调
-  重尾与枢纽在真实网络中普遍存在。争论取决于"无标度"的定义、数据集选择与检验标准；共识是度异质性与枢纽
-  存在，争议在幂律是否普遍与这一标签是否还有用。
-- **网络抽样偏差能否校正**：理论证明抽样会改变度分布 (Stumpf et al., 2005)，也有保留结构较好的抽样方法
-  (Leskovec & Faloutsos, 2006)，但如何从观测子网反推母网统计量，在任意真实网络上仍无可靠通用解，属前沿。
-- **缺失边重构**：层次随机图 (Clauset et al., 2008) 与统计物理/最大熵方法 (Cimini et al., 2019) 都能
-  预测缺失边，但真实缺失不可见，评估多依赖留出边；哪个模型更好取决于网络机制，未定。
-- **同质性与传染的因果识别**：纵向数据、工具变量与实验设计能识别影响 (Shalizi & Thomas, 2011)，但这类
-  数据难得，大量已发表网络研究仍是横截面，因果结论要逐项看设计。
-- **模拟 vs 经验**：生成模型能解释度分布却未必是真实机制 (Barabási & Albert, 1999)；用模拟校准经验数据
-  仍是方法前沿，没有统一规范。
-- **文献表未覆盖的新进展**：动态/时序网络、多层网络与图神经网络不在上述教材与综述的覆盖范围内
-  (Newman, 2010; Kolaczyk & Csárdi, 2014)，相关判断只能作为初步意见。
+- **Are scale-free networks universal**: rigorous statistical tests suggest only a minority of networks fit a power law (Broido & Clauset, 2019); another camp stresses that heavy tails and hubs are widespread in real networks. The debate depends on the definition of “scale-free”, dataset choice, and test standards; the consensus is that degree heterogeneity and hubs exist, while whether the power law is widespread and whether the label is still useful is contested.
+- **Can network sampling bias be corrected**: theory shows that sampling changes the degree distribution (Stumpf et al., 2005), and there are sampling methods that preserve structure better (Leskovec & Faloutsos, 2006), but how to infer full-network statistics from an observed subnetwork still has no reliable general solution for arbitrary real networks; a frontier.
+- **Reconstructing missing edges**: hierarchical random graphs (Clauset et al., 2008) and statistical-physics/maximum-entropy methods (Cimini et al., 2019) can both predict missing edges, but the true missing edges are unobservable and evaluation mostly relies on held-out edges; which model is better depends on the network mechanism and is undecided.
+- **Causal identification of homophily and contagion**: longitudinal data, instrumental variables, and experimental designs can identify influence (Shalizi & Thomas, 2011), but such data are rare, and many published network studies remain cross-sectional; causal claims must be checked design by design.
+- **Simulation vs. empirical**: generative models can explain a degree distribution without being the true mechanism (Barabási & Albert, 1999); calibrating empirical data with simulation is still a methodological frontier with no unified standard.
+- **New developments not covered by the reference table**: dynamic/temporal networks, multilayer networks, and graph neural networks are outside the coverage of the above textbooks and reviews (Newman, 2010; Kolaczyk & Csárdi, 2014); related judgments are preliminary only.
 
-## 引用边界
+## Citation boundaries
 
-- Barabási & Albert (1999)：理想化生成机制；真实网络是否符合幂律需检验，不能仅凭双对数图，也不能拿它
-  断言"所有网络都是无标度的"。
-- Broido & Clauset (2019)：结论依赖数据集选择与检验标准；"约 4%"只属于那批网络与那套标准，不是否定度
-  异质性或枢纽的存在。
-- Clauset et al. (2009)：方法依赖样本量与尾部选择；不能证明生成机制。
-- Stumpf et al. (2005)：理论/模拟分析，针对随机节点抽样；按边抽样等其他机制结论不同。
-- Leskovec & Faloutsos (2006)：比较基于特定大型真实网络；抽样效果依赖图类型与目标统计量。
-- Clauset et al. (2008)：模型假设网络具有层次模块性；对不存在层次结构的网络效果有限。
-- Cimini et al. (2019)：统计物理综述，偏网络结构与零模型，不涉及深度学习。
-- Newman (2010)：教材（2010 年版），不涉及后来的图神经网络与大模型。
-- Shalizi & Thomas (2011)：理论性论文，不否认影响的存在，只指出识别条件。
-- Kolaczyk & Csárdi (2014)：R 教材，侧重静态网络；不涉及时空网络或图神经网络。
-- Olteanu et al. (2019)：综述以西方社交媒体平台为主，不提供具体偏差校正公式。
-- Blondel et al. (2015)：2015 年前后的手机通话与位置数据综述；不涉及之后的定位精度与平台数据变化。
+- Barabási & Albert (1999): idealized generative mechanism; whether real networks fit a power law needs testing, not just a log–log plot, and it cannot be used to assert “all networks are scale-free”.
+- Broido & Clauset (2019): conclusions depend on dataset choice and test standards; “about 4%” applies only to that set of networks and that set of standards, and does not deny degree heterogeneity or the existence of hubs.
+- Clauset et al. (2009): the method depends on sample size and tail choice; cannot prove a generative mechanism.
+- Stumpf et al. (2005): theoretical/simulation analysis, for random vertex sampling; other mechanisms such as edge sampling give different conclusions.
+- Leskovec & Faloutsos (2006): comparison based on specific large real networks; sampling performance depends on graph type and target statistic.
+- Clauset et al. (2008): the model assumes the network has hierarchical modularity; performance is limited on networks without hierarchical structure.
+- Cimini et al. (2019): statistical-physics review, leaning toward network structure and null models, does not cover deep learning.
+- Newman (2010): textbook (2010 edition), does not cover later graph neural networks and large models.
+- Shalizi & Thomas (2011): theoretical paper, does not deny that influence exists, only points out identification conditions.
+- Kolaczyk & Csárdi (2014): R textbook, focused on static networks; does not cover temporal/spatial networks or graph neural networks.
+- Olteanu et al. (2019): review mostly Western social-media platforms; no specific bias-correction formulas.
+- Blondel et al. (2015): review of mobile phone call and location data around 2015; does not cover later changes in positioning accuracy and platform data.

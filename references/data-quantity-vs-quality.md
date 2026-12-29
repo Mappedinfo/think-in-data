@@ -1,156 +1,100 @@
-# 数据越多越好吗：什么时候加数据有用、什么时候该停下来提质量
+# Is more data always better: when adding data helps and when to stop and improve quality
 
-回答"要不要再多采/多买点数据、数据量够不够、大数据是不是自动更好、该补数据还是提质量、数据配比与合成数据怎么办"
-的问题。用户问数据规模、scaling laws、数据受限、数据剪枝、data-centric AI、数据墙时读。数据集的评价见
-`dataset-evaluation.md`；语料与基准的细节见 `ai-data-and-benchmarks.md`；偏差来源见 `data-limitations-and-bias.md`。
+Answers “should I collect or buy more data, is there enough data, is big data automatically better, should I add data or improve quality, what about data mixing and synthetic data”. Read this when the user asks about data scale, scaling laws, data-constrained settings, data pruning, data-centric AI, or the data wall. For dataset evaluation see `dataset-evaluation.md`; for corpus and benchmark details see `ai-data-and-benchmarks.md`; for bias sources see `data-limitations-and-bias.md`.
 
-## 核心观点
+## Core claims
 
-1. **"更多数据更好"来自真实的经验规律，但它有前提，不是定律。** Halevy et al. (2009) 反驳"复杂模型或语义网解决
-   一切"，主张简单模型配上海量数据往往更有效；Kaplan et al. (2020) 在语言模型上拟合出测试损失随参数量、数据量
-   与计算量呈平滑幂律下降，三者需要协调扩展。但这是 2020 年前后网络文本模型的经验拟合，不保证对指令微调或多模态
-   成立。Mayer-Schönberger & Cukier (2013) 的 N=all、接受混杂、相关代替因果是论点式著作，后来被大量统计与社会
-   科学文献批评，不能当方法论依据。Borgman (2015) 从科学实践出发指出，数据的价值取决于可持续的数据管理与社群
-   实践，而非规模本身。证据强度：规模收益是实证（范围受限）；"数据越多越好"作为无条件主张不成立。
+1. **“More data is better” comes from a real empirical regularity, but it has preconditions and is not a law.** Halevy et al. (2009) rebut “complex models or the semantic web solve everything” and argue that simple models with massive amounts of data are often more effective; Kaplan et al. (2020) fit test loss on language models as a smooth power-law decline with parameter count, data size, and compute, and the three need to scale together. But this is an empirical fit on web-text models around 2020 and is not guaranteed to hold for instruction tuning or multimodality. The N=all, “accept messiness”, and “correlation replaces causation” of Mayer-Schönberger & Cukier (2013) are an argumentative book later criticized by a large statistical and social-science literature and cannot serve as a methodological basis. Borgman (2015), starting from scientific practice, points out that the value of data depends on sustainable data management and community practice, not on scale itself. Evidence strength: returns to scale are empirical (with limited scope); “more data is better” as an unconditional claim does not hold.
 
-2. **边际收益递减，而且会和模型、算力错配：加数据不是单独拧一个旋钮。** Kaplan et al. (2020) 的幂律意味着每翻
-   一倍数据，损失下降越来越小；Hoffmann et al. (2022) 重新拟合计算最优训练，认为参数与训练 token 应大致等比例
-   扩展（约每个参数 20 个 token），当时主流大模型普遍训练不足，同等计算量下 Chinchilla 优于更大的模型。
-   Muennighoff et al. (2023) 研究数据受限：可用数据少于计算最优所需时，重复训练仍有收益但边际递减，过度重复
-   （超过约 4 个 epoch）几乎无益，可用小幅增加参数量补偿，且应优先质量与去重。证据强度：都是经验拟合与实验，
-   依赖拟合公式、语料与训练配方；配比结论不是固定处方。推论：问"还要不要加数据"之前，先问模型与算力是否配套、
-   数据已经被重复了几遍。
+2. **Returns diminish and can mismatch the model and compute: adding data is not turning a single knob.** The power law of Kaplan et al. (2020) means that each doubling of data yields a smaller loss decrease; Hoffmann et al. (2022) refit compute-optimal training and argue that parameters and training tokens should scale roughly in proportion (about 20 tokens per parameter); mainstream large models at the time were generally undertrained, and at equal compute Chinchilla outperformed larger models. Muennighoff et al. (2023) study data-constrained settings: when available data fall short of what compute-optimal training needs, repeated training still helps but with diminishing returns; excessive repetition (beyond about 4 epochs) is almost useless, a small increase in parameter count can compensate, and quality and deduplication should be prioritized. Evidence strength: all are empirical fits and experiments, dependent on fitting formulas, corpora, and training recipes; mixing conclusions are not a fixed prescription. Inference: before asking “should we add more data”, ask whether the model and compute are matched and how many times the data have already been repeated.
 
-3. **规模不解决覆盖：更多同类数据只会放大已有偏差。** 平台与网络数据不代表总体 (Olteanu et al., 2019)，手机
-   数据有运营商与用户群抽样偏差 (Blondel et al., 2015)，视觉数据集有拍摄与采样偏差 (Torralba & Efros, 2011)，
-   开放图像数据中全球南方严重不足 (Shankar et al., 2017)。Bender et al. (2021) 指出网络文本的规模并不保证多样性
-   或代表性，模型可能固化并放大社会偏见；Birhane (2020) 批评以西方数据、概念与基础设施为中心的算法转移忽视本地
-   情境。证据强度：实证 + 立场性文献，方向一致。推论：补数据要补"缺的那一块"（地区、语言、人群、时段、场景），
-   而不是把同一来源再爬一遍。
+3. **Scale does not solve coverage: more of the same data only amplifies existing bias.** Platform and web data do not represent the population (Olteanu et al., 2019), mobile-phone data have carrier and user-group sampling bias (Blondel et al., 2015), visual datasets have photographic and sampling bias (Torralba & Efros, 2011), and open image data severely undersample the Global South (Shankar et al., 2017). Bender et al. (2021) point out that the scale of web text does not guarantee diversity or representativeness, and models may entrench and amplify social bias; Birhane (2020) criticizes algorithm transfer centered on Western data, concepts, and infrastructure for ignoring local context. Evidence strength: empirical + position literature, consistent in direction. Inference: the data to add should fill “the missing block” (region, language, population, period, setting), not re-crawl the same source.
 
-4. **不是所有样本同等值钱：数据剪枝（data pruning）与"数据饮食"（data diet）表明选择性能改变标度。**
-   Sorscher et al. (2022) 保留信息量大或难例、剪掉冗余后，相同数据量下测试损失可低于幂律外推，甚至提高缩放
-   指数；Paul et al. (2021) 在训练早期按样本对损失的贡献识别重要样本，剪掉大量易学样本仍保持精度。另一方面，
-   Feldman (2020) 理论上证明长尾分布下要达到高精度，模型必须"记住"稀有类样本——记忆是泛化的必要条件，不能把
-   记住样本简单当过敏。证据强度：剪枝是实证，依赖参考模型与置信度估计、效果随任务与模型而变；Feldman 是理论，
-   假设理想化。推论：难例与稀有类是最该保留的数据；"删掉难例让训练更顺"方向可能反了。
+4. **Not all samples are equally valuable: data pruning and the “data diet” show that selection can change the scaling.** Sorscher et al. (2022) keep informative or hard examples and prune redundancy; at equal data size, test loss can fall below the power-law extrapolation, or even improve the scaling exponent; Paul et al. (2021) identify important samples early in training by their contribution to the loss, and pruning many easy-to-learn samples still preserves accuracy. On the other hand, Feldman (2020) proves theoretically that under a long-tailed distribution, reaching high accuracy requires the model to “memorize” rare-class samples—memorization is a necessary condition for generalization, and memorizing samples cannot simply be treated as overfitting. Evidence strength: pruning is empirical, depends on the reference model and confidence estimates, and its effect varies with task and model; Feldman is theoretical with idealized assumptions. Inference: hard examples and rare classes are the data most worth keeping; “delete hard examples to make training smoother” may point the wrong way.
 
-5. **在固定计算预算下，数据筛选策略对性能的影响可以比规模更大。** Gadre et al. (2023) 的 DataComp 以"固定计算
-   预算下的下游性能"为标准，在约 128 亿（12.8B）图文对上比较过滤、去重、CLIP 分数等策展方法，表明数据质量与
-   筛选策略对模型性能影响巨大；结论针对图像-文本对比学习，不自动适用于语言模型。Zha et al. (2023) 的
-   data-centric AI 综述把重心从模型架构转向训练数据、标签与评估数据的开发、评估与维护，但覆盖面广、缺统一
-   实验基准。证据强度：受控基准（模态受限）+ 综述。推论：先把去重、过滤、配比、标注质量做对，再谈论加量。
+5. **Under a fixed compute budget, data-filtering strategy can have a larger effect on performance than scale.** The DataComp of Gadre et al. (2023) uses “downstream performance under a fixed compute budget” as the criterion, comparing filtering, deduplication, CLIP-score, and other curation methods on about 12.8 billion (12.8B) image–text pairs, showing that data quality and filtering strategy have a huge effect on model performance; the conclusion is for image–text contrastive learning and does not automatically apply to language models. The data-centric AI review of Zha et al. (2023) shifts the focus from model architecture to the development, evaluation, and maintenance of training data, labels, and evaluation data, but has broad coverage and lacks a unified experimental benchmark. Evidence strength: controlled benchmark (limited modality) + review. Inference: get deduplication, filtering, mixing, and annotation quality right first, then talk about adding volume.
 
-6. **语料规模是过滤与去重"做"出来的：token 数不能直接比较。** The Pile 约 800GB、22 个子集，记录各来源构成与
-   去重方法，同时引发数据许可与污染讨论 (Gao et al., 2021)；LAION-5B 从 Common Crawl 抓取并用 CLIP 过滤，只含
-   URL、未逐条人工审核 (Schuhmann et al., 2022)；Dolma 约 3 万亿 token，详细记录来源、过滤与去重流程并发布工具
-   与文档，便于复现与审计 (Soldaini et al., 2024)。Paullada et al. (2021) 指出数据生命周期里采集、标注、文档化
-   的价值判断都会进入模型。证据强度：语料论文的自述流程；未逐一核对版权与许可。推论：看语料先看来源构成、过滤
-   规则与去重后的留存，而不是只看 headline token 数。
+6. **Corpus scale is “made” by filtering and deduplication: token counts cannot be compared directly.** The Pile is about 800GB with 22 subsets, records each source's composition and deduplication method, and also raises data-licensing and contamination discussions (Gao et al., 2021); LAION-5B is crawled from Common Crawl and filtered with CLIP, contains only URLs, and has not been manually audited item by item (Schuhmann et al., 2022); Dolma is about 3 trillion tokens, records the source, filtering, and deduplication pipeline in detail, and releases tools and documentation for reproducibility and auditing (Soldaini et al., 2024). Paullada et al. (2021) point out that value judgments at collection, annotation, and documentation all enter the model across the data lifecycle. Evidence strength: the corpus papers' own description of their pipeline; copyright and licenses were not checked one by one. Inference: when looking at a corpus, look first at source composition, filtering rules, and what remains after deduplication, not just the headline token count.
 
-7. **"数据墙"与合成数据是当前前沿，但表内证据只够支撑有限的判断。** 可以确定的是：当公开高质量数据的增长速度
-   追不上计算扩张时，重复训练的收益很快递减，去重与提质的优先级上升 (Muennighoff et al., 2023)；规模本身不保证
-   多样性或代表性 (Bender et al., 2021)。至于用模型生成训练数据能否替代真实数据、会不会放大偏差与污染，文献表
-   没有直接实证，这是开放问题；使用时至少要与真实数据同样验收（来源、去重、污染、许可）【经验】。证据强度：
-   前两条有依据；合成数据的净效果属初步/未定，不应替文献下结论。
+7. **The “data wall” and synthetic data are the current frontier, but the evidence in the table supports only limited judgments.** What is established: when public high-quality data cannot grow as fast as compute expands, returns to repeated training diminish quickly and the priority of deduplication and quality improvement rises (Muennighoff et al., 2023); scale itself does not guarantee diversity or representativeness (Bender et al., 2021). Whether model-generated training data can replace real data and whether they amplify bias and contamination has no direct empirical evidence in the reference table; it is an open question. When using them, at least accept them on the same terms as real data (source, deduplication, contamination, license) [Experience]. Evidence strength: the first two points have support; the net effect of synthetic data is preliminary/undetermined, and one should not draw conclusions on behalf of the literature.
 
-8. **该补数据还是提质量，看误差结构，而不是看"还差多少 GB"。** 用统计学习的语言说，加数据主要降低方差；系统性
-   偏差（定义、覆盖、泄漏）不会随 n 增大而消失 (Groves & Lyberg, 2010)。若错误按子群、地区、长尾类系统性集中，
-   那是偏差或覆盖问题，加同分布数据无效 (Torralba & Efros, 2011; Shankar et al., 2017)；若各类都有错且稀有类更差，
-   先补稀有类与难例、去重 (Sorscher et al., 2022; Paul et al., 2021; Feldman, 2020)；若标注噪声主导，修标注、做
-   质控 (Northcutt et al., 2021)；若下游误差已趋平，别再加量【经验】。证据强度：机制判断来自上述文献，具体
-   阈值要在家里的任务上用学习曲线量。推论：先画学习曲线、分群误差表，再决定。
+8. **Whether to add data or improve quality depends on the error structure, not on “how many GB short we are”.** In statistical-learning terms, adding data mainly reduces variance; systematic bias (definition, coverage, leakage) does not disappear as n grows (Groves & Lyberg, 2010). If errors concentrate systematically by subgroup, region, or long-tail class, that is a bias or coverage problem, and adding i.i.d. data is ineffective (Torralba & Efros, 2011; Shankar et al., 2017); if all classes have errors and rare classes are worse, first add rare classes and hard examples, and deduplicate (Sorscher et al., 2022; Paul et al., 2021; Feldman, 2020); if annotation noise dominates, fix annotation and do quality control (Northcutt et al., 2021); if downstream error has plateaued, stop adding [Experience]. Evidence strength: the mechanism judgments come from the cited literature; specific thresholds must be measured on your own task with learning curves. Inference: draw learning curves and per-group error tables first, then decide.
 
-## 给建议时怎么用
+## How to use this when giving advice
 
-**用户问"数据是不是越多越好"**
-- 先给条件化答案：同分布、可负担、合法可用时，规模带来幂律收益但边际递减 (Kaplan et al., 2020; Hoffmann et al.,
-  2022)；数据受限时重复收益很快消失 (Muennighoff et al., 2023)；分布不对，加量会放大偏差 (Torralba & Efros,
-  2011; Shankar et al., 2017; Bender et al., 2021)。
-- 三个反问：数据与模型的配比是否匹配？数据重复了几遍？错误主要是偏差还是方差？【经验】
+**The user asks “is more data always better”**
+- Give a conditional answer first: with in-distribution data that are affordable and legally usable, scale brings power-law gains but diminishing returns (Kaplan et al., 2020; Hoffmann et al., 2022); under data constraints, returns to repetition vanish quickly (Muennighoff et al., 2023); with the wrong distribution, adding volume amplifies bias (Torralba & Efros, 2011; Shankar et al., 2017; Bender et al., 2021).
+- Three counter-questions: do data and model scale match? How many times have the data been repeated? Is the error mainly bias or variance? [Experience]
 
-**用户要做"要不要再加数据"的决策**
-1. 量边际收益：画学习曲线（数据量—验证误差），看最近一次加 50% 数据带来多少提升；趋平则先别加【经验】。
-2. 诊断误差结构：按地区、人群、长尾类、时间分层看错误；系统集中→偏差或覆盖问题，加同类数据无效 (Torralba &
-   Efros, 2011; Shankar et al., 2017)。
-3. 长尾与难例优先：保留难例、补稀有类，别删；剪掉易学冗余 (Sorscher et al., 2022; Paul et al., 2021; Feldman,
-   2020)。
-4. 查冗余与重复：去重、数 epoch；数据受限时过度重复无益 (Muennighoff et al., 2023)。
-5. 查标注：标签错误率、分歧、多解性；修标注可能比加量便宜 (Northcutt et al., 2021; Plank, 2022)。
-6. 固定模型与算力比较数据策略（DataComp 思路）：比较过滤、去重、配比、质量打分，而不是只比总量 (Gadre et al.,
-   2023; Zha et al., 2023)。
-7. 写文档：版本、来源构成、过滤与去重、许可 (Gebru et al., 2021; Soldaini et al., 2024)。
+**The user has to decide “should we add more data”**
+1. Measure marginal returns: draw the learning curve (data size vs. validation error) and see how much the latest 50% increase bought; if it has plateaued, do not add yet [Experience].
+2. Diagnose the error structure: look at errors by region, population, long-tail class, and time; systematic concentration → bias or coverage problem, and adding same-type data is ineffective (Torralba & Efros, 2011; Shankar et al., 2017).
+3. Long tail and hard examples first: keep hard examples, add rare classes, do not delete; prune easy-to-learn redundancy (Sorscher et al., 2022; Paul et al., 2021; Feldman, 2020).
+4. Check redundancy and repetition: deduplicate, count epochs; excessive repetition does not help under data constraints (Muennighoff et al., 2023).
+5. Check annotation: label-error rate, disagreement, ambiguity; fixing annotation may be cheaper than adding data (Northcutt et al., 2021; Plank, 2022).
+6. Compare data strategies at fixed model and compute (the DataComp idea): compare filtering, deduplication, mixing, and quality scoring, not just total volume (Gadre et al., 2023; Zha et al., 2023).
+7. Write documentation: version, source composition, filtering and deduplication, license (Gebru et al., 2021; Soldaini et al., 2024).
 
-**用户问"数据墙 / 合成数据"**
-- 说清已确定与未确定：重复收益递减、去重提质优先 (Muennighoff et al., 2023)；规模不保证多样性 (Bender et al.,
-  2021)；合成数据能否替代真实数据，表内无直接证据，属开放问题。
-- 若要用合成数据：分开报告真实与合成比例、去重、污染检查、按子群验收【经验】；别把"更多合成数据"当"更多世界"。
+**The user asks about the “data wall / synthetic data”**
+- State clearly what is settled and what is not: returns to repetition diminish, so prioritize deduplication and quality (Muennighoff et al., 2023); scale does not guarantee diversity (Bender et al., 2021); whether synthetic data can replace real data has no direct evidence in the table and is an open question.
+- If using synthetic data: report real and synthetic proportions separately, deduplicate, check contamination, and accept by subgroup [Experience]; do not treat “more synthetic data” as “more world”.
 
-**用户问"长尾 / 记忆"**
-- 长尾稀有类需要记忆才能泛化 (Feldman, 2020)；不要以"过拟合"为由删掉整类稀有样本。
-- 评测按类分层，不只看总准确率 (Shankar et al., 2017; Torralba & Efros, 2011)【经验】。
+**The user asks about “long tail / memorization”**
+- Long-tail rare classes need memorization to generalize (Feldman, 2020); do not delete entire rare classes in the name of “overfitting”.
+- Evaluate per class, not just overall accuracy (Shankar et al., 2017; Torralba & Efros, 2011) [Experience].
 
-**用户是工程师，要做 data-centric AI**
-- 先固定模型与评估，再迭代数据：清洗、去重、配比、加权、标注一致性 (Zha et al., 2023; Gadre et al., 2023)。
-- 数据来源比例、过滤规则、去重方法写进文档 (Soldaini et al., 2024; Gebru et al., 2021)。
-- 成本与合规算进去：网络语料有许可与版权争议 (Gao et al., 2021; Schuhmann et al., 2022; Bender et al., 2021)。
+**The user is an engineer doing data-centric AI**
+- Fix the model and evaluation first, then iterate on data: cleaning, deduplication, mixing, weighting, annotation consistency (Zha et al., 2023; Gadre et al., 2023).
+- Write source proportions, filtering rules, and deduplication methods into documentation (Soldaini et al., 2024; Gebru et al., 2021).
+- Include cost and compliance: web corpora carry licensing and copyright disputes (Gao et al., 2021; Schuhmann et al., 2022; Bender et al., 2021).
 
-## 常见误区
+## Common misconceptions
 
-| 常见说法 | 学科内怎么看 | 依据 |
+| Common claim | How the field sees it | Basis |
 |---|---|---|
-| 数据总是越多越好 | 幂律收益递减，且要与模型/算力匹配 | (Kaplan et al., 2020; Hoffmann et al., 2022) |
-| 数据大到 N=all，就没有抽样问题了 | N=all 是幻觉；平台与网络数据有覆盖与抽样偏差 | (Mayer-Schönberger & Cukier, 2013; Olteanu et al., 2019) |
-| 数据有偏差没关系，量大能稀释 | 更多同类数据放大已有偏差 | (Torralba & Efros, 2011; Shankar et al., 2017; Bender et al., 2021) |
-| 数据受限就多重复几遍 | 过度重复（约 >4 epoch）几乎无益 | (Muennighoff et al., 2023) |
-| 每个样本都值钱，删不得 | 大量易学样本可剪；难例与稀有类更值钱 | (Sorscher et al., 2022; Paul et al., 2021) |
-| 模型记住训练样本就是过拟合 | 长尾稀有类需要记忆才能泛化 | (Feldman, 2020) |
-| token 数相同就是同样大的数据 | 过滤与去重策略不同会改变语料构成 | (Gao et al., 2021; Soldaini et al., 2024) |
-| 数据质量是模型团队的后话 | 固定算力下数据筛选策略影响巨大 | (Gadre et al., 2023) |
-| 训练多几轮总能学得更多 | 数据受限时重复训练边际递减 | (Muennighoff et al., 2023) |
-| 合成数据能无限续命 | 表内无直接实证，是开放问题，不能替文献下结论 | (Muennighoff et al., 2023; Bender et al., 2021) |
+| More data is always better | Power-law returns diminish, and scale must match model/compute | (Kaplan et al., 2020; Hoffmann et al., 2022) |
+| If data are large enough to be N=all, the sampling problem is gone | N=all is an illusion; platform and web data have coverage and sampling bias | (Mayer-Schönberger & Cukier, 2013; Olteanu et al., 2019) |
+| Data bias doesn't matter; volume dilutes it | More of the same data amplifies existing bias | (Torralba & Efros, 2011; Shankar et al., 2017; Bender et al., 2021) |
+| If data are limited, just repeat a few more times | Excessive repetition (roughly >4 epochs) is almost useless | (Muennighoff et al., 2023) |
+| Every sample is valuable and cannot be deleted | Many easy-to-learn samples can be pruned; hard examples and rare classes are more valuable | (Sorscher et al., 2022; Paul et al., 2021) |
+| A model memorizing training samples is overfitting | Long-tail rare classes need memorization to generalize | (Feldman, 2020) |
+| Same token count means equally large data | Different filtering and deduplication strategies change corpus composition | (Gao et al., 2021; Soldaini et al., 2024) |
+| Data quality is a later concern for the model team | Under fixed compute, data-filtering strategy has a huge effect | (Gadre et al., 2023) |
+| More training epochs always learn more | Repeated training has diminishing returns under data constraints | (Muennighoff et al., 2023) |
+| Synthetic data can keep the pipeline going forever | No direct evidence in the table; an open question—cannot conclude on behalf of the literature | (Muennighoff et al., 2023; Bender et al., 2021) |
 
-## 争议与前沿
+## Controversies and frontiers
 
-- **Scaling 配比是可迁移的处方吗**：Kaplan et al. (2020) 给出幂律与协调扩展，Hoffmann et al. (2022) 重新拟合后
-  指出参数与 token 应大致等比例扩展、当时主流大模型训练不足；两者都依赖拟合与实验设置，对架构、数据质量与
-  训练方法敏感，不能当固定处方。
-- **数据剪枝能否推广到大模型**：Sorscher et al. (2022) 与 Paul et al. (2021) 的剪枝依赖参考模型与置信度估计，
-  在 LLM 预训练语料上是否同样有效仍属初步证据，尚无统一结论。
-- **数据墙与合成数据**：公开高质量数据增长与算力需求之间的缺口是现实约束 (Muennighoff et al., 2023)，但合成
-  数据的净效果（收益 vs 偏差、污染、崩溃）表内没有直接实证，是开放问题。
-- **"data-centric" 缺统一基准**：Zha et al. (2023) 指出综述覆盖面广但缺统一实验基准；DataComp 在图文对比学习
-  提供了一个受控基准 (Gadre et al., 2023)，能否移植到语言模型仍待检验。
-- **质量 vs 数量是否伪二分**：Halevy et al. (2009) 与 Bender et al. (2021) 代表两端；折中是"在预算约束下选数据"
-  (Gadre et al., 2023; Sorscher et al., 2022)，但取舍边界没有共识。
+- **Are scaling ratios a transferable prescription**: Kaplan et al. (2020) give power laws and coordinated scaling; Hoffmann et al. (2022) refit and argue that parameters and tokens should scale roughly in proportion and that mainstream large models at the time were undertrained; both rely on fits and experimental setups, are sensitive to architecture, data quality, and training method, and cannot be treated as a fixed prescription.
+- **Does data pruning generalize to large models**: the pruning of Sorscher et al. (2022) and Paul et al. (2021) relies on a reference model and confidence estimates; whether it works equally well on LLM pretraining corpora is still preliminary evidence, with no unified conclusion.
+- **The data wall and synthetic data**: the gap between the growth of public high-quality data and the demand for compute is a real constraint (Muennighoff et al., 2023), but the net effect of synthetic data (benefit vs. bias, contamination, collapse) has no direct empirical evidence in the table and is an open question.
+- **“Data-centric” lacks a unified benchmark**: Zha et al. (2023) note broad coverage but no unified experimental benchmark; DataComp provides a controlled benchmark in image–text contrastive learning (Gadre et al., 2023), and whether it transfers to language models remains to be tested.
+- **Is quality vs. quantity a false dichotomy**: Halevy et al. (2009) and Bender et al. (2021) represent the two ends; the middle ground is “select data under a budget constraint” (Gadre et al., 2023; Sorscher et al., 2022), but the boundary of the trade-off is not settled.
 
-## 引用边界
+## Citation boundaries
 
-- Halevy et al. (2009)：观点性文章，不讨论数据偏差、隐私与标注质量。
-- Groves & Lyberg (2010)：以传统抽样调查为主，不直接处理大数据与非概率样本；用于概念性评估而非数值校正。
-- Mayer-Schönberger & Cukier (2013)：面向商业与公众的论点式著作；N=all 与"相关即够"后来被大量批评，不可当
-  方法论依据。
-- Borgman (2015)：基于 2010 年代中期科研数据实践，偏信息学与科学社会学，不涉及生成式模型训练数据。
-- Kaplan et al. (2020)：基于 2020 年前后以网络文本训练的模型，不保证对指令微调或多模态模型成立。
-- Hoffmann et al. (2022)：依赖其拟合公式与实验设置，对数据质量、架构与训练方法变化敏感；"约 20 token"只在
-  其设置下。
-- Muennighoff et al. (2023)：基于特定语料与训练配方；重复训练收益随数据与模型规模变化；"约 4 epoch"是其实验
-  结论。
-- Sorscher et al. (2022)：依赖参考模型与置信度估计，剪枝效果随任务与模型而变。
-- Paul et al. (2021)：指标与剪枝比例依赖模型与数据集，未给出通用最优策略。
-- Feldman (2020)：理论论文（STOC 2020），模型与数据分布假设理想化，不直接给工程配方。
-- Gadre et al. (2023)：结论针对图像-文本对比学习，不自动适用于语言模型数据。
-- Zha et al. (2023)：综述覆盖面广但缺统一实验基准，所引性能数字不可直接比较。
-- Bender et al. (2021)：立场性论文（FAccT 2021），不是对所有大模型用途的否定，也不提供替代方案的效果证据。
-- Gao et al. (2021)：年份按 arXiv 为 2021（种子常写 2020）；语料含大量网络内容，存在偏差与版权争议。
-- Schuhmann et al. (2022)：数据只含 URL 不含原图，存在链接失效、安全过滤与版权问题，未逐条人工审核。
-- Soldaini et al. (2024)：以英文为主，过滤器与去重策略会改变语料构成，未逐一核对版权与许可。
-- Paullada et al. (2021)：综述以计算机视觉与 NLP 为主，不提供统一量化评估指标。
-- Torralba & Efros (2011)：基于 2010 年前后数个视觉数据集，不能直接量化今天大规模数据集的偏差。
-- Shankar et al. (2017)：针对 ImageNet、Open Images 等视觉数据集与特定标签，不能直接外推到其他模态。
-- Olteanu et al. (2019)：以西方社交媒体平台为主，不提供具体偏差校正公式。
-- Blondel et al. (2015)：2015 年前后的手机通话与位置数据综述。
-- Birhane (2020)：评论性文章（SCRIPTed 2020，按 Crossref 年份为 2020；种子常写 2021），非实证研究。
-- Gebru et al. (2021)：文档模板与流程主张，不保证所填内容真实完整。
-- Northcutt et al. (2021)：错误率是统计估计；主要针对分类基准，不直接外推生成式模型评测。
-- Plank (2022)：立场性/综述性论文，不提供统一多标注建模方法。
+- Halevy et al. (2009): opinion piece, does not discuss data bias, privacy, or annotation quality.
+- Groves & Lyberg (2010): centered on traditional sample surveys, does not directly address big data and non-probability samples; used for conceptual assessment, not numerical correction.
+- Mayer-Schönberger & Cukier (2013): argumentative book for business and the public; N=all and “correlation is enough” have since been widely criticized and cannot serve as a methodological basis.
+- Borgman (2015): based on scientific data practice in the mid-2010s, leans toward information studies and the sociology of science, does not address generative-model training data.
+- Kaplan et al. (2020): based on models trained on web text around 2020, not guaranteed for instruction tuning or multimodal models.
+- Hoffmann et al. (2022): depends on its fitting formulas and experimental setup, sensitive to data quality, architecture, and training method; “about 20 tokens” holds only in its setting.
+- Muennighoff et al. (2023): based on a specific corpus and training recipe; returns to repeated training vary with data and model scale; “about 4 epochs” is its experimental conclusion.
+- Sorscher et al. (2022): depends on the reference model and confidence estimates; pruning effects vary with task and model.
+- Paul et al. (2021): the metric and pruning ratio depend on model and dataset; no universal optimal strategy is given.
+- Feldman (2020): theoretical paper (STOC 2020); model and data-distribution assumptions are idealized; no direct engineering recipe.
+- Gadre et al. (2023): conclusions target image–text contrastive learning and do not automatically apply to language-model data.
+- Zha et al. (2023): broad coverage but no unified experimental benchmark; the performance numbers it cites cannot be compared directly.
+- Bender et al. (2021): position paper (FAccT 2021), not a rejection of all large-model uses, and gives no evidence on the effects of alternatives.
+- Gao et al. (2021): year 2021 per arXiv (seeds often say 2020); the corpus contains large amounts of web content and has bias and copyright disputes.
+- Schuhmann et al. (2022): data contain only URLs, not the images; link rot, safety filtering, and copyright issues exist, and there is no item-by-item manual review.
+- Soldaini et al. (2024): mainly English; filters and deduplication strategies change corpus composition; copyright and licenses were not checked one by one.
+- Paullada et al. (2021): review mainly of computer vision and NLP, no unified quantitative evaluation metric.
+- Torralba & Efros (2011): based on several visual datasets around 2010, cannot directly quantify bias in today's large-scale datasets.
+- Shankar et al. (2017): targets visual datasets such as ImageNet and Open Images and specific labels; cannot be extrapolated directly to other modalities.
+- Olteanu et al. (2019): mostly Western social-media platforms; no specific bias-correction formulas.
+- Blondel et al. (2015): review of mobile phone call and location data around 2015.
+- Birhane (2020): commentary (SCRIPTed 2020; year 2020 per Crossref; seeds often say 2021), not empirical research.
+- Gebru et al. (2021): documentation template and process proposal, does not guarantee that the content filled in is true and complete.
+- Northcutt et al. (2021): error rates are statistical estimates; mainly about classification benchmarks, not directly extrapolated to generative-model evaluation.
+- Plank (2022): position/review paper, does not provide a unified multi-annotator modeling method.

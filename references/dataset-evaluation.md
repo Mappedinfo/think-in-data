@@ -1,169 +1,117 @@
-# 数据集的评价：怎么判断一个数据集靠不靠谱、能支持什么结论
+# Dataset evaluation: how to judge whether a dataset is trustworthy and what conclusions it can support
 
-回答"这个数据集能不能用、质量哪几维有证据、benchmark 分数可不可信、审计一个数据集该查什么"的问题。用户问数据质量、
-标注质量、代表性、基准效度、评测污染、数据文档、数据审计清单时读。构建流程见 `dataset-construction.md`；AI 基准与语料见
-`ai-data-and-benchmarks.md`；偏差的成因见 `data-limitations-and-bias.md`。
+Answers questions such as “Can this dataset be used? Which quality dimensions have evidence behind them? Are benchmark scores trustworthy? What should an audit of a dataset check?” Read it when the user asks about data quality, annotation quality, representativeness, benchmark validity, evaluation contamination, data documentation, or data audit checklists. For the construction workflow see `dataset-construction.md`; for AI benchmarks and corpora see `ai-data-and-benchmarks.md`; for the causes of bias see `data-limitations-and-bias.md`.
 
-## 核心观点
+## Core claims
 
-1. **质量是"适合使用"（fitness for use），不是"准确"：评价数据集先定用途，再定维度。** Wang & Strong (1996) 从数据
-   消费者视角把质量分为内在、情境、表征、可及四类，除准确性外还包括完整性、一致性、时效性、可解释性与可访问性；
-   同一份数据对某任务是高质量，换个用途可能不合格。Batini et al. (2009) 的综述把数据质量评估与改进视为维度、度量、
-   流程与治理的组合，而非一次清洗。证据强度：信息系统与数据库领域的共识框架；维度权重随任务变，不是自动评分表。
-   推论：评价的第一句不是"数据准不准"，而是"拿来干什么、对谁算够用"。
+1. **Quality means “fitness for use,” not “accuracy”: when evaluating a dataset, settle the use first, then the dimensions.** Wang & Strong (1996), taking the data consumer's perspective, group quality into intrinsic, contextual, representational, and accessibility categories; beyond accuracy they include completeness, consistency, timeliness, interpretability, and accessibility. The same data can be high quality for one task and unfit for another use. Batini et al. (2009), in their review, treat data quality assessment and improvement as a combination of dimensions, metrics, processes, and governance, not a single cleaning pass. Evidence strength: a consensus framework in the information systems and database fields; the weight of each dimension varies by task, so it is not an automatic scoring sheet. Implication: the first sentence of an evaluation is not “Is the data accurate?” but “What is it being used for, and for whom is it good enough?”
 
-2. **内在评价与外在评价要分开做：数据自己长什么样，和数据在任务上表现如何，是两类证据。** 内在看完整性、一致性、
-   标注质量、来源与文档，外在看下游模型或分析的表现；只凭成品"看起来干净"或只看 benchmark 分数都不够。实证上两者
-   可以脱节：修正测试集标签错误会改变模型排名与精度 (Northcutt et al., 2021)；在一个数据集上训练的模型换到另一个
-   数据集，性能会显著下降 (Torralba & Efros, 2011)。证据强度：实证（分类与视觉基准）；"两类证据都要"是方法学共识。
-   做法：内在用抽样核查与文档，外用跨数据集、跨地区、分子群的验证。
+2. **Intrinsic and extrinsic evaluation should be done separately: what the data themselves look like, and how they perform on a task, are two kinds of evidence.** Intrinsic evaluation looks at completeness, consistency, annotation quality, provenance, and documentation; extrinsic evaluation looks at the performance of downstream models or analyses. Neither a finished product that “looks clean” nor a benchmark score alone is enough. Empirically the two can come apart: correcting label errors in test sets changes model rankings and accuracy (Northcutt et al., 2021); a model trained on one dataset drops markedly in performance when transferred to another dataset (Torralba & Efros, 2011). Evidence strength: empirical (classification and vision benchmarks); “both kinds of evidence are needed” is a methodological consensus. Practice: use sampling checks and documentation intrinsically, and cross-dataset, cross-region, and subgroup validation extrinsically.
 
-3. **代表性是评价的第一硬指标：样本覆盖了谁，结论就只能推到谁。** Torralba & Efros (2011) 用跨数据集的偏差实验说明，
-   拍摄与采样偏差会跟着数据集名称进入模型；Shankar et al. (2017) 审计图像分类数据集发现"全球南方"国家样本严重不足，
-   模型在这些地区精度下降；社交媒体数据也不代表总体 (Olteanu et al., 2019)，手机数据有单运营商与用户群体的抽样偏差
-   (Blondel et al., 2015)。证据强度：视觉数据集与平台数据的实证；机制（覆盖不均→某些人群系统性变差）属共识，结论
-   不能直接外推到其他模态。做法：要求按地区、人群、场景分层报告，而不是只报总平均。
+3. **Representativeness is the first hard criterion in evaluation: the sample covers whom, and the conclusions reach only that far.** Torralba & Efros (2011) use cross-dataset bias experiments to show that capture and sampling bias travels into models along with the dataset name; Shankar et al. (2017) audit image classification datasets and find that countries in the “Global South” are severely undersampled, with model accuracy dropping in those regions; social media data do not represent the population either (Olteanu et al., 2019), and mobile phone data carry sampling bias from a single operator and from user groups (Blondel et al., 2015). Evidence strength: empirical work on vision datasets and platform data; the mechanism (uneven coverage → some groups systematically worse off) is consensus, but the conclusions cannot be extrapolated directly to other modalities. Practice: require results reported by region, group, and scenario strata rather than a single overall average.
 
-4. **标注错误与人类标签多解性会改变结论，不是可以忽略的小噪声。** Northcutt et al. (2021) 用置信学习估计常用测试集
-   存在显著比例的标签错误，修正后许多模型的排名与精度明显变化；Plank (2022) 指出同一文本可有多种合理标注，唯一金
-   标准与一致性指标会抹平这种多解性；Snow et al. (2008) 表明众包非专家多数投票在若干任务上可接近专家，但依赖冗余
-   与质量控制。Cohen (1960) 的 kappa 与 Hayes & Krippendorff (2007) 的 alpha 扣除了随机一致，但它们只衡量一致性，
-   不证明标注正确或有效。证据强度：标签错误改变排名是实证（分类基准）；多解性的处理仍属方法学争论。做法：查标注
-   者是谁、几人、如何培训、分歧与仲裁规则、有没有"其他可接受答案"。
+4. **Annotation errors and human label variation change conclusions; they are not small noise that can be ignored.** Northcutt et al. (2021) use confident learning to estimate that commonly used test sets contain a substantial share of label errors, and correcting them visibly changes the ranking and accuracy of many models; Plank (2022) points out that the same text can have several reasonable annotations, and a single gold standard plus agreement metrics flatten that variation; Snow et al. (2008) show that majority voting by non-expert crowds can approach experts on several tasks, but depends on redundancy and quality control. The kappa of Cohen (1960) and the alpha of Hayes & Krippendorff (2007) subtract chance agreement, but they measure agreement only and do not show that annotations are correct or valid. Evidence strength: that label errors change rankings is empirical (classification benchmarks); how to handle variation is still a methodological debate. Practice: check who the annotators were, how many there were, how they were trained, what the disagreement and arbitration rules were, and whether there was an “other acceptable answer” option.
 
-5. **基准是测量仪器：先问构念效度（construct validity），再看分数。** Cronbach & Meehl (1955) 提出构念效度要靠
-   "名义网络"中与理论构念及预测关系是否一致来判断，信度高不等于有效；Jacobs & Wallach (2021) 指出公平性指标是
-   对构念的操作化，选哪个指标本身包含价值判断，应检查构念、收敛与内容效度。基准的覆盖就是它测的构念：MMLU 覆盖
-   57 个学科的多项选择题 (Hendrycks et al., 2020)，GLUE 是 9 个任务加诊断集 (Wang et al., 2018)；分数高只说明在
-   这些题上对，不代表构念之外的能力。证据强度：测量理论共识 + 概念性方法论文；具体基准的效度要逐个做，没有通用
-   检验。做法：报分前先写"这个分数高意味着什么真实表现、没覆盖什么"。
+5. **A benchmark is a measuring instrument: ask about construct validity first, then look at the score.** Cronbach & Meehl (1955) propose that construct validity is judged by whether the measure fits in a “nomological network” with theoretical constructs and predictions; high reliability does not imply validity. Jacobs & Wallach (2021) point out that fairness metrics operationalize constructs, that choosing a metric is itself a value judgment, and that construct, convergent, and content validity should be examined. A benchmark's coverage is the construct it measures: MMLU covers multiple-choice questions across 57 subjects (Hendrycks et al., 2020); GLUE is 9 tasks plus a diagnostic set (Wang et al., 2018); a high score only means the model was right on those questions and does not indicate ability outside the construct. Evidence strength: measurement-theory consensus plus conceptual and methodological papers; the validity of a specific benchmark must be established individually, and there is no general test. Practice: before reporting a score, write down “what real-world performance does this high score imply, and what is not covered.”
 
-6. **评测危机从三个方向侵蚀基准：饱和、污染、对测试集的适应。** 饱和：GLUE 后来出现饱和与版本更新 (Wang et al.,
-   2018)；污染：训练语料可能已包含基准样本，Sainz et al. (2023) 主张对每个基准建立可复现的污染检测流程并报告污染
-   水平；适应：静态基准会被反复刷榜与过拟合，Kiela et al. (2021) 的 Dynabench 用人在回路的动态收集与模型对抗让评测
-   成为持续过程。证据强度：饱和是历史观察；污染检测依赖基准与训练语料的可获得性，方法仍初步；动态基准依赖持续
-   人工投入。做法：看榜单时同时看基准版本、是否报告污染检测、测试集有没有被用于调参。
+6. **The evaluation crisis erodes benchmarks from three directions: saturation, contamination, and adaptation to the test set.** Saturation: GLUE later saturated and was updated in version (Wang et al., 2018). Contamination: training corpora may already contain benchmark samples; Sainz et al. (2023) argue for a reproducible contamination-detection pipeline for each benchmark and for reporting contamination levels. Adaptation: static benchmarks get repeatedly gamed and overfitted; Kiela et al. (2021) build Dynabench around human-in-the-loop dynamic collection and model adversarial comparison, making evaluation a continuous process. Evidence strength: saturation is a historical observation; contamination detection depends on the availability of the benchmark and the training corpus, and the methods are still preliminary; dynamic benchmarks depend on sustained human effort. Practice: when reading a leaderboard, also check the benchmark version, whether contamination detection is reported, and whether the test set was used for tuning.
 
-7. **数据文档是评价的入口：没有文档的数据集不该被默认信任，但文档只是自报，必须抽查。** Datasheets for Datasets
-   要求记录动机、构成、采集、清洗与标注、用途与分发 (Gebru et al., 2021)；Data Statements 针对 NLP 记录语言变体、
-   说话人与标注者特征 (Bender & Friedman, 2018)；Data Cards 把来源、代表性、公平性与使用边界做成结构化模板
-   (Pushkarna et al., 2022)；Croissant 用机器可读的元数据格式描述结构、划分、许可与来源 (Akhtar et al., 2024)；
-   FAIR 原则要求可发现、可访问、可互操作、可复用 (Wilkinson et al., 2016)。数据的意义离不开采集、标注、打包与
-   流通的基础设施及使用社群 (Leonelli, 2016)。证据强度：规范性提案与原则框架，不保证所填内容真实完整；FAIR 不是
-   认证。做法：拿文档当访谈提纲，再抽 20–50 条记录核对【经验】。
+7. **Data documentation is the entry point for evaluation: a dataset without documentation should not be trusted by default, but documentation is self-report and must be spot-checked.** Datasheets for Datasets require recording motivation, composition, collection, cleaning and annotation, uses, and distribution (Gebru et al., 2021); Data Statements for NLP record language variety and speaker and annotator characteristics (Bender & Friedman, 2018); Data Cards turn provenance, representativeness, fairness, and use boundaries into a structured template (Pushkarna et al., 2022); Croissant uses a machine-readable metadata format to describe structure, splits, licenses, and sources (Akhtar et al., 2024); the FAIR principles require data to be findable, accessible, interoperable, and reusable (Wilkinson et al., 2016). Data do not have meaning apart from the infrastructure and user community through which they are collected, annotated, packaged, and circulated (Leonelli, 2016). Evidence strength: normative proposals and principle frameworks; they do not guarantee that what is filled in is truthful or complete; FAIR is not a certification. Practice: treat the documentation as an interview guide, then spot-check 20–50 records [Experience].
 
-8. **审计要看处理链条：划分、泄漏、版本与许可在成品里往往看不见。** Kaufman et al. (2012) 把泄漏形式化为训练/评估
-   混入预测时不可获得的信息，会让离线评估严重高估；Kapoor & Narayanan (2023) 系统审查发现大量基于机器学习的科学
-   论文存在预处理、特征选择或划分不当造成的泄漏，并给出检查清单；Sambasivan et al. (2021) 的记录显示上游数据采集
-   与标注的缺口会在下游复合放大。版本与稳定性同样要查：COCO 的标注与划分会更新 (Lin et al., 2014)，LAION-5B 只存
-   URL 而不存原图，存在链接失效问题 (Schuhmann et al., 2022)；数据集全生命周期的价值判断会进入模型 (Paullada et
-   al., 2021)。证据强度：实证调查 + 方法学清单 + 质性研究。做法：问清划分规则、预处理在哪一步做、数据集是哪个
-   快照、许可能不能支撑你的用途。
+8. **An audit has to look at the processing chain: splits, leakage, versions, and licenses are often invisible in the finished product.** Kaufman et al. (2012) formalize leakage as information that is unavailable at prediction time entering training or evaluation, which makes offline evaluation severely optimistic; Kapoor & Narayanan (2023) systematically review machine-learning-based science papers and find many cases of leakage from improper preprocessing, feature selection, or splitting, and provide a checklist; Sambasivan et al. (2021) document how gaps in upstream data collection and annotation compound downstream. Versions and stability need checking too: COCO's annotations and splits get updated (Lin et al., 2014); LAION-5B stores only URLs and not the original images, so links go dead (Schuhmann et al., 2022); value judgments over a dataset's whole lifecycle enter the model (Paullada et al., 2021). Evidence strength: empirical surveys + methodological checklists + qualitative research. Practice: pin down the splitting rule, at which step preprocessing happens, which snapshot of the dataset you have, and whether the license supports your use.
 
-## 给建议时怎么用
+## How to use this when giving advice
 
-**用户问"这个数据集能不能用 / 靠谱吗"**
-- 先定用途：质量是 fitness for use (Wang & Strong, 1996)；同一份数据对训练、评测、统计分析的标准不同。
-- 按下面的数据审计清单过一遍；有文档先读文档 (Gebru et al., 2021; Pushkarna et al., 2022)，没有文档就按无文档处理，
-  并在结论里标出风险。
-- 抽查而不是全信：随机抽样本核对标签、字段、划分与重复；文档写的与数据实际对不上是常见情况【经验】（文档模板不
-  保证内容真实完整，见 Gebru et al., 2021）。
+**The user asks “Can this dataset be used / is it trustworthy?”**
+- Settle the use first: quality is fitness for use (Wang & Strong, 1996); the same data faces different standards for training, evaluation, and statistical analysis.
+- Go through the data audit checklist below; if documentation exists, read it first (Gebru et al., 2021; Pushkarna et al., 2022); if not, treat the dataset as undocumented and flag the risk in your conclusion.
+- Spot-check rather than trust: randomly sample records to check labels, fields, splits, and duplicates; documentation that does not match the actual data is common [Experience] (documentation templates do not guarantee that the content is truthful or complete, see Gebru et al., 2021).
 
-**数据审计清单（验收用）**
+**Data audit checklist (for acceptance)**
 
-| # | 查什么 | 具体问题与依据 |
+| # | What to check | Specific questions and basis |
 |---|---|---|
-| 1 | 用途与构念 | 支持什么决定？测的是构念还是代理？(Cronbach & Meehl, 1955; Jacobs & Wallach, 2021) |
-| 2 | 来源与动机 | 谁造、为谁造、资金来自哪？动机与构成要能被文档定位 (Gebru et al., 2021) |
-| 3 | 总体与样本 | 抽样框、覆盖、无回答；谁被漏掉？(Groves & Lyberg, 2010; Shankar et al., 2017) |
-| 4 | 变量与测量 | 定义、单位、标度；什么统计有意义？(Stevens, 1946) |
-| 5 | 标注 | 标注者、冗余、一致性、仲裁、多解性 (Snow et al., 2008; Cohen, 1960; Plank, 2022; Northcutt et al., 2021) |
-| 6 | 划分与泄漏 | 是否按时间/空间/个体分组；预处理是否用全量数据 (Kaufman et al., 2012; Kapoor & Narayanan, 2023) |
-| 7 | 质量维度 | 准确、完整、一致、时效、可追溯逐维给证据，不靠一个总分 (Wang & Strong, 1996; Batini et al., 2009) |
-| 8 | 版本与复现 | 版本号、快照日期、持久标识符、许可 (Wilkinson et al., 2016; Lin et al., 2014; Schuhmann et al., 2022) |
-| 9 | 外在验证 | 跨数据集、跨地区、分子群结果 (Torralba & Efros, 2011; Shankar et al., 2017) |
-| 10 | 文档边界 | 文档说了什么、没说什么；使用限制与失效场景 (Gebru et al., 2021; Pushkarna et al., 2022) |
+| 1 | Use and construct | What decision does it support? Does it measure the construct or a proxy? (Cronbach & Meehl, 1955; Jacobs & Wallach, 2021) |
+| 2 | Provenance and motivation | Who made it, for whom, and with what funding? Motivation and composition must be locatable in the documentation (Gebru et al., 2021) |
+| 3 | Population and sample | Sampling frame, coverage, nonresponse; who is left out? (Groves & Lyberg, 2010; Shankar et al., 2017) |
+| 4 | Variables and measurement | Definitions, units, scales; which statistics are meaningful? (Stevens, 1946) |
+| 5 | Annotation | Annotators, redundancy, agreement, arbitration, variation (Snow et al., 2008; Cohen, 1960; Plank, 2022; Northcutt et al., 2021) |
+| 6 | Splits and leakage | Are splits grouped by time/space/individual? Was preprocessing done on the full data? (Kaufman et al., 2012; Kapoor & Narayanan, 2023) |
+| 7 | Quality dimensions | Give evidence for accuracy, completeness, consistency, timeliness, and traceability dimension by dimension, not a single total score (Wang & Strong, 1996; Batini et al., 2009) |
+| 8 | Version and reproducibility | Version number, snapshot date, persistent identifier, license (Wilkinson et al., 2016; Lin et al., 2014; Schuhmann et al., 2022) |
+| 9 | Extrinsic validation | Results across datasets, regions, and subgroups (Torralba & Efros, 2011; Shankar et al., 2017) |
+| 10 | Documentation boundaries | What the documentation says and does not say; use restrictions and failure scenarios (Gebru et al., 2021; Pushkarna et al., 2022) |
 
-（一致性指标用 Cohen (1960) 或 Hayes & Krippendorff (2007) 时，记住它们只说明信度，不说明内容效度。）
+(When using Cohen (1960) or Hayes & Krippendorff (2007) as agreement metrics, remember that they show reliability only, not content validity.)
 
-**用户问"benchmark 分数可不可信 / 这个榜单靠不靠谱"**
-- 先看测什么：题目的学科/任务覆盖即构念范围 (Hendrycks et al., 2020; Wang et al., 2018)，分数差异是否超过噪声。
-- 再查三件事：污染检测报告 (Sainz et al., 2023)、基准是否饱和或已被更新 (Wang et al., 2018; Kiela et al., 2021)、
-  测试标签错误 (Northcutt et al., 2021)。
-- 最后看分层：按子群与地区的结果，而不是一个总分 (Shankar et al., 2017; Torralba & Efros, 2011)。
-- 评测集的构念效度没有通用检验，别把一个榜单当"能力"本身 (Cronbach & Meehl, 1955; Jacobs & Wallach, 2021)。
+**The user asks “Are benchmark scores trustworthy / is this leaderboard reliable?”**
+- First look at what it measures: the subject/task coverage of the items is the scope of the construct (Hendrycks et al., 2020; Wang et al., 2018); check whether score differences exceed noise.
+- Then check three things: contamination-detection reports (Sainz et al., 2023), whether the benchmark has saturated or been updated (Wang et al., 2018; Kiela et al., 2021), and test label errors (Northcutt et al., 2021).
+- Finally look at stratification: results by subgroup and region, not a single total score (Shankar et al., 2017; Torralba & Efros, 2011).
+- There is no general test for the construct validity of an evaluation set; do not treat a leaderboard as “ability” itself (Cronbach & Meehl, 1955; Jacobs & Wallach, 2021).
 
-**用户要做标注质量评估**
-- 抽 100–200 条双盲重标并算一致性 (Cohen, 1960; Hayes & Krippendorff, 2007)；一致性低先查标注规范与类别定义，
-  不是马上加人【经验】。
-- 一致性高仍要问"标的是不是构念、有没有其他合理答案" (Plank, 2022; Cronbach & Meehl, 1955)。
-- 众包可以便宜地做，但要冗余、筛人、质控与分歧仲裁 (Snow et al., 2008)；测试集标签错误要估计，不要假设干净
-  (Northcutt et al., 2021)。
+**The user wants an annotation-quality evaluation**
+- Sample 100–200 items for double-blind re-annotation and compute agreement (Cohen, 1960; Hayes & Krippendorff, 2007); if agreement is low, check the annotation guidelines and category definitions first, do not just add annotators [Experience].
+- Even with high agreement, still ask “does it measure the construct, are there other reasonable answers?” (Plank, 2022; Cronbach & Meehl, 1955).
+- Crowdsourcing can be done cheaply, but needs redundancy, worker screening, quality control, and dispute arbitration (Snow et al., 2008); test-set label errors must be estimated, not assumed clean (Northcutt et al., 2021).
 
-**用户要做数据集的"验收签字"**
-- 写清"基于哪些证据判定合格、哪些维度没有证据、剩余风险谁承担"【经验】；列出未通过的检查项与补救动作。
-- 用途变更要重新验收：质量是任务相关的 (Wang & Strong, 1996)。
+**The user wants to “sign off” on a dataset**
+- Write down “which evidence made it pass, which dimensions have no evidence, and who bears the residual risk” [Experience]; list failed checks and remedial actions.
+- A change of use requires re-acceptance: quality is task-relative (Wang & Strong, 1996).
 
-## 常见误区
+## Common misconceptions
 
-| 常见说法 | 学科内怎么看 | 依据 |
+| Common claim | How the field sees it | Basis |
 |---|---|---|
-| 准确率高，质量就高 | 质量是"适合使用"，准确只是内在维度之一 | (Wang & Strong, 1996; Batini et al., 2009) |
-| 标注者一致，说明标对了 | 一致性扣随机后只是可信，不等于正确或有效 | (Cohen, 1960; Hayes & Krippendorff, 2007) |
-| 标注分歧是噪声，多数投票就好 | 人类标签多解性是数据的固有属性 | (Plank, 2022) |
-| 榜单分数高，模型能力就强 | 基准是测量仪器，有构念效度与污染问题 | (Cronbach & Meehl, 1955; Sainz et al., 2023) |
-| 全球数据集就代表全球 | 覆盖不均，全球南方在视觉数据中严重不足 | (Shankar et al., 2017) |
-| 数据集论文写了文档就可信 | 文档是自报；模板不保证内容真实完整 | (Gebru et al., 2021; Pushkarna et al., 2022) |
-| 划分好 train/test 就没有泄漏 | 全量预处理、特征选择、时间/空间/个体信息也会泄漏 | (Kaufman et al., 2012; Kapoor & Narayanan, 2023) |
-| 测试集错标几个不影响排名 | 标签错误会改变模型排名与精度 | (Northcutt et al., 2021) |
-| 基准分数只升不降，越来越可信 | 静态基准会饱和、会被适应 | (Wang et al., 2018; Kiela et al., 2021) |
-| 众包标注一定不如专家 | 有冗余与质控时，若干任务上可接近专家 | (Snow et al., 2008) |
-| 数据版本不重要，下载就是同一份 | 标注与划分会更新；只存 URL 的数据集还会失效 | (Lin et al., 2014; Schuhmann et al., 2022) |
+| High accuracy means high quality | Quality is “fitness for use”; accuracy is only one intrinsic dimension | (Wang & Strong, 1996; Batini et al., 2009) |
+| Annotators agree, so the labels are right | Chance-corrected agreement is reliability only, not correctness or validity | (Cohen, 1960; Hayes & Krippendorff, 2007) |
+| Annotation disagreement is noise; majority vote is enough | Human label variation is an inherent property of the data | (Plank, 2022) |
+| A high leaderboard score means strong model ability | A benchmark is a measuring instrument with construct-validity and contamination problems | (Cronbach & Meehl, 1955; Sainz et al., 2023) |
+| A global dataset represents the globe | Coverage is uneven; the Global South is severely undersampled in vision data | (Shankar et al., 2017) |
+| A dataset is credible once its paper has documentation | Documentation is self-report; templates do not guarantee that the content is truthful or complete | (Gebru et al., 2021; Pushkarna et al., 2022) |
+| A clean train/test split means no leakage | Preprocessing on the full data, feature selection, and time/space/individual information also leak | (Kaufman et al., 2012; Kapoor & Narayanan, 2023) |
+| A few mislabeled test items do not affect the ranking | Label errors change model rankings and accuracy | (Northcutt et al., 2021) |
+| Benchmark scores only go up and get more credible | Static benchmarks saturate and get adapted to | (Wang et al., 2018; Kiela et al., 2021) |
+| Crowdsourced annotation is always worse than experts | With redundancy and quality control, it can approach experts on several tasks | (Snow et al., 2008) |
+| Dataset versions do not matter; a download is the same data | Annotations and splits get updated; URL-only datasets also rot | (Lin et al., 2014; Schuhmann et al., 2022) |
 
-## 争议与前沿
+## Controversies and frontiers
 
-- **静态榜单 vs 动态评测**：一派把基准当固定考卷，便于比较；另一派认为榜单会被过拟合，主张动态收集与持续评测
-  (Kiela et al., 2021)。Sainz et al. (2023) 的污染检测走中间路线：不改考卷，先测污染。方向明确，标准仍未定。
-- **人类标签多解性怎么处理**：是抹平成分歧（唯一金标准 + 一致性），还是显式建模标注分布 (Plank, 2022)。后者是
-  前沿，尚无统一方法。
-- **标签错误修正**：Northcutt et al. (2021) 的错误率是统计估计而非逐一核验，主要针对分类基准；把"修正测试集"
-  推广到生成式评测仍是初步证据。
-- **公平性测量**：公平性指标之间互相冲突，选哪个指标是价值判断 (Mehrabi et al., 2022; Jacobs & Wallach, 2021)；
-  不存在单一"公平"测量。
-- **文档与元数据标准落地**：Data Cards、Croissant 等进入产品流程与工具生态 (Pushkarna et al., 2022; Akhtar et al.,
-  2024)，但仍是自报，第三方审计标准缺位。
+- **Static leaderboards vs. dynamic evaluation**: one camp treats a benchmark as a fixed exam paper, easy to compare; the other argues leaderboards get overfitted and calls for dynamic collection and continuous evaluation (Kiela et al., 2021). Sainz et al. (2023) take a middle path with contamination detection: keep the exam paper, but measure contamination first. The direction is clear; the standard is not set.
+- **How to handle human label variation**: flatten it into disagreement (a single gold standard + agreement) or explicitly model the annotation distribution (Plank, 2022). The latter is the frontier; there is no unified method yet.
+- **Correcting label errors**: the error rate in Northcutt et al. (2021) is a statistical estimate, not item-by-item verification, and targets classification benchmarks; extending “correcting the test set” to generative evaluation is still preliminary evidence.
+- **Fairness measurement**: fairness metrics conflict with one another, and choosing one is a value judgment (Mehrabi et al., 2022; Jacobs & Wallach, 2021); there is no single “fairness” measure.
+- **Adoption of documentation and metadata standards**: Data Cards, Croissant, and the like have entered product workflows and tool ecosystems (Pushkarna et al., 2022; Akhtar et al., 2024), but they remain self-report, and third-party audit standards are missing.
 
-## 引用边界
+## Citation boundaries
 
-- Wang & Strong (1996)：信息系统用户问卷，维度权重随任务而变；不是自动化的质量度量方法。
-- Batini et al. (2009)：偏信息系统与数据库、止于 2010 年前；不涉及机器学习数据的标签质量与基准评估。
-- Torralba & Efros (2011)：基于 2010 年前后的数个视觉数据集，不能直接量化今天大规模数据集的偏差。
-- Shankar et al. (2017)：分析 ImageNet、Open Images 等视觉数据集与特定标签；不能直接外推到其他模态。
-- Olteanu et al. (2019)：以西方社交媒体平台为主；不提供具体偏差校正公式。
-- Blondel et al. (2015)：2015 年前后的手机通话与位置数据综述。
-- Groves & Lyberg (2010)：以传统抽样调查为主，不直接处理大数据与非概率样本的误差；用于概念性评估而非数值校正。
-- Northcutt et al. (2021)：错误率是统计估计，不是逐一人工核验；主要针对分类基准，不直接外推生成式模型评测。
-- Plank (2022)：立场性/综述性论文，不提供统一的多标注建模方法。
-- Snow et al. (2008)：任务以分类、情感等为主；结论依赖众包平台与当时的任务设计，不能推广到需要专业判断的标注。
-- Cohen (1960)：只适用两名评定者与名义尺度，对类别不平衡敏感；高 kappa 只说明一致。
-- Hayes & Krippendorff (2007)：高信度只说明一致性，不说明内容效度。
-- Cronbach & Meehl (1955)：心理测验的经典框架，不涉及机器学习基准；概念依据，不是操作手册。
-- Jacobs & Wallach (2021)：概念与方法论论文，不提供新的公平性算法。
-- Hendrycks et al. (2020)：年份按 arXiv 为 2020（ICLR 2021 版常被引作 2021）；题目来自考试与教材，存在污染与
-  "知识记忆"混杂。
-- Wang et al. (2018)：年份按 arXiv 为 2018（ICLR 2019 版常被引作 2019）；GLUE 后续出现饱和与版本更新。
-- Sainz et al. (2023)：聚焦基准污染，不讨论模型能力本身；检测依赖基准与训练语料的可获得性。
-- Kiela et al. (2021)：平台依赖人工标注与持续投入；对抗数据会随时间被模型再次适应。
-- Gebru et al. (2021)、Bender & Friedman (2018)、Pushkarna et al. (2022)：文档模板与流程主张，不保证所填内容
-  真实完整。
-- Akhtar et al. (2024)：arXiv 预印本，格式普及与工具生态仍在发展。
-- Wilkinson et al. (2016)：原则性框架，不是合规标准或认证。
-- Leonelli (2016)：案例集中在生物学与模式生物数据库，不涉及商业数据。
-- Kaufman et al. (2012)：面向表格与商业数据挖掘，不覆盖深度学习中的预训练数据污染。
-- Kapoor & Narayanan (2023)：覆盖 2010 年代后的 ML 科学应用；清单是诊断性的，不保证消除泄漏。
-- Sambasivan et al. (2021)：质性研究、样本有限，不能量化某类系统的失败率。
-- Paullada et al. (2021)：综述以计算机视觉与 NLP 为主，不提供统一量化评估指标。
-- Lin et al. (2014)：类别以日常物体与场景为主，不覆盖医学、遥感等专业影像；标注与划分版本会更新。
-- Schuhmann et al. (2022)：只含 URL 不含原图，存在链接失效、安全过滤与版权问题，未逐条人工审核。
-- Mehrabi et al. (2022)：综述覆盖到 2020 年左右；年份按 Crossref 注册记录为 2022（非 2021）。
-- Stevens (1946)：四种标度的划分后来受到批评，不能机械套用。
+- Wang & Strong (1996): a questionnaire of information-system users; dimension weights vary by task; not an automated quality-measurement method.
+- Batini et al. (2009): biased toward information systems and databases, stopping before 2010; does not cover label quality or benchmark evaluation for machine-learning data.
+- Torralba & Efros (2011): based on several vision datasets from around 2010, so it cannot directly quantify the bias of today's large-scale datasets.
+- Shankar et al. (2017): analyzes vision datasets such as ImageNet and Open Images and specific labels; cannot be extrapolated directly to other modalities.
+- Olteanu et al. (2019): mostly Western social media platforms; provides no specific bias-correction formulas.
+- Blondel et al. (2015): a review of mobile call and location data from around 2015.
+- Groves & Lyberg (2010): focused on traditional sample surveys, does not directly handle the errors of big data and non-probability samples; used for conceptual assessment, not numerical correction.
+- Northcutt et al. (2021): error rates are statistical estimates, not item-by-item manual verification; mainly targets classification benchmarks, not directly extrapolated to generative model evaluation.
+- Plank (2022): a position/review paper; provides no unified method for modeling multiple annotations.
+- Snow et al. (2008): tasks are mainly classification and sentiment; the conclusions depend on the crowdsourcing platform and the task design of the time, and do not generalize to annotation that requires expert judgment.
+- Cohen (1960): applies only to two raters and a nominal scale, and is sensitive to class imbalance; high kappa shows agreement only.
+- Hayes & Krippendorff (2007): high reliability shows consistency only, not content validity.
+- Cronbach & Meehl (1955): a classic framework for psychological tests, not about machine-learning benchmarks; a conceptual basis, not an operations manual.
+- Jacobs & Wallach (2021): a conceptual and methodological paper; provides no new fairness algorithm.
+- Hendrycks et al. (2020): the year is 2020 per arXiv (the ICLR 2021 version is often cited as 2021); items come from exams and textbooks, so contamination and memorized knowledge are confounded.
+- Wang et al. (2018): the year is 2018 per arXiv (the ICLR 2019 version is often cited as 2019); GLUE later saturated and was updated in version.
+- Sainz et al. (2023): focuses on benchmark contamination, not on model ability itself; detection depends on the availability of the benchmark and the training corpus.
+- Kiela et al. (2021): the platform depends on human annotation and sustained effort; adversarial data get adapted to by models again over time.
+- Gebru et al. (2021), Bender & Friedman (2018), Pushkarna et al. (2022): documentation templates and process proposals; they do not guarantee that the content is truthful or complete.
+- Akhtar et al. (2024): an arXiv preprint; adoption of the format and the tool ecosystem are still developing.
+- Wilkinson et al. (2016): a principles framework, not a compliance standard or certification.
+- Leonelli (2016): cases center on biology and model-organism databases; does not cover commercial data.
+- Kaufman et al. (2012): aimed at tabular and business data mining; does not cover pretraining-data contamination in deep learning.
+- Kapoor & Narayanan (2023): covers ML applications in science since the 2010s; the checklist is diagnostic and does not guarantee eliminating leakage.
+- Sambasivan et al. (2021): qualitative research with a limited sample; cannot quantify the failure rate of any system type.
+- Paullada et al. (2021): the review focuses on computer vision and NLP; provides no unified quantitative evaluation metrics.
+- Lin et al. (2014): the categories are mainly everyday objects and scenes, not medical, remote-sensing, or other specialized imagery; annotation and split versions get updated.
+- Schuhmann et al. (2022): contains URLs only, not the original images; suffers from dead links, safety filtering, and copyright issues, and was not manually reviewed item by item.
+- Mehrabi et al. (2022): the review covers literature up to around 2020; the year is 2022 per the Crossref registration record (not 2021).
+- Stevens (1946): the four-scale taxonomy has since been criticized and cannot be applied mechanically.

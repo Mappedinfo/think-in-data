@@ -1,167 +1,112 @@
-# 科研数据与可复现性：一个研究的数据、代码与结论要满足什么条件，别人才信、能重做、能接着用
+# Research data and reproducibility: what conditions a study's data, code, and conclusions must meet before others trust them, can redo them, and can build on them
 
-回答"一项研究的数据与结论能不能被独立重走、核查、复用"的问题。用户问数据管理计划（data management plan,
-DMP）、FAIR 原则、数据引用、可复现性（reproducibility）危机、预注册（preregistration）、p-hacking、
-数据与代码共享、数据可用性声明时读。共享涉及隐私、同意与法律边界时转 `data-ethics-and-governance.md` 与
-`data-protection-by-region.md`。
+This answers the question “Can a study's data and conclusions be independently re-walked, checked, and reused?” Read it when the user asks about data management plans (DMPs), the FAIR principles, data citation, the reproducibility crisis, preregistration, p-hacking, data and code sharing, or data availability statements. When sharing touches privacy, consent, or legal boundaries, refer to `data-ethics-and-governance.md` and `data-protection-by-region.md`.
 
-## 核心观点
+## Core claims
 
-1. **可复现不是"把数据放进附件"，而是把从问题到结论的推断链写成别人能重走的一串决策。**
-   Goodman et al. (2016) 把可复现性拆成三层（中文常写作可复现/可重复/可复制）：方法可复现（methods
-   reproducibility，方法、数据与流程描述足够让别人重做）、结果可复现（results reproducibility，用同一数据
-   与流程独立得到一致结果）、推断可复现（inferential reproducibility，不同分析者对同一结果得到相同结论）。
-   三层需要不同材料：数据与代码、分析计划与元数据、对不确定性与备择解释的交代。Donoho (2017) 把可复现、
-   可检验视为数据科学成为科学的前提。推论：只上传数据不等于可复现，缺的是分析选择与推断过程的记录。
-   证据强度：概念性共识，术语在不同学科仍混用 (Goodman et al., 2016)。
+1. **Reproducibility is not “putting the data in an appendix” but writing the inference chain from question to conclusion as a series of decisions others can re-walk.**
+   Goodman et al. (2016) split reproducibility into three layers (Chinese often uses three near-synonymous terms for them): methods reproducibility (methods, data, and procedures described sufficiently for others to redo), results reproducibility (using the same data and procedures to independently obtain consistent results), and inferential reproducibility (different analysts obtain the same conclusion from the same results). The three layers need different materials: data and code, an analysis plan and metadata, and an account of uncertainty and alternative explanations. Donoho (2017) treats reproducibility and testability as preconditions for data science becoming a science. Implication: uploading data alone is not reproducibility; what is missing is a record of analytic choices and the inference process. Evidence strength: conceptual consensus; terminology is still mixed across disciplines (Goodman et al., 2016).
 
-2. **可复现危机不是"个别造假"，而是研究设计与推断规则下对显著结果可靠性的系统性高估。**
-   Ioannidis (2005) 用正预测值的概率论证说明：小样本、小效应、大量检验、研究者灵活性、利益冲突与热门领域
-   都会压低"显著发现为真"的概率，在不利参数组合下可能低于 50%；这是概率论证，不是对某个领域的实证审计。
-   心理学的大样本重复实验 (Open Science Collaboration, 2015) 发现约 36% 的重复研究达到统计显著、效应量
-   平均约为原研究的一半，说明已发表结果的可重复性被高估。推论：看到"显著"先问样本量、效应大小与研究设计，
-   而不是先怀疑造假。证据强度：心理学重复实验是扎实的领域实证；跨领域外推有限。
+2. **The reproducibility crisis is not “isolated fraud” but a systematic overestimation of the reliability of significant results under current research designs and inference rules.**
+   Ioannidis (2005) uses the positive predictive value argument to show that small samples, small effects, many tests, researcher flexibility, conflicts of interest, and hot fields all lower the probability that a “significant finding” is true, possibly below 50% under unfavorable parameter combinations; this is a probability argument, not an empirical audit of a field.
+   The large-sample replication project in psychology (Open Science Collaboration, 2015) found that about 36% of replications reached statistical significance and mean effect sizes were about half those of the original studies, indicating that the replicability of published results is overestimated. Implication: on seeing “significant”, first ask about sample size, effect size, and study design rather than suspecting fraud. Evidence strength: the psychology replication project is solid domain evidence; cross-field extrapolation is limited.
 
-3. **研究者自由度是假阳性的主要来源，p-hacking 往往不需要恶意。**
-   Simmons et al. (2011) 用实验与模拟展示：选择因变量、剔除被试、增加协变量、选择分组等未披露的灵活性，
-   能轻易把不显著变成显著，主张报告所有变量、样本与分析决策，或做预注册。Gelman & Loken (2014) 进一步提出
-   "分岔路径的花园"（garden of forking paths）：即使没有显式 p-hacking，依赖数据的分析选择也会导致假阳性。
-   推论：分析自由度越高，"显著"的证明力越低；报告做过多少种分析，与报告结果本身同样重要。
-   证据强度：模拟与案例论证，在心理学/社会科学中接近共识；不意味着所有显著结果不可信。
+3. **Researcher degrees of freedom are the main source of false positives, and p-hacking usually needs no malice.**
+   Simmons et al. (2011) use experiments and simulations to show that undisclosed flexibility — choosing dependent variables, dropping subjects, adding covariates, selecting groupings — can easily turn non-significant into significant; they advocate reporting all variables, samples, and analytic decisions, or preregistering. Gelman & Loken (2014) add the “garden of forking paths”: even without explicit p-hacking, data-dependent analytic choices produce false positives. Implication: the more analytic freedom, the weaker the evidential value of “significant”; reporting how many analyses were run matters as much as reporting the result itself. Evidence strength: simulation and case arguments, close to consensus in psychology/social science; does not mean all significant results are untrustworthy.
 
-4. **预注册把验证性研究（confirmatory）与探索性研究（exploratory）分开，是降低自由度与报告偏倚的制度设计，不是质量保证。**
-   Nosek et al. (2018) 主张在收集或分析数据前公开研究设计与分析计划，区分验证性与探索性研究，平台与模板的
-   作用是减少研究者自由度与报告偏倚。Munafò et al. (2017) 把预注册放进一整套改革：研究设计、数据与代码
-   开放、报告规范、同行评审与激励机制。边界：预注册不能修正设计本身的缺陷；探索性发现不是不诚实，而是要以
-   探索性方式报告，并在独立数据上验证。证据强度：规范共识，制度效果仍在逐项评估。
+4. **Preregistration separates confirmatory from exploratory research; it is an institutional design to reduce degrees of freedom and reporting bias, not a quality guarantee.**
+   Nosek et al. (2018) advocate publicly registering the research design and analysis plan before data collection or analysis, distinguishing confirmatory from exploratory research; platforms and templates serve to reduce researcher degrees of freedom and reporting bias.
+   Munafò et al. (2017) place preregistration within a broader reform package: study design, open data and code, reporting standards, peer review, and incentives. Boundary: preregistration cannot fix flaws in the design itself; exploratory findings are not dishonest, but must be reported as exploratory and validated on independent data. Evidence strength: normative consensus; institutional effects are still being evaluated item by item.
 
-5. **FAIR 是让数据可发现、可访问、可互操作、可复用的元数据契约，不等于"无条件公开"，也不是合规认证。**
-   Wilkinson et al. (2016) 的 FAIR 原则要求数据可发现（Findable）、可访问（Accessible）、可互操作
-   （Interoperable）、可复用（Reusable），并对持久标识符、元数据、开放许可、溯源等给出具体要求；核心是让机器
-   也能发现和使用数据。边界：FAIR 是原则性框架，需要领域元数据规范与基础设施，不是合规标准或认证。
-   推论：敏感数据可以用受控访问满足可发现、可复用的部分要求；"开放"与"可复用"是两件事，具体条件要在 DMP 里
-   写清【经验】。证据强度：原则性框架，实施依赖领域规范。
+5. **FAIR is a metadata contract that makes data findable, accessible, interoperable, and reusable; it is not “unconditional openness”, nor a compliance certification.**
+   Wilkinson et al. (2016)'s FAIR principles require data to be Findable, Accessible, Interoperable, and Reusable, and give specific requirements for persistent identifiers, metadata, open licenses, and provenance; the point is to let machines discover and use data too. Boundary: FAIR is a principled framework requiring domain metadata standards and infrastructure, not a compliance standard or certification. Implication: sensitive data can meet parts of findability and reusability through controlled access; “open” and “reusable” are two different things, and the specific conditions should be written into the DMP [Experience]. Evidence strength: principled framework; implementation depends on domain standards.
 
-6. **数据管理计划在项目开始前决定数据能否活到可复用；数据管理不是结题时的归档动作。**
-   Michener (2015) 的十条规则覆盖数据类型、格式、标准与元数据，存储、备份、安全、归档与共享安排，以及角色
-   与预算，强调贯穿项目全周期。Borgman (2015) 指出数据的价值取决于可持续的数据管理与社群实践，而不只是
-   规模，应把研究数据当作基础设施来治理；Leonelli (2016) 以生物学为例说明数据的意义离不开采集、标注、打包与
-   流通的设施及使用社群。推论：没有 DMP 的项目，数据往往在关键成员离开时失去上下文。
-   证据强度：规范性建议与案例论证，不是对不同 DMP 模板效果的实证比较。
+6. **A data management plan decides before the project starts whether data will survive to be reusable; data management is not an archiving chore at project close.**
+   Michener (2015)'s ten rules cover data types, formats, standards, and metadata; storage, backup, security, archiving, and sharing arrangements; and roles and budgets, emphasizing the full project lifecycle. Borgman (2015) argues that the value of data depends on sustainable data management and community practice, not just scale, and that research data should be governed as infrastructure; Leonelli (2016) uses biology to show that the meaning of data cannot be separated from the facilities for collection, annotation, packaging, and circulation and from the communities that use them. Implication: without a DMP, data often lose their context when key members leave. Evidence strength: normative recommendations and case arguments, not an empirical comparison of DMP template effects.
 
-7. **数据引用要像文献引用一样有持久标识符、元数据、版本与许可，否则数据既不可追溯，也难以积累学术信用。**
-   Starr et al. (2015) 主张用持久标识符（如 DOI）标识数据集，把数据引用与文献引用关联，提供机器可读的元数据
-   与许可，使数据可发现、可引用、可重用；实施依赖数据仓储与出版商的协作。Wilkinson et al. (2016) 同样把
-   持久标识符与元数据列为可发现、可复用的前提。推论：论文里只写"数据可应要求提供"，或只给一个个人主页链接，
-   读者无法定位到具体版本与快照。证据强度：立场/建议性文章 + 原则框架；实践成熟度因领域而异。
+7. **Data citation needs persistent identifiers, metadata, versions, and licenses just like literature citation; otherwise data are neither traceable nor able to accumulate academic credit.**
+   Starr et al. (2015) advocate identifying datasets with persistent identifiers (e.g., DOI), linking data citations to literature citations, and providing machine-readable metadata and licenses so that data are discoverable, citable, and reusable; implementation depends on collaboration between repositories and publishers. Wilkinson et al. (2016) likewise list persistent identifiers and metadata as prerequisites for findability and reusability. Implication: writing only “data available on request” or giving a personal homepage link leaves readers unable to locate a specific version and snapshot. Evidence strength: position/recommendation articles plus a principled framework; maturity of practice varies by field.
 
-8. **可复现性的工程层是数据的一部分：版本、快照、环境、README、脚本顺序与数据可用性声明，缺一项都难重走。**
-   这一层没有统一文献定论，属领域惯例【经验】：数据与代码各有版本号或快照、记录操作系统/软件/依赖版本与随机
-   种子、用 README 写明文件对应关系与运行顺序、在数据可用性声明里写清数据在哪、哪一版、什么许可、如何申请。
-   Munafò et al. (2017) 把数据与代码开放列为改革的一环；Donoho (2017) 强调方法要可复现、可检验。机器学习类
-   研究还要额外查泄漏：预处理或特征选择用了全数据、划分不当、时间/空间/个体层面的信息泄漏，都会让离线评估
-   虚高 (Kaufman et al., 2012; Kapoor & Narayanan, 2023)。
-   证据强度：工程实践为领域经验；泄漏问题有系统调查支持。
+8. **The engineering layer of reproducibility is part of the data: versions, snapshots, environment, README, script order, and a data availability statement — missing any one makes re-walking hard.**
+   This layer has no unified literature verdict and belongs to domain convention [Experience]: data and code each carry version numbers or snapshots; record OS/software/dependency versions and random seeds; use a README to state file correspondences and run order; and state in the data availability statement where the data are, which version, under what license, and how to request access.
+   Munafò et al. (2017) list open data and code as one link in the reform chain; Donoho (2017) stresses that methods must be reproducible and testable. Machine-learning studies must additionally check for leakage: preprocessing or feature selection on the full dataset, improper splitting, and temporal/spatial/individual information leakage all make offline evaluation optimistic (Kaufman et al., 2012; Kapoor & Narayanan, 2023).
+   Evidence strength: engineering practice is domain experience; the leakage problem has systematic survey support.
 
-9. **可复现不等于有效：透明是必要条件，不是充分条件。**
-   Goodman et al. (2016) 的三层区分意味着"方法可复现"不保证"结果可复现"，"结果可复现"也不保证"推断可复现"；
-   一项设计有缺陷的研究完全可以被完美复现，并稳定地给出错误结论。Ioannidis (2005) 的正预测值论证说明，
-   即使没有造假与不可复现，小样本、多重检验与灵活分析仍会抬高假阳性比例。推论：评审一项研究时，可复现性
-   清单与效度/研究设计清单要分开看，能跑通代码不是结论正确的证据。
-   证据强度：概念论证 + 概率论证，属方法论共识。
+9. **Reproducible is not valid: transparency is necessary, not sufficient.**
+   Goodman et al. (2016)'s three-layer distinction means “methods reproducible” does not guarantee “results reproducible”, and “results reproducible” does not guarantee “inference reproducible”; a study with a flawed design can be perfectly reproduced and stably yield a wrong conclusion. Ioannidis (2005)'s positive predictive value argument shows that even without fraud or irreproducibility, small samples, multiple testing, and flexible analysis still raise the false-positive rate. Implication: when reviewing a study, look at the reproducibility checklist and the validity/study-design checklist separately; running code is not evidence that conclusions are correct. Evidence strength: conceptual argument + probability argument, methodological consensus.
 
-## 给建议时怎么用
+## How to use this when giving advice
 
-**用户要写/审数据管理计划（DMP）**
-- 放在项目开始前做：逐项写数据类型与来源、格式与标准、元数据、存储与备份、安全与访问权限、归档与共享安排、
-  角色与预算 (Michener, 2015)。
-- 共享方案分层写：可公开的写清许可与持久标识符；不能公开的写清受控访问的条件、谁审批、保存多久；敏感字段
-  与最小化收集单列 (Wilkinson et al., 2016; 个人信息保护法, 2021)。
-- 项目结束时的数据去向（仓储、DOI、版本）在 DMP 里就写；不要等到结题才找地方放 (Starr et al., 2015)【经验】。
+**The user wants to write/review a data management plan (DMP)**
+- Do it before the project starts: write item by item the data types and sources, formats and standards, metadata, storage and backup, security and access permissions, archiving and sharing arrangements, roles, and budget (Michener, 2015).
+- Write the sharing plan in layers: for what can be public, state the license and persistent identifier; for what cannot, state the conditions for controlled access, who approves, and how long it is kept; list sensitive fields and minimization of collection separately (Wilkinson et al., 2016; PIPL, 2021).
+- Write the data's destination at project end (repository, DOI, version) into the DMP now; do not wait until project close to find a place (Starr et al., 2015) [Experience].
 
-**用户问"我的研究/论文可复现吗，怎么提高"**
-- 按三层自查：方法可复现（数据、流程、代码是否足够）→ 结果可复现（独立重跑是否一致）→ 推断可复现（换一个
-  人分析是否同结论）(Goodman et al., 2016)。
-- 写下所有分析决策：样本纳入排除、变量构造、模型选择、异常值处理与多重比较；这些正是研究者自由度的入口
-  (Simmons et al., 2011; Gelman & Loken, 2014)。
-- 验证性假设做预注册；探索性分析另列并明确标为探索性，最好在独立数据上验证 (Nosek et al., 2018)。
-- 把 Munafò et al. (2017) 的改革清单当自查表：设计、预注册、数据与代码开放、报告规范、同行评审、激励。
-- 版本与运行环境落到文件：数据快照号、代码 release/tag、依赖与随机种子、README 的运行顺序【经验】；
-  数据可用性声明写清"在哪、哪一版、什么许可、找谁" (Starr et al., 2015)。
+**The user asks “Is my research/paper reproducible, and how do I improve it?”**
+- Self-check against the three layers: methods reproducible (are data, procedures, and code sufficient?) → results reproducible (does an independent rerun agree?) → inference reproducible (would another person reach the same conclusion?) (Goodman et al., 2016).
+- Write down all analytic decisions: sample inclusion/exclusion, variable construction, model selection, outlier handling, and multiple comparisons; these are precisely the entry points of researcher degrees of freedom (Simmons et al., 2011; Gelman & Loken, 2014).
+- Preregister confirmatory hypotheses; list exploratory analyses separately and label them as exploratory, ideally validating them on independent data (Nosek et al., 2018).
+- Use Munafò et al. (2017)'s reform checklist as a self-check list: design, preregistration, open data and code, reporting standards, peer review, incentives.
+- Put versions and runtime environment into files: data snapshot ID, code release/tag, dependencies and random seeds, README run order [Experience]; the data availability statement should state “where, which version, what license, whom to contact” (Starr et al., 2015).
 
-**用户问"数据怎么共享、怎么引用"**
-- 用 FAIR 四项自检：有没有持久标识符与元数据？访问条件是否清楚？格式与词汇是否通用？许可与溯源是否写明
-  (Wilkinson et al., 2016)？
-- 数据引用与论文引用绑定：数据集有 DOI、版本、作者与许可；在论文里引用数据集本身，而不只在正文提一句
-  (Starr et al., 2015)。
-- 敏感数据走受控访问：公开元数据与数据字典，数据本身通过申请、协议与安全环境获取（常见做法【经验】）；
-  法律与伦理要求见 `data-ethics-and-governance.md`。
-- "可应要求提供"不能算共享方案：没有固定来源、版本与响应人，几年后往往无法兑现【经验】。
+**The user asks “How do I share and cite data?”**
+- Self-check against the four FAIR items: are there persistent identifiers and metadata? Are access conditions clear? Are formats and vocabularies general? Are license and provenance stated (Wilkinson et al., 2016)?
+- Bind data citation to paper citation: the dataset has a DOI, version, authors, and license; cite the dataset itself in the paper, not just mention it in the text (Starr et al., 2015).
+- Sensitive data go through controlled access: publish metadata and a data dictionary, and obtain the data through application, agreement, and a secure environment (a common practice [Experience]); for legal and ethical requirements see `data-ethics-and-governance.md`.
+- “Available on request” is not a sharing plan: without a fixed source, version, and respondent, it often cannot be honored a few years later [Experience].
 
-**用户问"重复实验没做出来 / 这个显著结果可信吗"**
-- 先分清原因：抽样波动、效应量小、样本不足、研究者自由度、分析错误或泄漏，最后才是造假
-  (Ioannidis, 2005; Simmons et al., 2011; Gelman & Loken, 2014)。
-- 看研究是验证性还是探索性、是否预注册、是否报告了所有分析与排除标准 (Nosek et al., 2018)。
-- 汇报"显著"时同时给效应量与不确定性；小样本的显著结果更难重复 (Ioannidis, 2005)。
-- 不要由一个领域的大样本重复研究 (Open Science Collaboration, 2015) 直接推出所有领域都同样严重。
+**The user asks “My replication failed / is this significant result trustworthy?”**
+- Distinguish causes first: sampling fluctuation, small effect size, insufficient sample, researcher degrees of freedom, analytic error, or leakage — and only last fraud (Ioannidis, 2005; Simmons et al., 2011; Gelman & Loken, 2014).
+- Check whether the study is confirmatory or exploratory, whether it was preregistered, and whether all analyses and exclusion criteria were reported (Nosek et al., 2018).
+- Report effect sizes and uncertainty alongside “significant”; significant results from small samples are harder to replicate (Ioannidis, 2005).
+- Do not infer from the large-sample replication in one field (Open Science Collaboration, 2015) that all fields are equally affected.
 
-**用户做机器学习/计算类研究，问"结果复现不了"**
-- 先查泄漏：预处理/特征选择是否用了全数据，划分是否按时间、空间或个体分组，测试集是否参与了调参或模型选择
-  (Kaufman et al., 2012; Kapoor & Narayanan, 2023)。
-- 再查计算可复现：数据版本、代码版本、依赖、随机种子与硬件差异【经验】。
-- 把泄漏检查清单纳入投稿前自查 (Kapoor & Narayanan, 2023)。
+**The user does machine-learning/computational research and asks “I can't reproduce the results”**
+- Check leakage first: did preprocessing/feature selection use the full dataset, were splits grouped by time, space, or individual, did the test set take part in tuning or model selection (Kaufman et al., 2012; Kapoor & Narayanan, 2023).
+- Then check computational reproducibility: data version, code version, dependencies, random seeds, and hardware differences [Experience].
+- Put the leakage checklist into the pre-submission self-check (Kapoor & Narayanan, 2023).
 
-**用户问"FAIR 是什么、是不是必须开放"**
-- FAIR 是原则性框架，不是合规标准或认证；它要求的是可发现、可访问、可互操作、可复用 (Wilkinson et al., 2016)。
-- "开放"与"可复用"不是同一件事：敏感数据可以先公开元数据与受控访问入口；具体法律边界看 `data-protection-by-region.md`。
+**The user asks “What is FAIR, and must data be open?”**
+- FAIR is a principled framework, not a compliance standard or certification; it requires findable, accessible, interoperable, reusable (Wilkinson et al., 2016).
+- “Open” and “reusable” are not the same thing: for sensitive data you can publish metadata and a controlled-access entry point first; for specific legal boundaries see `data-protection-by-region.md`.
 
-## 常见误区
+## Common misconceptions
 
-| 常见说法 | 学科内怎么看 | 依据 |
+| Common claim | How the field sees it | Basis |
 |---|---|---|
-| 可复现就是把数据传到网盘 | 要重走推断链：数据、代码、分析决策、环境与版本都要有 | (Goodman et al., 2016; Wilkinson et al., 2016) |
-| 重复失败就说明原研究造假 | 小样本、小效应、灵活分析就能系统性抬高假阳性 | (Ioannidis, 2005; Simmons et al., 2011; Open Science Collaboration, 2015) |
-| 预注册了结果就一定可信 | 预注册只减少自由度与报告偏倚，修不了设计缺陷 | (Nosek et al., 2018) |
-| 显著就是真的 | 研究者自由度与分岔路径能制造假阳性 | (Simmons et al., 2011; Gelman & Loken, 2014) |
-| 探索性分析不诚实 | 探索是必要的；问题在于把探索包装成验证，应标注并独立验证 | (Nosek et al., 2018) |
-| FAIR 就是免费公开 | FAIR 是四项能力的框架，不是合规认证，也不等于无条件开放 | (Wilkinson et al., 2016) |
-| 数据管理是结题时归档的事 | DMP 覆盖全周期：类型、格式、元数据、存储、安全、归档、共享、角色与预算 | (Michener, 2015) |
-| 数据可用性声明写"可应要求提供"就行 | 没有标识符、版本与访问条件，数据不可发现、不可引用、难以核查 | (Starr et al., 2015; Wilkinson et al., 2016) |
-| 代码跑通了，结论就可信 | 可复现不等于有效；有缺陷的设计也能被完美复现 | (Goodman et al., 2016; Ioannidis, 2005) |
-| 用了公开数据和开源代码就自动可复现 | 数据版本、环境与预处理/划分仍会引入差异，ML 研究还要查泄漏 | (Kapoor & Narayanan, 2023; Kaufman et al., 2012) |
+| Reproducible means uploading the data to a cloud drive | You have to re-walk the inference chain: data, code, analytic decisions, environment, and versions | (Goodman et al., 2016; Wilkinson et al., 2016) |
+| Failed replication means the original study was fraudulent | Small samples, small effects, and flexible analysis alone systematically raise false positives | (Ioannidis, 2005; Simmons et al., 2011; Open Science Collaboration, 2015) |
+| If it was preregistered, the result is surely trustworthy | Preregistration only reduces degrees of freedom and reporting bias; it cannot fix design flaws | (Nosek et al., 2018) |
+| Significant means true | Researcher degrees of freedom and forking paths can manufacture false positives | (Simmons et al., 2011; Gelman & Loken, 2014) |
+| Exploratory analysis is dishonest | Exploration is necessary; the problem is packaging exploration as confirmation — label it as exploratory and validate independently | (Nosek et al., 2018) |
+| FAIR means free and open | FAIR is a framework of four capabilities, not a compliance certification, and not unconditional openness | (Wilkinson et al., 2016) |
+| Data management is an archiving task at project close | A DMP covers the full lifecycle: types, formats, metadata, storage, security, archiving, sharing, roles, and budget | (Michener, 2015) |
+| “Available on request” in the data availability statement is enough | Without identifiers, versions, and access conditions, data are not findable, citable, or checkable | (Starr et al., 2015; Wilkinson et al., 2016) |
+| The code runs, so the conclusion is trustworthy | Reproducible is not valid; a flawed design can be perfectly reproduced | (Goodman et al., 2016; Ioannidis, 2005) |
+| Using public data and open-source code makes it automatically reproducible | Data versions, environments, and preprocessing/splits still introduce differences, and ML studies also need leakage checks | (Kapoor & Narayanan, 2023; Kaufman et al., 2012) |
 
-## 争议与前沿
+## Controversies and frontiers
 
-- **可复现危机的普遍性与幅度**：一派以正预测值论证 (Ioannidis, 2005) 与心理学重复实验
-  (Open Science Collaboration, 2015) 为依据，认为多数领域都存在高失败率；另一派认为重复标准、样本选择与
-  领域差异会让危机幅度被夸大，Ioannidis 是概率论证而非实证审计。共识是问题真实存在；幅度与跨领域可比性未定。
-- **预注册的收益与副作用**：预注册能减少报告偏倚与研究者自由度 (Nosek et al., 2018)，但可能压制探索性发现，
-  形式化的预注册也会流于过场；这些效果仍在评估，属前沿争论。
-- **FAIR 的落地与指标化**：原则已被广泛接受 (Wilkinson et al., 2016)，但"怎样算 FAIR"缺少统一度量与认证，
-  领域元数据规范与仓储基础设施仍在建设。
-- **数据引用与学术激励**：数据引用需要标识符、元数据与仓储支持 (Starr et al., 2015)；数据贡献能否像论文
-  一样被评价并计入考核，机制尚未成熟，属制度前沿。
-- **机器学习科学的可复现性**：泄漏让离线评估系统性虚高 (Kaufman et al., 2012; Kapoor & Narayanan, 2023)，
-  但现有清单主要覆盖传统 ML 流程；大模型预训练数据污染等新问题不在本文献表的证据范围内，只有初步讨论。
-- **哪些数据可以开放**：开放数据与隐私、同意、社区数据主权之间存在张力；这不是纯技术问题，而是价值与法律
-  问题，见 `data-ethics-and-governance.md`。
+- **The prevalence and magnitude of the reproducibility crisis**: one camp, citing the positive predictive value argument (Ioannidis, 2005) and the psychology replication project (Open Science Collaboration, 2015), holds that most fields have high failure rates; another holds that replication standards, sample selection, and field differences inflate the apparent magnitude of the crisis, and that Ioannidis is a probability argument rather than an empirical audit. The consensus is that the problem is real; magnitude and cross-field comparability are unsettled.
+- **Benefits and side effects of preregistration**: preregistration reduces reporting bias and researcher degrees of freedom (Nosek et al., 2018), but may suppress exploratory findings, and formalistic preregistration can become a ritual; these effects are still being evaluated and are a frontier debate.
+- **Implementing and measuring FAIR**: the principles are widely accepted (Wilkinson et al., 2016), but “what counts as FAIR” lacks unified measurement and certification, and domain metadata standards and repository infrastructure are still under construction.
+- **Data citation and academic incentives**: data citation needs identifiers, metadata, and repository support (Starr et al., 2015); whether data contributions can be evaluated and counted in performance review like papers is a mechanism not yet mature — an institutional frontier.
+- **Reproducibility in machine-learning science**: leakage systematically inflates offline evaluation (Kaufman et al., 2012; Kapoor & Narayanan, 2023), but existing checklists mainly cover traditional ML pipelines; new problems such as pretraining-data contamination in large models are outside the evidence scope of this reference list and only preliminarily discussed.
+- **Which data can be opened**: there is tension between open data and privacy, consent, and community data sovereignty; this is not a purely technical issue but a matter of values and law — see `data-ethics-and-governance.md`.
 
-## 引用边界
+## Citation boundaries
 
-- Goodman et al. (2016)：概念性文章，只用来做术语区分；不要当成"三层可复现性已量化"的依据。
-- Ioannidis (2005)：概率论证与元研究，不是对具体领域的实证审计；"多数已发表发现为假"依赖假设参数，不能写成
-  "超过一半论文都是假的"。
-- 开放科学协作的大样本重复实验 (Open Science Collaboration, 2015)：针对 2008 年前后的 100 项心理学期刊
-  论文，重复标准与纳入选择会影响结果；不能直接外推到所有学科。
-- Simmons et al. (2011)：模拟基于心理学常见做法；说明灵活性能制造显著，不代表所有显著结果都不可信。
-- Gelman & Loken (2014)：评论性文章，案例来自心理学；不提供纠正已发表结果的统一方法。
-- Nosek et al. (2018)：预注册是制度设计与规范主张，不能修正设计缺陷；探索性研究需另法报告。
-- Munafò et al. (2017)：纲领性宣言，各项改革措施的效果需逐项评估。
-- Michener (2015)：十条规则是建议，不涉具体法规合规；要点据摘要与通识，未核全文。
-- Wilkinson et al. (2016)：原则性框架，不是合规标准或认证；实施依赖领域元数据规范与基础设施。
-- Starr et al. (2015)：立场/建议性文章；实施依赖仓储与出版商协作，不能当"已普遍实现"的证据。
-- Donoho (2017)：立场性综述，不是技术方法论文；不能从中引具体统计方法的优劣。
-- Borgman (2015)、Leonelli (2016)：前者基于 2010 年代中期科研数据实践与信息学视角；后者案例集中在生物学与
-  模式生物数据库，均不涉及生成式模型训练数据。
-- Kaufman et al. (2012)：面向表格与商业数据挖掘，不覆盖深度学习中的预训练数据污染。
-- Kapoor & Narayanan (2023)：覆盖 2010 年代后 ML 科学应用文献，不代表所有领域；清单是诊断性的，不保证消除泄漏。
+- Goodman et al. (2016): a conceptual article, used only for terminological distinctions; do not cite it as evidence that “the three layers of reproducibility have been quantified.”
+- Ioannidis (2005): a probability argument and meta-research, not an empirical audit of a specific field; “most published findings are false” depends on assumed parameters and must not be written as “more than half of papers are false.”
+- The large-sample replication project (Open Science Collaboration, 2015): 100 psychology journal papers from around 2008; replication standards and inclusion choices affect results; cannot be extrapolated directly to all disciplines.
+- Simmons et al. (2011): simulations based on common practices in psychology; they show that flexibility can manufacture significance, not that all significant results are untrustworthy.
+- Gelman & Loken (2014): a commentary; cases from psychology; does not offer a unified method for correcting published results.
+- Nosek et al. (2018): preregistration is an institutional design and normative proposal; it cannot fix design flaws; exploratory research needs separate reporting.
+- Munafò et al. (2017): a programmatic manifesto; the effects of each reform measure need item-by-item evaluation.
+- Michener (2015): the ten rules are recommendations, not about specific regulatory compliance; key points from the abstract and general knowledge, full text not checked.
+- Wilkinson et al. (2016): principled framework, not a compliance standard or certification; implementation depends on domain metadata standards and infrastructure.
+- Starr et al. (2015): a position/recommendation article; implementation depends on collaboration between repositories and publishers; cannot be used as evidence that it is “already universally implemented.”
+- Donoho (2017): a position review, not a technical methods paper; do not cite it for the merits of specific statistical methods.
+- Borgman (2015), Leonelli (2016): the former is based on mid-2010s research data practice and an information-science perspective, the latter's cases center on biology and model-organism databases; neither covers generative-model training data.
+- Kaufman et al. (2012): oriented to tabular and business data mining, not covering pretraining-data contamination in deep learning.
+- Kapoor & Narayanan (2023): covers machine-learning science applications from the 2010s onward, not all fields; the checklist is diagnostic and does not guarantee leakage elimination.

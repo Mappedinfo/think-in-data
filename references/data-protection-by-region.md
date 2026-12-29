@@ -1,130 +1,130 @@
-# 数据保护与使用规则（主要国家与地区）：用一国/地区的数据前，先查什么
+# Data protection and use rules (major countries and regions): what to check before using data from a country or region
 
-回答“拿中国、欧盟、英国、美国、日本或香港的数据做研究、建模或发布，能不能收、怎么用、能不能出境、能不能再分发”。用户问跨境数据合规、隐私法比较、开放数据许可、研究豁免或中国地图发布合规时读。本文是概览，不是法律意见；法规会修订，以各法域官方最新文本为准。
+Answers “if I take data from China, the EU, the UK, the US, Japan, or Hong Kong for research, modeling, or publication, can I collect it, how may I use it, can it leave the country, and can I redistribute it?” Read this when the user asks about cross-border data compliance, comparison of privacy laws, open-data licenses, research exemptions, or compliance for publishing maps in China. This is an overview, not legal advice; regulations are amended, and the latest official texts in each jurisdiction govern.
 
-## 核心观点
+## Core claims
 
-1. **同一份数据，在不同法域“能不能收、怎么用、能不能出境、能不能开放”的答案不同；合规是数据工作的第一层数据规格。** 欧盟《通用数据保护条例》（GDPR）规定合法性基础、数据主体权利、控制者与处理者义务、数据保护官与影响评估、跨境传输规则，并适用于在欧盟设立或向欧盟居民提供商品服务、监控其行为的处理者 (GDPR, 2016)；中国《个人信息保护法》（PIPL）与《数据安全法》（DSL）分别规范个人信息处理与数据安全 (个人信息保护法, 2021; 数据安全法, 2021)；日本《个人信息保护法》（Act on the Protection of Personal Information, APPI）规定处理者义务、要配慮個人情報（敏感信息）、第三方提供与跨境提供 (APPI, 2003)。Greenleaf (2021) 统计全球 145 个司法辖区已有数据保护或隐私法，GDPR 已成事实上的全球模板与充分性参照，但各国在执法、豁免与跨境规则上差异仍显著。判断：跨国项目先把“数据 × 法域 × 用途”列成表，再决定采集与共享方案。证据强度：概览性统计（截至 2021 年），具体规则以官方文本为准。
+1. **For the same dataset, the answers to “can I collect it, how may I use it, can it leave the country, can I open it” differ by jurisdiction; compliance is the first layer of the data specification for data work.** The EU's General Data Protection Regulation (GDPR) sets out lawful bases, data-subject rights, controller and processor obligations, data protection officers and impact assessments, and cross-border transfer rules, and applies to processors established in the EU or offering goods and services to, or monitoring the behavior of, EU residents (GDPR, 2016); China's Personal Information Protection Law (PIPL) and Data Security Law (DSL) govern personal information processing and data security, respectively (PIPL, 2021; DSL, 2021); Japan's Act on the Protection of Personal Information (APPI) sets out processor obligations, special care-required personal information (要配慮個人情報, sensitive information), third-party provision, and cross-border provision (APPI, 2003). Greenleaf (2021) counts 145 jurisdictions worldwide that already have data protection or privacy laws; the GDPR has become a de facto global template and adequacy reference, yet countries still differ markedly in enforcement, exemptions, and cross-border rules. Judgment: for a cross-border project, first tabulate “data × jurisdiction × use”, then decide the collection and sharing plan. Evidence strength: overview statistics (as of 2021); specific rules follow the official texts.
 
-2. **“公开可下载”不等于“可以随便用”：开放数据有独立许可，许可与个人数据保护法是两套规则。** 英国开放政府许可（Open Government Licence, OGL 3.0）允许复制、发布、分发、改编，商业与非商业均可，但要求署名（注明来源并提供许可链接）、不得暗示官方背书、不得歪曲信息，且不授予个人信息或第三方权利 (OGL 3.0, 2014)；日本公共数据利用规约（Public Data License, PDL 1.0）与 CC BY 4.0 兼容，要求标明出处、不得歪曲或冒用官方身份 (PDL 1.0, 2024)；香港 DATA.GOV.HK 允许免费浏览、下载与分发，但要求标示来源、确认政府知识产权、作出弥偿、不得暗示官方认可 (DATA.GOV.HK Terms, 2025)。判断：拿到数据集至少看两个标签——“许可”与“是否含个人数据”。
+2. **“Publicly downloadable” is not “free to use”: open data has its own license, and licenses and personal-data protection law are two separate regimes.** The UK Open Government Licence (OGL 3.0) allows copying, publishing, distributing, and adapting, for commercial and non-commercial use alike, but requires attribution (state the source and provide a link to the license), forbids implying official endorsement and misrepresenting information, and does not grant rights over personal information or third-party rights (OGL 3.0, 2014); Japan's Public Data License (PDL 1.0) is compatible with CC BY 4.0 and requires stating the source and not misrepresenting or impersonating official status (PDL 1.0, 2024); Hong Kong's DATA.GOV.HK allows free browsing, downloading, and distribution, but requires indicating the source, acknowledging the Government's intellectual property rights, giving an indemnity, and not implying official endorsement (DATA.GOV.HK Terms, 2025). Judgment: when you get a dataset, check at least two labels—“license” and “does it contain personal data”.
 
-3. **保护法不只管本地服务器：看设立地、服务对象、监控行为与数据来源地。** GDPR 适用于在欧盟设立的处理者，也适用于向欧盟境内居民提供商品服务或监控其行为的境外处理者 (GDPR, 2016)；中国个人信息保护法适用于境内处理自然人个人信息的活动 (个人信息保护法, 2021)，数据安全法适用于境内数据处理活动 (数据安全法, 2021)；美国没有统一联邦隐私法，靠部门法（如《健康保险携带与责任法》HIPAA）与州法（如加州《消费者隐私法》CCPA）拼接【常识/经验，以官方文本为准】(HIPAA, 1996; CCPA, 2018)。判断：跨境合作时合作者所在地、数据主体所在地与数据来源地三个法域可能同时适用，按最严格约束设计基线【经验】。
+3. **Protection law does not stop at local servers: look at where the processor is established, whom it serves, whose behavior it monitors, and where the data come from.** The GDPR applies to processors established in the EU and to processors outside the EU that offer goods or services to, or monitor the behavior of, residents in the EU (GDPR, 2016); China's PIPL applies to activities processing personal information of natural persons within China (PIPL, 2021), and the DSL applies to data processing activities within China (DSL, 2021); the United States has no unified federal privacy law and relies on a patchwork of sectoral laws (e.g., the Health Insurance Portability and Accountability Act, HIPAA) and state laws (e.g., California's Consumer Privacy Act, CCPA) [Common knowledge / experience; follow the official texts] (HIPAA, 1996; CCPA, 2018). Judgment: in cross-border collaboration, the collaborator's location, the data subjects' location, and the data-source location may all apply at once; design the baseline to the strictest constraint [Experience].
 
-4. **合法性基础不是“有同意就行”：同意只是选项之一，而且往往不是最稳的那个。** GDPR 规定同意、合同、法定义务等合法性基础 (GDPR, 2016)；中国个人信息保护法规定合法性基础、告知同意与敏感个人信息等规则 (个人信息保护法, 2021)；日本 APPI 规定第三方提供、跨境提供与匿名加工/假名加工信息 (APPI, 2003)。判断：数据是履行合同或法定义务所必需时，优先用不依赖同意的合法性基础，避免撤回同意导致数据断供；科研豁免或减损的范围与条件各法域不同，不要默认“研究免适用”【经验】。
+4. **A lawful basis is not “consent is enough”: consent is only one option, and often not the most robust one.** The GDPR sets out lawful bases such as consent, contract, and legal obligation (GDPR, 2016); China's PIPL sets out lawful bases, notice-and-consent, and sensitive personal information rules (PIPL, 2021); Japan's APPI sets out third-party provision, cross-border provision, and anonymized/pseudonymized processed information (APPI, 2003). Judgment: when data are necessary to perform a contract or a legal obligation, prefer a lawful basis that does not rely on consent, so that withdrawing consent does not cut off the data; research exemptions or derogations differ in scope and conditions by jurisdiction—do not assume research is exempt [Experience].
 
-5. **“去标识/假名化”是法律概念，不是改个字段名；再识别风险决定它能否脱离保护法。** de Montjoye et al. (2013) 分析 150 万匿名手机用户发现，仅 4 个时空点（小时级精度）即可唯一识别约 95% 的个体，粗化、哈希等常规匿名化难以有效防止重识别；Dwork & Roth (2014) 的差分隐私通过加噪提供可证明、可组合的隐私保证。日本 APPI 区分匿名加工信息与假名加工信息 (APPI, 2003)。判断：共享位置、轨迹、健康等数据前先做再识别风险评估；“删掉姓名和 ID”通常不构成匿名化。
+5. **“De-identification / pseudonymization” is a legal concept, not a renamed field; re-identification risk determines whether the data can escape the protection law.** de Montjoye et al. (2013) analyze 1.5 million anonymized mobile-phone users and find that only 4 spatiotemporal points (at hourly precision) uniquely identify about 95% of individuals; conventional anonymization such as coarsening or hashing can hardly prevent re-identification; the differential privacy of Dwork & Roth (2014) provides provable, composable privacy guarantees through added noise. Japan's APPI distinguishes anonymized processed information from pseudonymized processed information (APPI, 2003). Judgment: before sharing location, trajectory, or health data, run a re-identification risk assessment; “deleting names and IDs” usually does not amount to anonymization.
 
-6. **研究使用要同时过三道关：保护法、伦理审查、数据许可；研究豁免不是免死金牌。** 多数法域对科研有一定豁免或缓和，但范围窄、条件多，且开放许可（OGL 3.0、PDL 1.0、DATA.GOV.HK Terms）不覆盖个人数据或第三方权利 (OGL 3.0, 2014; PDL 1.0, 2024; DATA.GOV.HK Terms, 2025)。判断：写数据管理计划时就写清法律基础、伦理审批/知情同意、去标识化与访问控制；不要先收数据再补合规【经验】。
+6. **Research use must pass three gates at once: protection law, ethics review, and data license; a research exemption is not a free pass.** Most jurisdictions grant some exemption or relief for research, but it is narrow and conditional, and open licenses (OGL 3.0, PDL 1.0, DATA.GOV.HK Terms) do not cover personal data or third-party rights (OGL 3.0, 2014; PDL 1.0, 2024; DATA.GOV.HK Terms, 2025). Judgment: when you write the data management plan, state the legal basis, ethics approval/informed consent, de-identification, and access control; do not collect data first and patch compliance later [Experience].
 
-7. **跨境传输是硬约束：中国有出境规则，欧盟有充分性与保障措施，日本有跨境提供规则，美国联邦层面缺统一跨境规则。** 中国个人信息保护法与数据安全法均设跨境提供、数据出口管制等制度 (个人信息保护法, 2021; 数据安全法, 2021)；GDPR 规定跨境传输规则与充分性机制 (GDPR, 2016; Greenleaf, 2021)；日本 APPI 规定第三方提供与跨境提供规则 (APPI, 2003)；美国联邦层面无统一跨境隐私规则，主要靠行业法、州法与合同【常识/经验】。判断：先画数据流图——数据存在哪、在哪计算、谁能访问——再逐段判断传输机制与合同安排【经验】。
+7. **Cross-border transfer is a hard constraint: China has outbound rules, the EU has adequacy and safeguards, Japan has cross-border provision rules, and the US federal level has no unified cross-border rule.** China's PIPL and DSL both establish cross-border provision and data export control regimes (PIPL, 2021; DSL, 2021); the GDPR sets out cross-border transfer rules and adequacy mechanisms (GDPR, 2016; Greenleaf, 2021); Japan's APPI sets out third-party and cross-border provision rules (APPI, 2003); the US federal level has no unified cross-border privacy rule and relies mainly on sectoral law, state law, and contracts [Common knowledge / experience]. Judgment: draw the data-flow diagram first—where data are stored, where they are computed, who can access them—then assess the transfer mechanism and contractual arrangements stage by stage [Experience].
 
-8. **中国地理数据是“保护法 + 测绘/地图法”双轨：公开地图还要审图号与标准表示。** 测绘法规定测绘资质、测绘基准与坐标系统、地理信息成果管理与安全、地图管理及法律责任 (全国人大常委会, 2017)；《地图管理条例》规定地图编制、审核（审图号）、出版、展示与互联网地图服务，公开地图须依法送审 (国务院, 2015)；《公开地图内容表示规范》规定公开地图对台湾、藏南、南海诸岛、钓鱼岛等的表示要求，不得漏绘、错绘 (自然资源部, 2023)。判断：在中国发布地图或地理可视化，先过测绘与地图审核，再谈数据许可与隐私。
+8. **Chinese geographic data runs on two tracks: protection law plus surveying and mapping/map law; public maps also require a map approval number and standard representation.** The Surveying and Mapping Law sets out surveying and mapping qualifications, datums and coordinate systems, management and security of geographic information results, map administration, and legal liability (NPCSC, 2017); the Regulations on Map Administration set out map compilation, review (map approval number), publication, display, and internet map services, and public maps must be submitted for review according to law (State Council, 2015); the Specifications for Content Representation on Public Maps set out representation requirements for Taiwan, Zangnan, the South China Sea islands, Diaoyu Island, and so on, and prohibit omitting or misdrawing them (MNR, 2023). Judgment: to publish a map or geographic visualization in China, clear surveying and mapping and map review first, then discuss data licensing and privacy.
 
-9. **合规要写进数据文档、许可记录与版本管理，不能只停在法务意见里。** 数据集文档应记录来源、构成、采集与清洗、用途、分发与维护 (Gebru et al., 2021)；数据治理要明确决策权、问责与数据原则 (Khatri & Brown, 2010)。判断：每个数据集至少记录法域、法律基础、许可名称与版本、获取日期、是否含个人数据/敏感数据、跨境路径、删除与撤回安排【经验】。
+9. **Compliance must be written into data documentation, license records, and version management, not left in a legal opinion.** Dataset documentation should record source, composition, collection and cleaning, uses, distribution, and maintenance (Gebru et al., 2021); data governance should specify decision rights, accountability, and data principles (Khatri & Brown, 2010). Judgment: record for every dataset at least the jurisdiction, legal basis, license name and version, date obtained, whether it contains personal/sensitive data, cross-border path, and deletion and withdrawal arrangements [Experience].
 
-## 给建议时怎么用
+## How to use this when giving advice
 
-### 六法域对比表
+### Comparison table across six jurisdictions
 
-| 法域 | 核心法规 | 适用范围与豁免（个人/家庭、研究、员工等） | 合法性基础与核心义务 | 数据主体权利 | 跨境传输 | 研究使用与开放数据许可 | 备注（如罚则、监管机构） |
+| Jurisdiction | Core legislation | Scope and exemptions (personal/household, research, employees, etc.) | Lawful bases and core obligations | Data-subject rights | Cross-border transfer | Research use and open-data license | Notes (e.g., penalties, regulators) |
 |---|---|---|---|---|---|---|---|
-| 中国（内地） | 个人信息保护法 (2021)；数据安全法 (2021)；全国人大常委会 (2017)《测绘法》；国务院 (2015)《地图管理条例》；自然资源部 (2023)《公开地图内容表示规范》 | 境内处理自然人个人信息；境外处理境内自然人个人信息的特定情形也适用【常识/经验】；数据安全法适用于境内数据处理活动；测绘/地图规则适用于测绘活动与公开地图。个人/家庭、研究、员工等豁免或特别规则以法条与配套规定为准【常识/经验】 | PIPL：合法性基础、告知同意、敏感个人信息、处理者义务；DSL：分类分级、安全审查、出口管制与跨境提供；测绘法/地图条例：资质、基准与坐标系统、成果安全、地图审核 | PIPL 规定个人在个人信息处理中的权利（查阅、复制、更正、删除等，详见法条） | PIPL 与 DSL 均设跨境提供/出境规则；重要数据与个人信息出境条件以官方规定为准 | 政务数据平台条款各异，逐数据集核对【经验】；测绘/地图公开使用须取得审图号或送审，按《公开地图内容表示规范》表示，不得漏绘、错绘 | 网信、自然资源等部门监管【常识/经验】；法律设法律责任（以官方文本为准） |
-| 欧盟 | GDPR (2016) | 在欧盟设立的处理者，以及向欧盟境内居民提供商品/服务或监控其行为的境外处理者；纯个人/家庭活动、科研等豁免或减损以条文与成员国法为准【常识/经验】 | 同意、合同、法定义务等合法性基础；控制者/处理者义务、数据保护官（DPO）与影响评估（DPIA） | 访问、更正、删除、可携带等 | 跨境传输规则（充分性、适当保障等，以官方文本为准） | 科研等目的可能适用减损与保障条件，需看条文与成员国法【常识/经验】；开放数据按平台许可逐项核对 | 成员国数据保护机构监管；设有行政处罚【常识/经验】；GDPR 常作比较基线 (Greenleaf, 2021) |
-| 英国 | DPA 2018 (2018)；OGL 3.0 (2014) | DPA 2018 规定个人数据处理规则、数据主体权利与豁免，并含执法与情报用途的特殊处理；研究、员工等豁免以 DPA 2018 与 ICO 指引为准【常识/经验】 | 英国 GDPR 框架下的合法性基础与控制者义务（以 DPA 2018 与 ICO 指引为准） | 数据主体权利与豁免 (DPA 2018) | 英国自建跨境传输机制（以 ICO 指引与官方文本为准）【常识/经验】 | 标注 OGL 3.0 的公共部门信息可复制、发布、分发、改编，商用非商用均可；须署名（来源 + 许可链接）、不得暗示官方背书、不得歪曲；不覆盖个人数据或第三方权利 | 信息专员办公室（ICO）负责监管与处罚 (DPA 2018)；只适用于明确标注 OGL 3.0 的信息 |
-| 美国 | HIPAA (1996)；CCPA (2018)；无统一联邦隐私法（联邦部门法 + 州法）【常识/经验】 | HIPAA 适用于医疗提供者、健康计划、清算所及其业务伙伴；CCPA 适用于加州消费者与企业；其他行业与州法各异，员工数据多受州法/行业法约束【常识/经验】 | HIPAA 隐私规则（使用与披露、最小必要、患者权利）与安全规则（电子健康信息：行政、物理、技术保障）；CCPA 隐私通知、服务商合同、数据最小化（《加州隐私权法》CPRA 修正） | HIPAA 患者权利；CCPA 知情、删除、更正、退出“出售或共享”、限制敏感个人信息使用 | 联邦层面无统一跨境规则，主要靠行业法、州法与合同【常识/经验】 | 联邦数据通常属公共领域【常识/经验】，但机构条款与第三方内容不同，逐数据集查；HIPAA 下健康数据用于研究需去标识化、授权或伦理审查豁免等（以 HHS 指引为准）【常识/经验】 | 美国卫生与公众服务部（HHS）监管 HIPAA；加州总检察长与加州隐私保护局执行 CCPA/CPRA；美国联邦贸易委员会（FTC）对不公平或欺骗性行为执法【常识/经验】；设有罚则（以官方文本为准） |
-| 日本 | APPI (2003)；PDL 1.0 (2024) | APPI 规定个人信息处理者义务、要配慮個人情報（敏感信息）保护；研究等豁免或缓和以 PPC 指引与原文为准【常识/经验】 | APPI 的处理者义务、第三方提供规则、跨境提供规则、匿名加工信息与假名加工信息处理 | APPI 规定本人权利与请求程序【常识/经验，以 PPC 指引与法条为准】 | APPI 设有跨境提供规则（以 PPC 指引为准） | PDL 1.0 与 CC BY 4.0 兼容，可商用/非商用、复制、改编、再分发；须标明出处、不得歪曲或冒用官方身份、不保证准确性；取代政府标准利用规约 2.0 | 个人信息保护委员会（PPC）监督；设有罚则（以官方文本为准）【常识/经验】；PDL 1.0 英文页为非正式参考译本，以日文原文为准 |
-| 香港 | PDPO (1995)；开放数据条款 (DATA.GOV.HK Terms, 2025) | 香港《个人资料（私隐）条例》（PDPO, Cap. 486）适用于公私机构，六项保护资料原则（Data Protection Principles, DPP1–6）；个人/家庭、研究等豁免以条文为准【常识/经验】 | DPP1–6：收集合法公平与目的限定、准确性、保存期限、安全、开放政策、查阅与更正；另有直接促销与资料披露义务 | 查阅与更正权（DPP6） | PDPO 的跨境转移条文据公开资料长期未生效，实务以合同与政策为主【常识/经验，以官方最新说明为准】 | DATA.GOV.HK 允许免费浏览、下载、分发、复制、链接、打印，商用非商用均可；须遵守条款、标示来源、确认政府及相关机构知识产权、弥偿、不得暗示官方认可 | 个人资料私隐专员公署（PCPD）监督【常识/经验】；设有罚则（以条文为准）；条款为 Version 1.2（2025-05-26） |
+| China (mainland) | PIPL (2021); DSL (2021); Surveying and Mapping Law (NPCSC, 2017); Regulations on Map Administration (State Council, 2015); Specifications for Content Representation on Public Maps (MNR, 2023) | Processing personal information of natural persons within China; also applies in specified circumstances to processing outside China of personal information of natural persons within China [Common knowledge / experience]; the DSL applies to data processing activities within China; surveying/mapping rules apply to surveying and mapping activities and public maps. Exemptions or special rules for personal/household, research, employees, etc. follow the statutory provisions and supporting regulations [Common knowledge / experience] | PIPL: lawful bases, notice-and-consent, sensitive personal information, processor obligations; DSL: classification and grading, security review, export control and cross-border provision; Surveying and Mapping Law / Map Regulations: qualifications, datums and coordinate systems, security of results, map review | PIPL provides individuals' rights in personal information processing (access, copy, correct, delete, etc.; see the statutory text) | PIPL and DSL both set out cross-border provision/outbound rules; conditions for exporting important data and personal information follow the official regulations | Terms vary across government data platforms—check dataset by dataset [Experience]; public use of surveying and mapping results and maps requires a map approval number or submission for review, with representation per the Specifications for Content Representation on Public Maps, and no omissions or misdrawings | Supervised by the Cyberspace Administration, the Ministry of Natural Resources, and other authorities [Common knowledge / experience]; the laws provide for legal liability (follow the official texts) |
+| European Union | GDPR (2016) | Processors established in the EU, and processors outside the EU that offer goods/services to, or monitor the behavior of, residents in the EU; exemptions or derogations for purely personal/household activities, research, etc. follow the articles and member-state law [Common knowledge / experience] | Lawful bases such as consent, contract, legal obligation; controller/processor obligations, data protection officer (DPO), and impact assessment (DPIA) | Access, rectification, erasure, portability, etc. | Cross-border transfer rules (adequacy, appropriate safeguards, etc.; follow the official text) | Derogations and safeguard conditions may apply to research and similar purposes—check the articles and member-state law [Common knowledge / experience]; check open data license by license on the platform | Supervised by member-state data protection authorities; administrative penalties exist [Common knowledge / experience]; the GDPR is often used as a comparison baseline (Greenleaf, 2021) |
+| United Kingdom | DPA 2018 (2018); OGL 3.0 (2014) | DPA 2018 sets out rules for processing personal data, data-subject rights, and exemptions, and includes special processing for law enforcement and intelligence purposes; exemptions for research, employees, etc. follow DPA 2018 and ICO guidance [Common knowledge / experience] | Lawful bases and controller obligations under the UK GDPR framework (follow DPA 2018 and ICO guidance) | Data-subject rights and exemptions (DPA 2018) | The UK has its own cross-border transfer mechanism (follow ICO guidance and official texts) [Common knowledge / experience] | Public-sector information marked OGL 3.0 may be copied, published, distributed, and adapted, commercially or non-commercially; requires attribution (source + license link), no implied official endorsement, no misrepresentation; does not cover personal data or third-party rights | The Information Commissioner's Office (ICO) supervises and penalizes (DPA 2018); applies only to information explicitly marked OGL 3.0 |
+| United States | HIPAA (1996); CCPA (2018); no unified federal privacy law (federal sectoral law + state law) [Common knowledge / experience] | HIPAA applies to health care providers, health plans, clearinghouses, and their business associates; CCPA applies to California consumers and businesses; other sectors and states differ, and employee data are largely governed by state/sectoral law [Common knowledge / experience] | HIPAA Privacy Rule (use and disclosure, minimum necessary, patient rights) and Security Rule (electronic health information: administrative, physical, technical safeguards); CCPA privacy notice, service-provider contracts, data minimization (as amended by the California Privacy Rights Act, CPRA) | HIPAA patient rights; CCPA rights to know, delete, correct, opt out of “sale or sharing”, and limit use of sensitive personal information | No unified federal cross-border rule; mainly sectoral law, state law, and contracts [Common knowledge / experience] | Federal data are usually in the public domain [Common knowledge / experience], but agency terms and third-party content differ—check dataset by dataset; using health data for research under HIPAA requires de-identification, authorization, or an IRB waiver, etc. (follow HHS guidance) [Common knowledge / experience] | The US Department of Health and Human Services (HHS) enforces HIPAA; the California Attorney General and the California Privacy Protection Agency enforce CCPA/CPRA; the Federal Trade Commission (FTC) enforces against unfair or deceptive practices [Common knowledge / experience]; penalties exist (follow the official texts) |
+| Japan | APPI (2003); PDL 1.0 (2024) | APPI sets out personal information handler obligations and protection of special care-required personal information (sensitive information); exemptions or relief for research, etc. follow PPC guidance and the original text [Common knowledge / experience] | APPI handler obligations, third-party provision rules, cross-border provision rules, handling of anonymized and pseudonymized processed information | APPI provides the individual's rights and request procedures [Common knowledge / experience, follow PPC guidance and the statutory text] | APPI has cross-border provision rules (follow PPC guidance) | PDL 1.0 is compatible with CC BY 4.0; allows commercial/non-commercial use, copying, adaptation, and redistribution; requires stating the source, no misrepresentation or impersonation of official status, no warranty of accuracy; replaces the Government Standard Terms of Use 2.0 | Supervised by the Personal Information Protection Commission (PPC); penalties exist (follow official texts) [Common knowledge / experience]; the English page of PDL 1.0 is an unofficial reference translation—the Japanese original governs |
+| Hong Kong | PDPO (1995); open-data terms (DATA.GOV.HK Terms, 2025) | Hong Kong's Personal Data (Privacy) Ordinance (PDPO, Cap. 486) applies to public and private organizations, with six data protection principles (DPP1–6); exemptions for personal/household, research, etc. follow the statutory text [Common knowledge / experience] | DPP1–6: lawful and fair collection and purpose limitation, accuracy, retention period, security, openness policy, access and correction; plus direct marketing and data disclosure obligations | Right of access and correction (DPP6) | The PDPO's cross-border transfer provisions have long been inoperative according to public information; practice relies mainly on contracts and policies [Common knowledge / experience, follow the latest official guidance] | DATA.GOV.HK allows free browsing, downloading, distribution, copying, linking, and printing, commercially and non-commercially; must comply with the terms, indicate the source, acknowledge the intellectual property rights of the Government and relevant bodies, indemnify, and not imply official endorsement | Supervised by the Office of the Privacy Commissioner for Personal Data (PCPD) [Common knowledge / experience]; penalties exist (follow the statutory text); terms are Version 1.2 (2025-05-26) |
 
-### 开放数据条款与使用许可：能做什么、必须怎么做、不能做什么
+### Open-data terms and licenses: what you can do, what you must do, what you cannot do
 
-**欧盟（对照基线）**
-- 能做什么/不能做什么：GDPR 管个人数据处理，不是数据使用许可；公开数据按平台与成员国许可逐项核对，涉及个人数据时 GDPR 仍适用 (GDPR, 2016)。
+**EU (comparison baseline)**
+- Can/cannot: the GDPR governs personal data processing, not a data-use license; public data must be checked license by license across platforms and member states; the GDPR still applies where personal data are involved (GDPR, 2016).
 
-**英国 OGL 3.0（公共部门信息）**
-- 能做什么：复制、发布、分发、改编，商业与非商业均可；免版税、全球、永久、非排他 (OGL 3.0, 2014)。
-- 必须怎么做：署名——注明来源并提供许可链接；不得暗示官方背书；不得歪曲信息 (OGL 3.0, 2014)。
-- 不能做/不覆盖：不授予个人信息或第三方权利；只适用于明确标注该许可的信息 (OGL 3.0, 2014)。含个人数据时另按 DPA 2018 处理 (DPA 2018, 2018)。
+**UK OGL 3.0 (public-sector information)**
+- Can: copy, publish, distribute, adapt, commercially and non-commercially; royalty-free, worldwide, perpetual, non-exclusive (OGL 3.0, 2014).
+- Must: attribute—state the source and provide a link to the license; not imply official endorsement; not misrepresent information (OGL 3.0, 2014).
+- Cannot/does not cover: does not grant rights over personal information or third-party rights; applies only to information explicitly marked with this license (OGL 3.0, 2014). Where personal data are included, DPA 2018 applies separately (DPA 2018, 2018).
 
-**日本 PDL 1.0（公共数据）**
-- 能做什么：商业与非商业利用、复制、改编与再分发；与 CC BY 4.0 兼容 (PDL 1.0, 2024)。
-- 必须怎么做：标明出处；不得歪曲或冒用官方身份；遵守法令与公序良俗 (PDL 1.0, 2024)。
-- 边界：不保证数据准确性；英文页面为非正式参考译本，以日文原文为准；PDL 1.0 取代政府标准利用规约 2.0 (PDL 1.0, 2024)。
+**Japan PDL 1.0 (public data)**
+- Can: commercial and non-commercial use, copying, adaptation, and redistribution; compatible with CC BY 4.0 (PDL 1.0, 2024).
+- Must: state the source; not misrepresent or impersonate official status; comply with laws and public order and morals (PDL 1.0, 2024).
+- Boundaries: no warranty of data accuracy; the English page is an unofficial reference translation—the Japanese original governs; PDL 1.0 replaces the Government Standard Terms of Use 2.0 (PDL 1.0, 2024).
 
-**香港 DATA.GOV.HK**
-- 能做什么：免费浏览、下载、分发、复制、链接与打印；商业与非商业均可 (DATA.GOV.HK Terms, 2025)。
-- 必须怎么做：遵守使用条款；明确标示数据来源；确认政府及相关机构的知识产权；就相关索赔作出弥偿；不得暗示官方认可 (DATA.GOV.HK Terms, 2025)。
-- 边界：条款为 Version 1.2（2025-05-26 更新）；个人数据仍受 PDPO 约束 (PDPO, 1995)。
+**Hong Kong DATA.GOV.HK**
+- Can: free browsing, downloading, distribution, copying, linking, and printing; commercial and non-commercial alike (DATA.GOV.HK Terms, 2025).
+- Must: comply with the terms of use; clearly indicate the data source; acknowledge the intellectual property rights of the Government and relevant bodies; indemnify against relevant claims; not imply official endorsement (DATA.GOV.HK Terms, 2025).
+- Boundaries: terms are Version 1.2 (updated 2025-05-26); personal data remain subject to the PDPO (PDPO, 1995).
 
-**美国联邦数据**
-- 能做什么：使用联邦政府公开数据（通常可视为公共领域）并按其机构条款再分发【常识/经验】。
-- 必须怎么做：逐数据集查各机构条款与元数据，按要求署名、注明来源与版本；健康数据若来自 HIPAA 覆盖实体，另受 HIPAA 约束 (HIPAA, 1996)；加州消费者数据受 CCPA 约束 (CCPA, 2018)。
-- 不能做/不覆盖：不要假设所有 .gov 数据都可任意再分发；机构条款、第三方内容、个人隐私与安全限制仍适用；有疑问以机构官方条款为准【经验】。
+**US federal data**
+- Can: use federal government public data (generally treatable as public domain) and redistribute under agency terms [Common knowledge / experience].
+- Must: check agency terms and metadata dataset by dataset, and attribute, cite the source and version as required; health data from HIPAA-covered entities are additionally subject to HIPAA (HIPAA, 1996); California consumer data are subject to CCPA (CCPA, 2018).
+- Cannot/does not cover: do not assume all .gov data may be redistributed freely; agency terms, third-party content, and personal-privacy and security restrictions still apply; when in doubt, follow the agency's official terms [Experience].
 
-**中国政务数据开放与测绘/地图合规**
-- 能做什么：在许可范围内使用政务开放数据并按要求署名；在取得审图号、按标准表示后公开地图与地理可视化【经验】。
-- 必须怎么做：政务数据开放逐数据集核对许可、署名、更新频率与是否含个人信息，处理个人信息与重要数据受 PIPL 与 DSL 约束 (个人信息保护法, 2021; 数据安全法, 2021)；测绘活动受《测绘法》约束（资质、基准与坐标系统、成果管理与安全、地图管理）(全国人大常委会, 2017)；公开地图须依法送审并取得审图号，互联网地图服务也纳入管理 (国务院, 2015)；公开地图表示中国版图、台湾、藏南、南海诸岛、钓鱼岛等须符合《公开地图内容表示规范》，不得漏绘、错绘 (自然资源部, 2023)。
-- 不能做：无审图号公开地图；漏绘、错绘或压盖相关区域；非法提供涉密地理信息或未经许可的测绘成果；超出平台许可使用数据【经验，以法条为准】。
-- 判断：做中国地图可视化时，把“审图号 + 标准底图 + 数据许可”当作发布前的三项检查【经验】。
+**Chinese government open data and surveying/mapping compliance**
+- Can: use government open data within the license scope and attribute as required; publish maps and geographic visualizations after obtaining a map approval number and following standard representation [Experience].
+- Must: check license, attribution, update frequency, and whether personal information is included dataset by dataset for government open data; processing personal information and important data is bound by PIPL and DSL (PIPL, 2021; DSL, 2021); surveying and mapping activities are bound by the Surveying and Mapping Law (qualifications, datums and coordinate systems, management and security of results, map administration) (NPCSC, 2017); public maps must be submitted for review according to law and obtain a map approval number, and internet map services are also regulated (State Council, 2015); public maps representing China's territory, Taiwan, Zangnan, the South China Sea islands, Diaoyu Island, etc. must conform to the Specifications for Content Representation on Public Maps, without omissions or misdrawings (MNR, 2023).
+- Cannot: publish maps without a map approval number; omit, misdraw, or cover the relevant regions; illegally provide classified geographic information or unauthorized surveying and mapping results; use data beyond the platform license [Experience; the statutory text governs].
+- Judgment: for visualizations of Chinese maps, treat “map approval number + standard basemap + data license” as the three pre-publication checks [Experience].
 
-### 用这些地区的数据前：操作清单（10–14 步）
+### Before using data from these regions: an operational checklist (10–14 steps)
 
-1. 列数据清单：字段、样本、来源、采集方式；判断是否含个人数据/敏感数据（健康、生物识别、位置轨迹等）(个人信息保护法, 2021; APPI, 2003; HIPAA, 1996)。
-2. 定法域：看处理者设立地、数据主体所在地、是否向当地提供商品/服务或监控行为、数据来源地与存储地 (GDPR, 2016; 个人信息保护法, 2021)。
-3. 查合法性基础：同意/合同/法定义务/公共利益/研究；不要把“研究”当默认豁免 (GDPR, 2016; 个人信息保护法, 2021; APPI, 2003)。
-4. 查告知与数据主体权利：访问、更正、删除、可携带（GDPR）；查阅与更正（PDPO）；退出“出售或共享”（CCPA）；并设计撤回与删除流程 (GDPR, 2016; PDPO, 1995; CCPA, 2018)。
-5. 查跨境：画数据流图（存在哪、在哪算、谁能看）；核对出境条件与合同/认证/安全评估等机制（以官方最新规定为准）(个人信息保护法, 2021; 数据安全法, 2021; GDPR, 2016; APPI, 2003)。
-6. 查研究伦理与豁免：伦理审查/机构审查委员会（IRB）、知情同意、数据管理计划、跨境数据共享协议【经验】。
-7. 查开放数据许可：确认是 OGL 3.0、PDL 1.0、DATA.GOV.HK Terms、美国机构条款还是中国平台条款；记录许可版本与获取日期 (OGL 3.0, 2014; PDL 1.0, 2024; DATA.GOV.HK Terms, 2025)。
-8. 做署名与声明：按许可注明来源、许可链接/版本；不得暗示官方背书；改编需标明；不歪曲信息 (OGL 3.0, 2014; PDL 1.0, 2024; DATA.GOV.HK Terms, 2025)。
-9. 评匿名化/假名化：区分去标识、假名化、匿名化；对轨迹/位置数据做再识别测试；必要时用差分隐私或受控访问 (de Montjoye et al., 2013; Dwork & Roth, 2014; APPI, 2003)。
-10. 定存储与共享：分级权限、加密、受控访问；敏感数据不进公开仓库；与接收方签数据处理协议【经验】。
-11. 查员工与工作场所数据：员工数据仍需合法性基础与告知，跨境与本地存储要求单独核对【经验】。
-12. 中国地图/地理数据：核对测绘资质、坐标系统、审图号、标准底图与《公开地图内容表示规范》；不得漏绘、错绘、压盖；不得非法提供涉密地理信息 (全国人大常委会, 2017; 国务院, 2015; 自然资源部, 2023)。
-13. 留文档与复核：把法域、法律基础、许可、获取日期、移除安排写进数据文档/README；发布前复核官方最新文本【经验】。
-14. 咨询法务/伦理委员会/DPO：高风险处理（敏感数据、大规模监控、跨境、患者/儿童数据）做影响评估并留书面意见【经验】(GDPR, 2016; 数据安全法, 2021)。
+1. List the data inventory: fields, samples, sources, collection method; determine whether personal/sensitive data are included (health, biometrics, location traces, etc.) (PIPL, 2021; APPI, 2003; HIPAA, 1996).
+2. Determine the jurisdiction: where the processor is established, where the data subjects are, whether goods/services are offered or behavior monitored there, and where the data originate and are stored (GDPR, 2016; PIPL, 2021).
+3. Check the lawful basis: consent/contract/legal obligation/public interest/research; do not treat “research” as a default exemption (GDPR, 2016; PIPL, 2021; APPI, 2003).
+4. Check notice and data-subject rights: access, rectification, erasure, portability (GDPR); access and correction (PDPO); opt out of “sale or sharing” (CCPA); and design withdrawal and deletion procedures (GDPR, 2016; PDPO, 1995; CCPA, 2018).
+5. Check cross-border: draw the data-flow diagram (where stored, where computed, who can see); verify outbound conditions and mechanisms such as contracts/certification/security assessment (follow the latest official rules) (PIPL, 2021; DSL, 2021; GDPR, 2016; APPI, 2003).
+6. Check research ethics and exemptions: ethics review/institutional review board (IRB), informed consent, data management plan, cross-border data-sharing agreement [Experience].
+7. Check the open-data license: confirm whether it is OGL 3.0, PDL 1.0, DATA.GOV.HK Terms, US agency terms, or Chinese platform terms; record the license version and date obtained (OGL 3.0, 2014; PDL 1.0, 2024; DATA.GOV.HK Terms, 2025).
+8. Do attribution and declarations: state the source and license link/version as the license requires; no implied official endorsement; mark adaptations; do not misrepresent information (OGL 3.0, 2014; PDL 1.0, 2024; DATA.GOV.HK Terms, 2025).
+9. Assess anonymization/pseudonymization: distinguish de-identification, pseudonymization, and anonymization; run re-identification tests on trajectory/location data; where necessary use differential privacy or controlled access (de Montjoye et al., 2013; Dwork & Roth, 2014; APPI, 2003).
+10. Decide storage and sharing: tiered permissions, encryption, controlled access; sensitive data do not go into public repositories; sign a data-processing agreement with the recipient [Experience].
+11. Check employee and workplace data: employee data still need a lawful basis and notice, and cross-border and local storage requirements must be checked separately [Experience].
+12. Chinese maps/geographic data: check surveying and mapping qualifications, coordinate systems, map approval number, standard basemap, and the Specifications for Content Representation on Public Maps; do not omit, misdraw, or cover; do not illegally provide classified geographic information (NPCSC, 2017; State Council, 2015; MNR, 2023).
+13. Keep documentation and re-check: write jurisdiction, legal basis, license, date obtained, and removal arrangements into the data documentation/README; re-check the latest official texts before publication [Experience].
+14. Consult legal, the ethics committee, or the DPO: conduct an impact assessment for high-risk processing (sensitive data, large-scale monitoring, cross-border, patient/child data) and keep a written opinion [Experience] (GDPR, 2016; DSL, 2021).
 
-## 常见误区
+## Common misconceptions
 
-| 常见说法 | 内行/合规视角 | 依据 |
+| Common claim | How insiders/compliance see it | Basis |
 |---|---|---|
-| 网上能下载就能随便用 | 开放数据有许可；个人数据保护法独立适用；先查许可与个人数据 | (OGL 3.0, 2014; DATA.GOV.HK Terms, 2025) |
-| 政府开放许可等于没有约束 | 许可授予使用权但附署名、不得暗示官方背书等条件；不覆盖个人数据或第三方权利 | (OGL 3.0, 2014; PDL 1.0, 2024; DATA.GOV.HK Terms, 2025) |
-| 删掉姓名/身份证号就是匿名化 | 轨迹与移动数据再识别风险高；匿名化与假名化是法律概念 | (de Montjoye et al., 2013; APPI, 2003) |
-| 研究用途自动豁免 | 豁免范围窄且条件多；仍受保护法、伦理审查与许可约束 | (GDPR, 2016; 个人信息保护法, 2021) |
-| 美国没有隐私法，用美国数据没限制 | 无统一联邦隐私法，但有 HIPAA 等部门法与 CCPA 等州法【常识/经验】 | (HIPAA, 1996; CCPA, 2018) |
-| 美国联邦数据都是公共领域、全球都能用 | 公共领域是一般判断；机构条款、第三方内容与隐私法仍可能限制【常识/经验】 | 【常识/经验】 |
-| 同意一次可覆盖所有后续用途 | 目的限定；新用途要重新评估合法性基础【常识/经验】 | (GDPR, 2016) |
-| 服务器在境外就不受当地法管 | GDPR 有域外适用；中国法适用于境内处理并设跨境规则 | (GDPR, 2016; 个人信息保护法, 2021) |
-| 香港 PDPO 只约束政府 | 适用于公私机构 | (PDPO, 1995) |
-| 日本公开数据许可跟 CC BY 一样随便用 | 与 CC BY 4.0 兼容，但须标出处、不得冒用官方身份、不保证准确性 | (PDL 1.0, 2024) |
-| 中国地图数据下载后可直接公开 | 测绘法、地图管理条例、公开地图内容表示规范约束；须审图号与标准表示 | (全国人大常委会, 2017; 国务院, 2015; 自然资源部, 2023) |
-| GDPR 就是全球统一标准 | 是模板与参照，但执法、豁免与跨境规则差异显著 | (Greenleaf, 2021) |
-| 匿名化后出境就不受管 | 匿名化标准与出境规则要分别核对 | (个人信息保护法, 2021; 数据安全法, 2021) |
+| If it's downloadable online, you can use it freely | Open data has a license; personal-data protection law applies independently; check the license and personal data first | (OGL 3.0, 2014; DATA.GOV.HK Terms, 2025) |
+| A government open license means no constraints | The license grants use but attaches conditions such as attribution and no implied official endorsement; it does not cover personal data or third-party rights | (OGL 3.0, 2014; PDL 1.0, 2024; DATA.GOV.HK Terms, 2025) |
+| Deleting names/ID numbers is anonymization | Trajectory and mobility data have high re-identification risk; anonymization and pseudonymization are legal concepts | (de Montjoye et al., 2013; APPI, 2003) |
+| Research use is automatically exempt | Exemptions are narrow and conditional; protection law, ethics review, and licenses still apply | (GDPR, 2016; PIPL, 2021) |
+| The US has no privacy law, so US data are unrestricted | There is no unified federal privacy law, but there are sectoral laws such as HIPAA and state laws such as CCPA [Common knowledge / experience] | (HIPAA, 1996; CCPA, 2018) |
+| All US federal data are public domain and usable worldwide | Public domain is a general judgment; agency terms, third-party content, and privacy law may still restrict use [Common knowledge / experience] | [Common knowledge / experience] |
+| One consent covers all future uses | Purpose limitation; new uses require re-assessing the lawful basis [Common knowledge / experience] | (GDPR, 2016) |
+| If the server is abroad, local law doesn't apply | The GDPR has extraterritorial scope; Chinese law applies to processing within China and sets cross-border rules | (GDPR, 2016; PIPL, 2021) |
+| Hong Kong's PDPO only binds the government | It applies to public and private organizations | (PDPO, 1995) |
+| Japan's public data license is as free as CC BY | Compatible with CC BY 4.0, but requires attribution, no impersonation of official status, and no warranty of accuracy | (PDL 1.0, 2024) |
+| Chinese map data can be published directly once downloaded | Bound by the Surveying and Mapping Law, the Map Regulations, and the Specifications for Content Representation on Public Maps; a map approval number and standard representation are required | (NPCSC, 2017; State Council, 2015; MNR, 2023) |
+| The GDPR is the global unified standard | It is a template and reference, but enforcement, exemptions, and cross-border rules differ markedly | (Greenleaf, 2021) |
+| Anonymized data are unregulated when transferred abroad | Check anonymization standards and outbound rules separately | (PIPL, 2021; DSL, 2021) |
 
-## 争议与前沿
+## Controversies and frontiers
 
-- **匿名化的法律边界**：技术上有再识别研究 (de Montjoye et al., 2013) 与可证明隐私 (Dwork & Roth, 2014) 两条路线；“匿名化”在 GDPR、PIPL、APPI 中的定义与门槛不同，没有全球统一标准，具体定义以各法域条文为准。
-- **研究豁免的范围**：科研目的在多数法域可获得一定弹性，但能否作为合法性基础、是否需伦理审查、开放数据如何兼顾隐私，各法域差异大【常识/经验，开放问题】。
-- **跨境规则的更新**：GDPR 充分性决定与标准合同、中国出境机制、日本 APPI 跨境规则、香港 PDPO 跨境条文都在变化；Greenleaf (2021) 统计截至 2021 年，不能当今天现状 (Greenleaf, 2021)。
-- **美国联邦隐私立法**：长期有讨论，当前仍为联邦部门法 + 州法；政策变化以官方为准【常识/经验】。
-- **AI 训练与公开网络数据**：用公开数据训练模型是否构成处理个人数据、是否需要合法性基础，各法域尚在演化【初步证据/常识，本文献表未覆盖专门 AI 法】。
-- **开放许可兼容性**：PDL 1.0 声明与 CC BY 4.0 兼容 (PDL 1.0, 2024)；与 CC BY-SA、开放数据库许可（Open Database License, ODbL）等许可及数据库权的兼容性要逐案核对【经验】。
+- **The legal boundary of anonymization**: technically there are two routes, re-identification research (de Montjoye et al., 2013) and provable privacy (Dwork & Roth, 2014); “anonymization” has different definitions and thresholds in the GDPR, PIPL, and APPI, and there is no global standard—follow each jurisdiction's text.
+- **The scope of research exemptions**: research purposes get some flexibility in most jurisdictions, but whether they can serve as a lawful basis, whether ethics review is required, and how open data reconcile with privacy vary widely [Common knowledge / experience, open question].
+- **Updates to cross-border rules**: GDPR adequacy decisions and standard contracts, China's outbound mechanisms, Japan's APPI cross-border rules, and Hong Kong's PDPO cross-border provisions are all changing; Greenleaf (2021) counts as of 2021 and cannot stand for today's state (Greenleaf, 2021).
+- **US federal privacy legislation**: long discussed; currently still federal sectoral law + state law; follow official sources for policy changes [Common knowledge / experience].
+- **AI training and public web data**: whether training models on public data constitutes processing personal data and requires a lawful basis is still evolving in each jurisdiction [Preliminary evidence / common knowledge; this reference table does not cover dedicated AI laws].
+- **Open-license compatibility**: PDL 1.0 declares compatibility with CC BY 4.0 (PDL 1.0, 2024); compatibility with CC BY-SA, the Open Database License (ODbL), and database rights must be checked case by case [Experience].
 
-## 引用边界
+## Citation boundaries
 
-- 本文件是概览，不是法律意见；法规会修订，以各法域官方最新文本为准；具体条文、罚则金额、适用范围与豁免以官方文本与监管指引为准，本文不列具体罚则数字与条款号。
-- GDPR (2016)：以 EUR-Lex 最新版为准；本文只转述其合法性基础、权利、义务、DPO/DPIA、跨境与域外适用框架；具体条文适用需法律意见。
-- DPA 2018 (2018)：以 legislation.gov.uk 最新版为准；英国脱欧后英国 GDPR 与欧盟 GDPR 的对应与差异需核对。
-- OGL 3.0 (2014)：只适用于标注该许可的信息，不覆盖个人数据或第三方内容；以英国国家档案馆最新版本为准。
-- PDL 1.0 (2024)：英文页面为非正式参考译本，以日文原文为准；不保证数据准确性；取代政府标准利用规约 2.0。
-- 香港 DATA.GOV.HK 使用条款（DATA.GOV.HK Terms, 2025）：以 data.gov.hk 最新版条款为准；Version 1.2（2025-05-26 更新）。
-- PDPO (1995)：以香港电子版法例最新版本为准；1995 年制定、2012 年重大修订；跨境条款现状与 PCPD 监督细节需查官方最新说明。
-- APPI (2003)：仅日文原文具法律效力，英文译本仅供参考；以 PPC 最新版本为准；匿名加工/假名加工信息规则细节以其为准。
-- HIPAA (1996)：细则见 45 CFR Parts 160/164 与 HHS 官方页面；不构成法律意见。
-- CCPA (2018)：以加州总检察长与 CPRA 官方文本为准；2020 年 CPRA 修正（2023-01-01 生效）。
-- Greenleaf (2021)：SSRN 工作论文/预印本，统计截至 2021 年；需与更新版本及各法域官方文本对照；不能用来判断某国当前的具体规则。
-- 个人信息保护法 (2021)、数据安全法 (2021)：分别于 2021-11-01、2021-09-01 施行；以中国人大网官方文本与配套规定为准；本文不列具体出境门槛与罚则数字。
-- 全国人大常委会 (2017)《测绘法》：2017 年修订，2017-07-01 施行；以中国人大网官方文本为准。
-- 国务院 (2015)《地图管理条例》：国务院令第 664 号，2016-01-01 施行；以官方最新文本为准。
-- 自然资源部 (2023)《公开地图内容表示规范》：自然资规〔2023〕2 号；以中国政府网官方文本为准；地图内容表述以该规范与中国官方标准地图为准。
-- 美国“无统一联邦隐私法”“联邦数据通常公共领域”、香港 PDPO 跨境条款未生效、PCPD 监督、FTC 执法等属于一般性判断或常识，并非 source-notes 逐字要点；正文已标【常识/经验】，使用前请以官方文本核实。
+- This file is an overview, not legal advice; regulations are amended, so the latest official text in each jurisdiction governs; specific provisions, penalty amounts, scope, and exemptions follow official texts and regulatory guidance; this file does not list specific penalty figures or article numbers.
+- GDPR (2016): follow the latest EUR-Lex version; this file only paraphrases its framework of lawful bases, rights, obligations, DPO/DPIA, cross-border transfer, and extraterritorial scope; applying specific provisions requires legal advice.
+- DPA 2018 (2018): follow the latest legislation.gov.uk version; after Brexit, the correspondence and differences between the UK GDPR and the EU GDPR need checking.
+- OGL 3.0 (2014): applies only to information marked with this license, and does not cover personal data or third-party content; follow the latest version from The National Archives.
+- PDL 1.0 (2024): the English page is an unofficial reference translation; the Japanese original governs; no warranty of data accuracy; replaces the Government Standard Terms of Use 2.0.
+- Hong Kong DATA.GOV.HK Terms of Use (DATA.GOV.HK Terms, 2025): follow the latest terms at data.gov.hk; Version 1.2 (updated 2025-05-26).
+- PDPO (1995): follow the latest version of the Hong Kong e-Legislation; enacted 1995, substantially amended 2012; the current status of the cross-border provisions and PCPD supervision details need the latest official guidance.
+- APPI (2003): only the Japanese original has legal force; the English translation is for reference only; follow the latest PPC version; details of the anonymized/pseudonymized processed information rules follow it.
+- HIPAA (1996): details in 45 CFR Parts 160/164 and HHS official pages; not legal advice.
+- CCPA (2018): follow the California Attorney General and CPRA official texts; 2020 CPRA amendment (effective 2023-01-01).
+- Greenleaf (2021): SSRN working paper/preprint, statistics as of 2021; compare with updated versions and official texts; cannot be used to determine a country's current specific rules.
+- PIPL (2021), DSL (2021): in force since 2021-11-01 and 2021-09-01 respectively; follow the official texts on the NPC website and supporting regulations; this file does not list specific outbound thresholds or penalty figures.
+- Surveying and Mapping Law (NPCSC, 2017): revised in 2017, effective 2017-07-01; follow the official text on the NPC website.
+- Regulations on Map Administration (State Council, 2015): State Council Decree No. 664, effective 2016-01-01; follow the latest official text.
+- Specifications for Content Representation on Public Maps (MNR, 2023): Natural Resources Regulation [2023] No. 2; follow the official text on gov.cn; map content representation follows this specification and China's official standard maps.
+- The statements that the US has “no unified federal privacy law”, that “federal data are usually public domain”, that Hong Kong's PDPO cross-border provisions are not in force, and about PCPD supervision and FTC enforcement are general judgments or common knowledge, not verbatim points from source-notes; they are marked [Common knowledge / experience] in the text—verify against official texts before use.

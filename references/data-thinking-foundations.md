@@ -1,154 +1,146 @@
-# 数据思维的理论基础：数据是什么，怎么从数据推到结论
+# Theoretical foundations of data thinking: what data are, and how to move from data to conclusions
 
-这个主题回答"数据思维的底层逻辑"：数据从哪来、为什么不是客观事实、怎么把一个含糊的问题变成可测量的
-数据、又怎么从数据推回结论。用户问"数据会说话吗""这个变量到底测的是什么""大数据还需要抽样吗""数据
-科学和统计有什么区别"时读；其他主题文件里遇到概念争议也回到这里。构建、评价、偏差的操作细节见各自主题。
+This topic answers “the underlying logic of data thinking”: where data come from, why they are not objective facts, how to turn a vague question into measurable data, and how to reason back from data to conclusions. Read it when the user asks “Can data speak for themselves?”, “What is this variable actually measuring?”, “Do we still need sampling with big data?”, or “What is the difference between data science and statistics?”; return here when conceptual disputes arise in other topic files. For operational details on construction, evaluation, and bias, see the respective topic files.
 
-## 核心观点
+## Core claims
 
-1. **没有"原始数据"（raw data）：从采集、整理、标注到呈现，每一步都在做选择。** Gitelman (2013) 把
-   "raw data" 称为矛盾修辞，指出数据在特定制度、技术与惯例中被制造出来，必须追问它从何而来、为谁而造。
-   Drucker (2011) 用 capta 说明图表也不是数据的忠实镜像，而是解释性的再表达——比例、分层与时间性的设计
-   选择会构造读者对数据的理解。Kitchin (2014a) 把大数据、开放数据与数据基础设施视为被平台、机构与政策
-   塑造的产物；Borgman (2015) 进一步指出数据的价值取决于可持续的管理与社群实践，而不是规模本身。
-   证据强度：概念性文献与科学史案例的共同立场（不是实证定律），但它推翻的常识很具体——不存在"先有
-   客观数据、后有解释"的两段式。
+1. **There is no “raw data”: from collection and curation to annotation and presentation, every step makes choices.** Gitelman (2013) calls
+   “raw data” an oxymoron, noting that data are made within particular institutions, technologies, and conventions, and one must ask where they come from and for whom they were made.
+   Drucker (2011) uses capta to show that charts are not faithful mirrors of data either but interpretive re-presentations — design choices of proportion, layering, and temporality
+   construct the reader's understanding of the data. Kitchin (2014a) treats big data, open data, and data infrastructures as products shaped by platforms, institutions, and policy;
+   Borgman (2015) further notes that the value of data depends on sustainable management and community practice, not on scale itself.
+   Evidence strength: a shared position of conceptual literature and history-of-science cases (not an empirical law), but the common sense it overturns is concrete — there is no
+   two-stage sequence of “objective data first, interpretation later.”
 
-2. **数据不自动变成信息与知识：意义来自情境、标注与使用社群。** 行业里流行的 DIKW 阶梯（数据—信息—
-   知识—智慧）把数据画成知识金字塔的底层，暗示意义会自然向上涌现；Gitelman (2013) 与 Leonelli (2016)
-   反对这个图景：Leonelli (2016) 以生物学数据库为例指出，数据的意义不能脱离采集、标注、打包与流通的
-   基础设施以及使用它的社群。Drucker (2011) 对可视化的批评同理——图不是在"把数据说出来"，而是在特定
-   问题与惯例下重新组织数据。实践含义：不要把"数据会说话"当作论证；先写清问题、定义与解释框架。
-   证据强度：哲学与科学社会学论证；DIKW 是行业框架，不是经验理论。
+2. **Data do not automatically become information and knowledge: meaning comes from context, annotation, and user communities.** The DIKW hierarchy popular in industry (data–information–
+   knowledge–wisdom) draws data as the base of a knowledge pyramid, implying that meaning emerges naturally upward; Gitelman (2013) and Leonelli (2016)
+   reject this picture: using biological databases as an example, Leonelli (2016) argues that the meaning of data cannot be detached from the infrastructure of collection, annotation, packaging, and circulation
+   and from the communities that use it. Drucker (2011)'s critique of visualization is analogous — a chart is not “letting the data speak” but reorganizing data under particular
+   questions and conventions. Practical implication: do not treat “the data speak for themselves” as an argument; first write down the question, definitions, and interpretive frame.
+   Evidence strength: philosophical and sociology-of-science arguments; DIKW is an industry framework, not an empirical theory.
 
-3. **测量先于数据：先定义构念（construct），再谈效度。** Stevens (1946) 把测量分为定类、定序、定距、定比
-   四种标度，指出标度决定什么运算与统计量有意义——先问尺度，才能判断取均值、算比值、做回归是否成立。
-   Cronbach & Meehl (1955) 提出构念效度：测量是否有效，要看它在"名义网络"（nomological network）里与
-   理论构念及其预测关系是否一致；信度高不等于有效，变量名相同也不等于测了同一个东西。Jacobs & Wallach
-   (2021) 把这条逻辑带到公平性研究：公平性指标是对"公平"这个构念的操作化，选哪个指标本身是价值判断。
-   证据强度：测量理论的学界共识；Stevens 的四标度划分后来有争议（见"争议与前沿"）。
+3. **Measurement precedes data: define the construct first, then discuss validity.** Stevens (1946) divides measurement into nominal, ordinal, interval, and ratio
+   scales, noting that the scale determines which operations and statistics are meaningful — ask about scale first, then judge whether taking means, computing ratios, or running regressions is admissible.
+   Cronbach & Meehl (1955) propose construct validity: whether a measure is valid depends on whether it agrees with theoretical constructs and their predicted relations in a
+   “nomological network”; high reliability does not equal validity, and the same variable name does not mean the same thing is measured. Jacobs & Wallach
+   (2021) carry this logic into fairness research: fairness metrics are operationalizations of the construct “fairness”, and choosing a metric is itself a value judgment.
+   Evidence strength: scholarly consensus in measurement theory; Stevens's four-scale division has since been disputed (see “Controversies and frontiers”).
 
-4. **观察是理论负载（theory-laden）的，"让数据自己说话"是一种错觉。** 什么算"这个构念"、哪些案例归
-   这个类别、哪些异常要剔除，都依赖理论预设与分析者的判断 (Cronbach & Meehl, 1955; Gitelman, 2013)。
-   即便没有造假，分析自由度也足以改变结论：因变量、样本剔除、协变量与分组的选择可以把不显著变成显著
-   (Simmons et al., 2011)，数据依赖的分岔路径（garden of forking paths）同样制造假阳性 (Gelman &
-   Loken, 2014)。所以数据驱动不等于不需要理论：探索要有，但在当作验证性结论前，要分开报告并预先指定
-   分析 (Nosek et al., 2018)。证据强度：方法学共识（研究者自由度）；"理论负载"的哲学表述属认识论立场，
-   不是实证发现。
+4. **Observation is theory-laden; “let the data speak for themselves” is an illusion.** What counts as “this construct”, which cases belong to
+   this category, and which outliers to remove all depend on theoretical presuppositions and analyst judgment (Cronbach & Meehl, 1955; Gitelman, 2013).
+   Even without fraud, analytic degrees of freedom suffice to change conclusions: choices of dependent variable, sample exclusions, covariates, and groupings can turn non-significant into significant
+   (Simmons et al., 2011), and data-dependent forking paths likewise manufacture false positives (Gelman &
+   Loken, 2014). So data-driven does not mean theory-free: exploration is necessary, but before treating it as a confirmatory conclusion, report it separately and specify the
+   analysis in advance (Nosek et al., 2018). Evidence strength: methodological consensus (researcher degrees of freedom); the philosophical formulation of “theory-laden” is an epistemological position,
+   not an empirical finding.
 
-5. **数据有生命周期（data journey）：数据的价值在采集—处理—共享—重用—归档的整条链上决定。** Borgman (2015) 主张把
-   研究数据当作基础设施来治理——大数据、小数据与"没有数据"是同一知识基础的不同面向；Leonelli (2016)
-   强调数据是可重用对象，其语义随打包、流通与使用社群变化。因此数据管理计划要覆盖数据类型、格式、
-   元数据、存储、备份、安全、归档与共享 (Michener, 2015)，并让数据可发现、可访问、可互操作、可复用
-   (Wilkinson et al., 2016)。Kitchin (2014a) 提醒数据基础设施背后有权力的分配：谁能收集、谁能访问、
-   谁被记录。证据强度：信息学与数据管理领域的共识；具体管理条款因学科与机构而异。
+5. **Data have a lifecycle (data journey): the value of data is determined along the whole chain of collection—processing—sharing—reuse—archiving.** Borgman (2015) argues for
+   governing research data as infrastructure — big data, small data, and “no data” are different facets of the same knowledge infrastructure; Leonelli (2016)
+   stresses that data are reusable objects whose semantics change with packaging, circulation, and user community. A data management plan should therefore cover data types, formats,
+   metadata, storage, backup, security, archiving, and sharing (Michener, 2015), and make data findable, accessible, interoperable, reusable
+   (Wilkinson et al., 2016). Kitchin (2014a) reminds us that power is distributed behind data infrastructure: who can collect, who can access,
+   who is recorded. Evidence strength: consensus in information science and data management; specific management clauses vary by discipline and institution.
 
-6. **数据科学要有方法论，工具不是科学。** Donoho (2017) 把数据科学追溯为统计学、计算与数据分析的结合，
-   区分大数据科学的若干"学派"与传统统计学的严谨推断，核心主张是：数据科学要成为科学，需要把从数据
-   获取到评估沟通的工作流（workflow）纳入可复现、可检验的方法论，而不只是工具。Tukey (1962) 更早就
-   主张"数据分析"应是一门独立科学，关心从数据中提取结论的整个过程——探索、绘图、检验与迭代，而不
-   只是正式概率推断。实践含义：会写代码、会调包不等于
-   会做数据判断；问"这个结论凭什么、别人能不能复现"才是内行问题。证据强度：立场性综述与展望，不是
-   对具体方法的评估。
+6. **Data science needs a methodology; tools are not science.** Donoho (2017) traces data science to the combination of statistics, computing, and data analysis,
+   distinguishes several “schools” of big-data science from the rigorous inference of traditional statistics, and argues that for data science to become a science, the workflow from data
+   acquisition to evaluation and communication must be brought into a reproducible, testable methodology, not just tools. Tukey (1962) had earlier
+   argued that “data analysis” should be a science of its own, concerned with the whole process of drawing conclusions from data — exploration, plotting, testing, and iteration — not
+   just formal probabilistic inference. Practical implication: writing code and calling packages is not the same as
+   making data judgments; the insider question is “what justifies this conclusion, and can someone else reproduce it?” Evidence strength: position reviews and outlooks, not
+   evaluations of specific methods.
 
-7. **"N=all、相关即够"是商业话语，不是方法论依据。** Mayer-Schönberger & Cukier (2013) 把大数据概括为
-   三个转变：从样本到全量（N=all）、从追求精确到接受混杂、从寻找因果到寻找相关，推动了数据化
-   （datafication）讨论。统计学的回应是：总调查误差（total survey error）来自抽样、覆盖、无回答、测量
-   与处理，任何一环都不因规模而消失 (Groves & Lyberg, 2010)；缺失机制决定哪些推断有效 (Rubin, 1976)；
-   数据集自带的采样与命名偏差会随数据集进入模型 (Torralba & Efros, 2011)，所谓"全球"数据集里全球南方
-   样本严重不足 (Shankar et al., 2017)。所以大数据不是全量，偏差不会因为 n 大而消失。证据强度：大数据
-   著作属观点性文本，后来被统计与社会科学文献广泛批评；上述批评本身是学界共识。
+7. **“N=all, correlation is enough” is business rhetoric, not a methodological basis.** Mayer-Schönberger & Cukier (2013) summarize big data as
+   three shifts: from samples to all data (N=all), from exactitude to embracing messiness, and from seeking causes to seeking correlations, which fueled discussions of datafication.
+   The statistical response: total survey error comes from sampling, coverage, nonresponse, measurement,
+   and processing, and no link vanishes with scale (Groves & Lyberg, 2010); the missingness mechanism determines which inferences are valid (Rubin, 1976);
+   sampling and naming biases built into a dataset enter the model with the dataset (Torralba & Efros, 2011), and so-called “global” datasets severely undersample the Global South
+   (Shankar et al., 2017). So big data is not all data, and bias does not vanish because n is large. Evidence strength: big-data
+   books are opinion texts later widely criticized in statistics and the social sciences; the critiques themselves are scholarly consensus.
 
-8. **数据思维的逻辑是一条链：问题 → 构念 → 数据 → 推断，每一跳都可能失真。** 先把研究问题变成可测量的
-   构念与变量 (Cronbach & Meehl, 1955)，再按标度选择统计 (Stevens, 1946)；接着定义总体与抽样框
-   (Groves & Lyberg, 2010)，处理缺失机制 (Rubin, 1976)；然后清洗、链接与聚合——误差会沿空间运算与模型
-   传递 (Heuvelink, 1998)，空间聚合的尺度与分区会改变结论 (Openshaw, 1984)，上游的数据与本地情境缺失
-   会在下游复合成"数据级联" (Sambasivan et al., 2021)；最后才做推断，并检查泄漏 (Kaufman et al., 2012;
-   Kapoor & Narayanan, 2023)。用法：任何"数据说明……"的判断，都可以沿这条链追问哪一跳最薄弱。
-   证据强度：分析框架，各环节依据各自的实证/方法学文献。
+8. **The logic of data thinking is a chain: question → construct → data → inference, and every hop can distort.** First turn the research question into measurable
+   constructs and variables (Cronbach & Meehl, 1955), then choose statistics by scale (Stevens, 1946); next define the population and sampling frame
+   (Groves & Lyberg, 2010) and handle the missingness mechanism (Rubin, 1976); then clean, link, and aggregate — error propagates through spatial operations and models
+   (Heuvelink, 1998), the scale and zoning of spatial aggregation change conclusions (Openshaw, 1984), and missing upstream data and local context
+   compound downstream into “data cascades” (Sambasivan et al., 2021); only then infer, and check for leakage (Kaufman et al., 2012;
+   Kapoor & Narayanan, 2023). Use: any claim that “the data show...” can be interrogated along this chain to find the weakest hop.
+   Evidence strength: an analytic framework; each link rests on its own empirical/methodological literature.
 
-9. **数据是权力与制度：谁被记录、谁被排除、为了谁，是数据问题的一部分。** 数据女性主义指出计数、分类与
-   算法嵌在权力结构中 (D'Ignazio & Klein, 2020)；监控资本主义把人类经验转成可预测的行为数据 (Zuboff,
-   2019)；轨迹数据的独特性让匿名化失效 (de Montjoye et al., 2013)。制度回应是把数据治理写进规则：组织
-   层面明确决策权与问责 (Khatri & Brown, 2010)，法域层面则是个人信息与数据安全的法定义务
-   (个人信息保护法, 2021; 数据安全法, 2021)。含义：讨论"这份数据能不能用"时，伦理与合规是数据质量的
-   一部分，不是附录。证据强度：理论批判与制度文本；各法域的具体规则见 data-protection-by-region.md。
+9. **Data are power and institutions: who is recorded, who is excluded, and for whom are part of the data question.** Data feminism points out that counting, classification, and
+   algorithms are embedded in power structures (D'Ignazio & Klein, 2020); surveillance capitalism turns human experience into predictable behavioral data (Zuboff,
+   2019); the uniqueness of trajectory data defeats anonymization (de Montjoye et al., 2013). The institutional response is to write data governance into rules: at the organizational
+   level, clear decision rights and accountability (Khatri & Brown, 2010); at the jurisdictional level, statutory duties for personal information and data security
+   (PIPL, 2021; DSL, 2021). Implication: when discussing “can these data be used?”, ethics and compliance are part of data quality,
+   not an appendix. Evidence strength: theoretical critique and institutional texts; for specific rules by jurisdiction see data-protection-by-region.md.
 
-## 给建议时怎么用
+## How to use this when giving advice
 
-**用户问"这份数据能说明什么 / 我该怎么用这份数据"**
-- 先画链条：问题是什么、构念怎么定义、变量怎么测、总体与样本是谁、最后想推断什么。链条上任何一环说不
-  清，结论就只能停在"描述这份数据"，而不是"关于总体或机制"【经验】。
-- 把"数据会说话"拆成三个问题：数据由谁、为什么、在什么规矩下被造出来 (Gitelman, 2013; Kitchin, 2014a)？
-  变量的定义与标度是什么 (Stevens, 1946)？结论依赖哪些解释性选择 (Drucker, 2011)？
-- 说"相关"可以，说到"因果"要给出识别策略；不要把大数据著作里的"相关即够"当依据 (Mayer-Schönberger &
-  Cukier, 2013)【经验】。
+**The user asks “What can this data show / how should I use this data?”**
+- Draw the chain first: what is the question, how is the construct defined, how is the variable measured, who is the population and sample, and what do you want to infer in the end. If any link cannot be stated
+  clearly, conclusions can only stop at “describing this dataset”, not “about the population or mechanism” [Experience].
+- Break “the data speak” into three questions: by whom, why, and under what rules were the data made (Gitelman, 2013; Kitchin, 2014a)?
+  What are the variable definitions and scales (Stevens, 1946)? Which interpretive choices does the conclusion depend on (Drucker, 2011)?
+- Saying “correlation” is fine; claiming “causality” requires an identification strategy; do not use the “correlation is enough” of big-data books as a basis (Mayer-Schönberger &
+  Cukier, 2013) [Experience].
 
-**用户问"这个变量测的是不是我想的东西"**
-- 先写构念定义，再列可观察指标，再检验关系：是否与理论上的相关构念同向（收敛）、与不应相关的构念无关
-  （区分）、能否区分已知不同的群体 (Cronbach & Meehl, 1955)【经验：这是常用效度检验的简化】。
-- 报告信度（重测、内部一致、评分者一致）后要补一句：信度高不能替代效度 (Cronbach & Meehl, 1955)。
-- 指标是指数或评分时，写明它操作化的是哪个规范概念、哪些价值判断进入了权重 (Jacobs & Wallach, 2021)。
+**The user asks “Is this variable measuring what I think?”**
+- Write the construct definition first, then list observable indicators, then test relations: does it move in the same direction as theoretically related constructs (convergent), is it unrelated
+  to constructs it should not correlate with (discriminant), and can it distinguish groups known to differ (Cronbach & Meehl, 1955) [Experience: this is a simplification of common validity checks].
+- After reporting reliability (test–retest, internal consistency, inter-rater), add a sentence: high reliability cannot substitute for validity (Cronbach & Meehl, 1955).
+- When the metric is an index or score, state which normative concept it operationalizes and which value judgments enter the weights (Jacobs & Wallach, 2021).
 
-**用户问"先看数据再出假设行不行 / 我的分析流程有问题吗"**
-- 探索性分析与验证性分析都合法，但要分开：探索时看数据、改假设可以 (Tukey, 1962)，写结论时按验证性
-  报告，最好预先注册设计与分析计划 (Nosek et al., 2018)。
-- 列一份研究者自由度清单：样本剔除、变量选择、协变量、分组、模型、报告哪些结果 (Simmons et al., 2011;
-  Gelman & Loken, 2014)，逐项注明是否预先指定【经验】。
-- 别用"统计显著"当可靠性证明；统计是对不确定性的测量与沟通 (Hand, 2008)。
+**The user asks “Can I look at the data first and then form hypotheses / is something wrong with my analysis pipeline?”**
+- Exploratory and confirmatory analysis are both legitimate, but keep them separate: looking at data and revising hypotheses during exploration is fine (Tukey, 1962); when writing conclusions, report them as confirmatory,
+  ideally with a preregistered design and analysis plan (Nosek et al., 2018).
+- Make a researcher-degrees-of-freedom checklist: sample exclusion, variable selection, covariates, grouping, model, and which results to report (Simmons et al., 2011;
+  Gelman & Loken, 2014); note item by item whether it was specified in advance [Experience].
+- Do not use “statistically significant” as proof of reliability; statistics is the measurement and communication of uncertainty (Hand, 2008).
 
-**用户问"数据管理和共享该怎么起步"**
-- 写数据管理计划 (Michener, 2015)，按 FAIR 自查持久标识符、元数据、许可与溯源 (Wilkinson et al., 2016)；
-  数据引用用持久标识符 (Starr et al., 2015)。
-- 把数据当作有生命周期的对象来治理：谁负责采集、质量、访问与归档 (Khatri & Brown, 2010; Borgman, 2015)
-  【经验：把治理角色写进计划】。
-- 伦理与合规并行：个人数据受个人信息保护法与数据安全法的约束 (个人信息保护法, 2021; 数据安全法, 2021)，
-  跨境规则看对应法域主题文件。
+**The user asks “How do I get started with data management and sharing?”**
+- Write a data management plan (Michener, 2015), self-check persistent identifiers, metadata, licenses, and provenance against FAIR (Wilkinson et al., 2016);
+  cite data with persistent identifiers (Starr et al., 2015).
+- Govern data as an object with a lifecycle: who is responsible for collection, quality, access, and archiving (Khatri & Brown, 2010; Borgman, 2015)
+  [Experience: write governance roles into the plan].
+- Run ethics and compliance in parallel: personal data are constrained by the Personal Information Protection Law (PIPL, 2021) and the Data Security Law (DSL, 2021);
+  for cross-border rules see the topic file for the relevant jurisdiction.
 
-## 常见误区
+## Common misconceptions
 
-| 常见说法 | 学科内怎么看 | 依据 |
+| Common claim | How the field sees it | Basis |
 |---|---|---|
-| 数据是客观的，看数据就知道事实 | 数据经过采集、标注、清洗与呈现，每一步都是选择 | (Gitelman, 2013; Drucker, 2011; Kitchin, 2014a) |
-| 数据会说话，让数据自己告诉我们 | 意义来自定义、情境与使用社群，图表也是解释 | (Drucker, 2011; Leonelli, 2016) |
-| 信度高就说明测对了 | 信度高 ≠ 有效；构念效度要看名义网络 | (Cronbach & Meehl, 1955) |
-| 变量同名就是同一个构念 | 同名变量可能测了不同的东西，要核对定义与操作化 | (Cronbach & Meehl, 1955) |
-| 定类变量也可以算均值、做回归 | 标度决定允许的运算与统计量 | (Stevens, 1946) |
-| 大数据是全量，不需要抽样与误差 | 覆盖、无回答与测量误差不因 n 大消失；N=all 的说法站不住 | (Groves & Lyberg, 2010) |
-| 数据足够多，偏差就抵消了 | 采样与命名偏差进入模型；代表性靠设计不靠数量 | (Torralba & Efros, 2011; Shankar et al., 2017) |
-| 先看数据再想假设，没什么大不了 | 分析自由度与分岔路径会制造假阳性 | (Simmons et al., 2011; Gelman & Loken, 2014) |
-| 数据科学就是会用工具和模型 | 要成为科学需要可复现、可检验的方法论 | (Donoho, 2017; Tukey, 1962) |
-| 数据是技术活，与权力、伦理无关 | 谁被计数、如何分类、为谁服务都嵌在权力结构里 | (D'Ignazio & Klein, 2020; Zuboff, 2019) |
+| Data are objective; look at the data and you know the facts | Data pass through collection, annotation, cleaning, and presentation, and every step is a choice | (Gitelman, 2013; Drucker, 2011; Kitchin, 2014a) |
+| Data speak; let the data tell us | Meaning comes from definitions, context, and user communities; charts are interpretations too | (Drucker, 2011; Leonelli, 2016) |
+| High reliability means it measures correctly | High reliability ≠ valid; construct validity looks at the nomological network | (Cronbach & Meehl, 1955) |
+| Same variable name means the same construct | Variables with the same name may measure different things; check definition and operationalization | (Cronbach & Meehl, 1955) |
+| Nominal variables can also be averaged and regressed | The scale determines admissible operations and statistics | (Stevens, 1946) |
+| Big data is all data; no sampling or error needed | Coverage, nonresponse, and measurement error do not vanish as n grows; N=all does not hold | (Groves & Lyberg, 2010) |
+| With enough data, bias cancels out | Sampling and naming bias enter the model; representativeness comes from design, not volume | (Torralba & Efros, 2011; Shankar et al., 2017) |
+| Looking at data before forming hypotheses is no big deal | Analytic degrees of freedom and forking paths manufacture false positives | (Simmons et al., 2011; Gelman & Loken, 2014) |
+| Data science is knowing how to use tools and models | To be a science it needs reproducible, testable methodology | (Donoho, 2017; Tukey, 1962) |
+| Data work is technical, unrelated to power and ethics | Who is counted, how categories are made, and whom they serve are all embedded in power structures | (D'Ignazio & Klein, 2020; Zuboff, 2019) |
 
-## 争议与前沿
+## Controversies and frontiers
 
-- **测量标度是不是必须四分？** Stevens (1946) 的定类/定序/定距/定比写进了教科书，但后来的心理物理学与
-  统计教育文献批评它过于机械：同一变量的标度取决于测量模型与用途，而非固有属性。实践上把它当"先问
-  尺度再选统计"的提醒，而不是禁令【经验】。
-- **"大数据"范式之争。** 一派主张规模与相关性足以指导决策 (Mayer-Schönberger & Cukier, 2013)；另一派
-  用总调查误差与缺失机制论证代表性、测量与推断问题不会消失 (Groves & Lyberg, 2010; Rubin, 1976)。主流
-  统计与社会科学站在后者一边，但前者确实改变了行业的数据实践。
-- **数据驱动还是理论驱动。** 机器学习社区倾向让模型自己发现结构；测量理论强调构念与理论负载 (Cronbach &
-  Meehl, 1955; Donoho, 2017)。折中方向是把"构念效度"引入机器学习评测 (Jacobs & Wallach, 2021)，仍属
-  前沿。
-- **数据科学的学科身份。** Donoho (2017) 把 50 年统计与计算的历史读成数据科学的谱系；Tukey (1962) 更早
-  主张数据分析独立成学。这是立场之争，没有定论。
-- **DIKW 阶梯。** 行业框架，缺经验检验与统一出处；用它沟通可以，用它论证不行【经验】。
+- **Must measurement scales be fourfold?** Stevens (1946)'s nominal/ordinal/interval/ratio division made it into textbooks, but later psychophysics and statistics-education literature criticizes it as too mechanical: the scale of the same variable depends on the measurement model and purpose, not on intrinsic properties. In practice, treat it as a reminder to “ask about scale before choosing statistics”, not a prohibition [Experience].
+- **The “big data” paradigm debate.** One camp holds that scale and correlation suffice for decisions (Mayer-Schönberger & Cukier, 2013); another uses total survey error and missingness mechanisms to argue that representation, measurement, and inference problems do not disappear (Groves & Lyberg, 2010; Rubin, 1976). Mainstream statistics and social science side with the latter, but the former did change industry data practice.
+- **Data-driven or theory-driven.** The machine-learning community leans toward letting models find structure themselves; measurement theory stresses constructs and theory-ladenness (Cronbach &
+  Meehl, 1955; Donoho, 2017). A compromise direction is bringing “construct validity” into machine-learning evaluation (Jacobs & Wallach, 2021), still a frontier.
+- **The disciplinary identity of data science.** Donoho (2017) reads 50 years of statistics and computing history as data science's genealogy; Tukey (1962) argued earlier that data analysis should be an independent discipline. This is a dispute over positions, with no settled answer.
+- **The DIKW hierarchy.** An industry framework lacking empirical testing and a unified source; fine for communication, not for argument [Experience].
 
-## 引用边界
+## Citation boundaries
 
-- Gitelman (2013) 是科学史、信息史与档案史的概念性文集，不提供量化方法或评估指标——不能拿它支持具体
-  的质量分数。
-- Mayer-Schönberger & Cukier (2013) 是面向公众的商业论点书；N=all 与"相关即够"被大量文献批评，不能当
-  方法论依据。
-- Stevens (1946) 的四种标度划分有争议，不能机械套用；短文，不涉及现代测量模型。
-- Cronbach & Meehl (1955) 针对心理测验，不涉及机器学习基准；是概念依据，不是操作手册。
-- Donoho (2017) 是立场性综述，不评估具体统计方法的优劣。
-- Drucker (2011) 的要点据摘要与通识，未核全文；引用它时只讲 capta 与"可视化是解释性再表达"这层。
-- Leonelli (2016) 的案例集中在生物学与模式生物数据库；Borgman (2015) 基于 2010 年代中期的科研实践，不
-  涉及生成式模型训练数据；Kitchin (2014a) 写于 2014 年，涉及生成式 AI 数据需补后续文献。
-- D'Ignazio & Klein (2020) 案例以欧美为主，不提供统一技术方案；Zuboff (2019) 是理论性著作，不是实证
-  评估。
-- 个人信息保护法 (2021)、数据安全法 (2021) 为概览性转述；具体适用以中国人大网官方文本与配套规定为准。
-- Tukey (1962) 是展望性方法论文，不提供可操作的数据质量评估框架；Hand (2008) 是入门教材，不提供技术
-  细节。
+- Gitelman (2013) is a conceptual collection in the history of science, information, and archives; it provides no quantitative methods or evaluation metrics — it cannot be used to support a specific
+  quality score.
+- Mayer-Schönberger & Cukier (2013) is a business argument book for the public; N=all and “correlation is enough” have been widely criticized and cannot serve as a
+  methodological basis.
+- Stevens (1946)'s four-scale division is disputed and cannot be applied mechanically; a short paper, not addressing modern measurement models.
+- Cronbach & Meehl (1955) addresses psychological testing, not machine-learning benchmarks; a conceptual basis, not an operations manual.
+- Donoho (2017) is a position review and does not evaluate the merits of specific statistical methods.
+- Drucker (2011)'s key points are from the abstract and general knowledge, full text not checked; when citing it, use only the capta point and “visualization is interpretive re-presentation.”
+- Leonelli (2016)'s cases center on biology and model-organism databases; Borgman (2015) is based on mid-2010s research practice and does not
+  cover generative-model training data; Kitchin (2014a) was written in 2014, and generative-AI data need later literature.
+- D'Ignazio & Klein (2020)'s cases are mostly Euro-American and offer no unified technical solution; Zuboff (2019) is a theoretical work, not an empirical
+  evaluation.
+- PIPL (2021) and DSL (2021) are overview paraphrases; specific application is governed by the official texts on the NPC website and supporting regulations.
+- Tukey (1962) is a forward-looking methodological paper and offers no operational data-quality assessment framework; Hand (2008) is an introductory textbook and gives no technical
+  details.

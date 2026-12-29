@@ -1,170 +1,111 @@
-# 数据的局限与偏差：误差从采集、测量、处理与制度链条的哪里来
+# Limits and bias in data: where error enters the chain of collection, measurement, processing, and institutions
 
-回答"这个数据有什么偏差、结论为什么不可靠、缺失怎么处理、为什么换个地区就不准"的问题。用户问抽样偏差、总调查
-误差、缺失机制、测量误差、数据集偏差、标注偏差、泄漏、数据级联时读。空间与地理的专门问题见
-`geoai-data-and-china.md`；伦理与治理见 `data-ethics-and-governance.md`；可复现见 `research-data-reproducibility.md`。
+Answers “what bias does this data have, why is the conclusion unreliable, how should missing data be handled, why does it stop being accurate in another region”. Read this when the user asks about sampling bias, total survey error, missing-data mechanisms, measurement error, dataset bias, annotation bias, leakage, or data cascades. For spatial and geographic questions see `geoai-data-and-china.md`; for ethics and governance see `data-ethics-and-governance.md`; for reproducibility see `research-data-reproducibility.md`.
 
-## 核心观点
+## Core claims
 
-1. **总误差不是"抽样误差"一项：覆盖、抽样、无回答、测量与处理，每一项都可能比抽样误差大。** Groves & Lyberg
-   (2010) 的总调查误差（total survey error）框架把误差分代表性（抽样、覆盖、无回答、调整）与测量（问卷、受访者、
-   访员、处理）两部分，各误差源相互权衡；评估数据应报告整体误差结构，而不是只报抽样误差。这解释了一个常见
-   现象：n 很大的非概率网络样本，置信区间很窄，但覆盖与选择偏差可能主导结论。证据强度：调查方法学共识框架；
-   以传统抽样调查为主，不直接处理大数据与非概率样本的误差。推论：样本大不治偏差。
+1. **Total error is not just “sampling error”: coverage, sampling, nonresponse, measurement, and processing can each be larger than sampling error.** The total survey error framework of Groves & Lyberg (2010) splits error into representation (sampling, coverage, nonresponse, adjustment) and measurement (questionnaire, respondent, interviewer, processing), with the error sources trading off against one another; evaluating data should report the overall error structure, not just sampling error. This explains a common phenomenon: a non-probability web sample with a very large n has a narrow confidence interval, yet coverage and selection bias may dominate the conclusion. Evidence strength: consensus framework in survey methodology; centered on traditional sample surveys and does not directly address errors in big data and non-probability samples. Inference: a large sample does not cure bias.
 
-2. **缺失机制（missingness mechanism）决定哪些方法有效，也决定结论会不会偏。** Rubin (1976) 区分完全随机缺失
-   （MCAR）、随机缺失（MAR）与非随机缺失（MNAR）：MAR 下忽略缺失机制的似然推断仍可有效，简单删除或完整案例
-   分析可能产生偏倚；MNAR 不可从数据检验，需做敏感性分析。Little & Rubin (2019) 系统整理了完整案例分析、加权、
-   多重插补与似然方法，并强调缺失机制假设必须显式说明。证据强度：统计理论共识。推论：先问"缺失与值本身有关吗"
-   （高收入者不报收入、病情重的人失访 → MNAR 风险高），默认删行是最危险的默认。
+2. **The missing-data mechanism determines which methods work and whether conclusions will be biased.** Rubin (1976) distinguishes missing completely at random (MCAR), missing at random (MAR), and missing not at random (MNAR): under MAR, likelihood inference that ignores the missingness mechanism can still be valid, while simple deletion or complete-case analysis may be biased; MNAR cannot be tested from the data and requires sensitivity analysis. Little & Rubin (2019) systematically organize complete-case analysis, weighting, multiple imputation, and likelihood methods, and stress that the missingness-mechanism assumption must be stated explicitly. Evidence strength: consensus in statistical theory. Inference: first ask “is missingness related to the value itself” (high earners not reporting income, sicker people dropping out → high MNAR risk); deleting rows is the most dangerous default.
 
-3. **样本决定你能说谁：抽样框、覆盖、选择与幸存者偏差决定外推边界。** 社交媒体平台用户不代表总体，平台算法与
-   内容审核还塑造了什么被看到 (Olteanu et al., 2019)；手机数据受单运营商与用户群抽样限制 (Blondel et al., 2015)；
-   开放视觉数据中全球南方严重不足 (Shankar et al., 2017)；数据集有拍摄与采样偏差 (Torralba & Efros, 2011)。
-   幸存者偏差是同一机制的特例：能进样本的是活下来、留下来、上线成功的对象，算出的分布会系统性偏离总体【经验】；
-   "谁被代表、谁被漏掉"贯穿机器学习生命周期 (Suresh & Guttag, 2021)。证据强度：实证 + 概念框架。推论：抽样框
-   写不出来，或者响应率未知，就别声称"代表总体"。
+3. **The sample determines whom you can speak about: the sampling frame, coverage, selection, and survivorship bias determine the boundary of generalization.** Users of social-media platforms do not represent the general population, and platform algorithms and content moderation also shape what is seen (Olteanu et al., 2019); mobile-phone data are constrained by single-carrier and user-group sampling (Blondel et al., 2015); open visual data severely undersample the Global South (Shankar et al., 2017); datasets carry photographic and sampling bias (Torralba & Efros, 2011). Survivorship bias is a special case of the same mechanism: those who enter the sample are the ones that survived, stayed, and went live successfully, so the computed distribution deviates systematically from the population [Experience]; “who is represented and who is missing” runs through the machine-learning lifecycle (Suresh & Guttag, 2021). Evidence strength: empirical + conceptual framework. Inference: if you cannot write down the sampling frame, or the response rate is unknown, do not claim to “represent the population”.
 
-4. **测量误差与代理变量：你测到的不是你以为的构念，代理会携带结构性偏差。** 测量标度决定什么统计有意义
-   (Stevens, 1946)；信度高不等于有效，构念效度要靠名义网络检验 (Cronbach & Meehl, 1955)；空间数据有位置、属性、
-   时间与关系的不确定性 (Zhang & Goodchild, 2002)，输入误差经空间操作与模型传播到输出 (Heuvelink, 1998)。
-   Obermeyer et al. (2019) 的经典案例：医疗风险算法用医疗费用代理健康需求，因不同群体医疗可及性不同，黑人患者
-   在同等疾病负担下被系统性低估并得到更少资源。证据强度：测量理论 + 实证 + 专著。推论：字段名相同不等于构念
-   相同；先写清定义、标度与代理关系，再做统计。
+4. **Measurement error and proxies: what you measure is not the construct you think, and proxies carry structural bias.** The measurement scale determines what statistics are meaningful (Stevens, 1946); high reliability is not validity, and construct validity must be tested through a nomological network (Cronbach & Meehl, 1955); spatial data have uncertainty in position, attributes, time, and relations (Zhang & Goodchild, 2002), and input error propagates to outputs through spatial operations and models (Heuvelink, 1998). The classic case of Obermeyer et al. (2019): a health-risk algorithm used medical costs as a proxy for health needs, and because access to care differs across groups, Black patients with the same disease burden were systematically underestimated and received fewer resources. Evidence strength: measurement theory + empirical + monograph. Inference: the same field name does not mean the same construct; write down the definition, scale, and proxy relation before doing statistics.
 
-5. **数据集偏差是"谁被拍进去"的问题：跨数据集掉点常常不是模型脆弱，而是分布不同。** Torralba & Efros (2011)
-   在一个数据集训练的模型换到另一个数据集性能显著下降，数据集名称会把隐含的拍摄与采样偏差带进模型；
-   Shankar et al. (2017) 发现国别覆盖不足使模型在这些地区精度下降。Mehrabi et al. (2022) 把偏差分为数据偏差
-   （历史、代表性不足、测量、标签）、算法偏差与评估偏差，并指出公平性定义之间冲突。证据强度：视觉实证 + 综述
-   （覆盖到 2020 年左右）。推论：说"模型泛化差"之前，先看训练与部署的人群、地区、场景是否同分布。
+5. **Dataset bias is a “who got photographed” problem: dropping points across datasets is often not model fragility but a difference in distribution.** Torralba & Efros (2011) show that a model trained on one dataset loses substantial performance on another; dataset names carry implicit photographic and sampling bias into the model; Shankar et al. (2017) find that poor country coverage lowers model accuracy in those regions. Mehrabi et al. (2022) divide bias into data bias (historical, representation, measurement, label), algorithmic bias, and evaluation bias, and note that fairness definitions conflict. Evidence strength: visual empirical work + review (covering up to around 2020). Inference: before saying “the model generalizes poorly”, check whether the training and deployment populations, regions, and settings share a distribution.
 
-6. **算法与标注偏差：模型会放大数据里的偏差，标签本身也带偏差。** 偏差不只来自数据：算法、评估与部署都会产生
-   分配性、代表性、质量与测量层面的危害 (Suresh & Guttag, 2021; Mehrabi et al., 2022)。标注端：非专家众包在有
-   冗余与质控时若干任务可接近专家 (Snow et al., 2008)；人类标签多解性是数据固有属性 (Plank, 2022)；测试集标签
-   错误普遍且修正后排名变化 (Northcutt et al., 2021)；一致性指标只说明信度，不说明正确 (Cohen, 1960; Hayes &
-   Krippendorff, 2007)。代理标签问题见 Obermeyer et al. (2019)。证据强度：综述、立场与实证混合；缓解方法分
-   预处理/处理中/后处理，尚无通用赢家。推论：标注规范、标注者构成与仲裁规则是数据的一部分，要写进文档
-   (Gebru et al., 2021)。
+6. **Algorithmic and annotation bias: models amplify bias in the data, and labels themselves carry bias.** Bias does not come only from data: algorithms, evaluation, and deployment produce harms at the allocative, representational, quality, and measurement levels (Suresh & Guttag, 2021; Mehrabi et al., 2022). On the annotation side: non-expert crowdsourcing approaches experts on some tasks with redundancy and quality control (Snow et al., 2008); human label ambiguity is an inherent property of data (Plank, 2022); test-set label errors are widespread and correcting them changes rankings (Northcutt et al., 2021); agreement metrics indicate reliability, not correctness (Cohen, 1960; Hayes & Krippendorff, 2007). On proxy labels see Obermeyer et al. (2019). Evidence strength: a mix of reviews, position papers, and empirical work; mitigation methods divide into pre-processing/in-processing/post-processing, with no universal winner yet. Inference: annotation guidelines, annotator composition, and arbitration rules are part of the data and must be documented (Gebru et al., 2021).
 
-7. **泄漏与数据级联：错误在链条上复合，离线指标会系统性高估。** Kaufman et al. (2012) 把泄漏定义为训练/评估
-   混入预测时不可获得的信息（未来信息、与目标相关的特征）；Kapoor & Narayanan (2023) 系统审查发现大量基于
-   机器学习的科学论文存在用全量数据预处理/特征选择、划分不当、时间/空间/个体信息泄漏，并给出检测清单。有结构
-   的数据上随机交叉验证会失效：时间、空间、层级、系统发育结构下要让训练与测试块分离 (Roberts et al., 2017)，
-   随机划分的高精度在空间独立验证下可能大幅下降 (Ploton et al., 2020)。Sambasivan et al. (2021) 提出数据级联：
-   上游采集、标注与本地情境缺失在下游复合放大，根源是数据工作被系统性低估。证据强度：实证调查 + 方法学综述 +
-   质性研究。推论：报"高精度"之前先过泄漏清单，并按时间/空间/个体分组验证。
+7. **Leakage and data cascades: errors compound along the chain, and offline metrics systematically overestimate.** Kaufman et al. (2012) define leakage as information unavailable at prediction time (future information, target-related features) entering training or evaluation; Kapoor & Narayanan (2023) systematically review and find that many ML-based scientific papers preprocess or select features on the full data, split improperly, or leak temporal/spatial/individual information, and give a detection checklist. Random cross-validation fails on structured data: under temporal, spatial, hierarchical, or phylogenetic structure, training and test blocks must be separated (Roberts et al., 2017); high accuracy from random splits can drop sharply under spatially independent validation (Ploton et al., 2020). Sambasivan et al. (2021) propose data cascades: gaps in upstream collection, annotation, and local context compound and amplify downstream, rooted in systematic underestimation of data work. Evidence strength: empirical survey + methodological review + qualitative study. Inference: before reporting “high accuracy”, go through the leakage checklist and validate with temporal/spatial/individual grouping.
 
-8. **处理链条本身会制造误差：清洗、链接、聚合与口径变化每一步都在改总体与定义。** 聚合结果同时依赖单元大小
-   与划分方式——可塑性面积单元问题（MAUP） (Openshaw, 1984)；面积估计与精度评估要用概率抽样并按层面积加权，
-   便利样本不行 (Olofsson et al., 2014)；输入误差传播到输出，对模型非线性与误差空间相关结构敏感 (Heuvelink, 1998; Zhang & Goodchild, 2002)。
-   口径变化能让同一指标差出很多：中国城市人口统计因行政区划与市辖区/常住人口/户籍人口定义变化，不同来源的
-   城市化率差异很大 (Zhou & Ma, 2005)。清洗阈值、去重规则与记录链接的匹配阈值会改变样本分布与链接错误，这些
-   规则要记录并做敏感性检验【经验】。证据强度：专著与实证；清洗/链接环节本身缺表内专门文献。推论：先固定口径
-   与处理规则，再比较结果。
+8. **The processing chain itself creates error: cleaning, linkage, aggregation, and changing definitions each alter the population and the definition.** Aggregated results depend on both unit size and zoning—the modifiable areal unit problem (MAUP) (Openshaw, 1984); area estimation and accuracy assessment require probability sampling weighted by stratum area—convenience samples will not do (Olofsson et al., 2014); input error propagates to outputs and is sensitive to model nonlinearity and the spatial correlation structure of errors (Heuvelink, 1998; Zhang & Goodchild, 2002). Changing definitions can make the same indicator differ greatly: Chinese urban population statistics vary with administrative divisions and with the definitions of municipal districts/resident population/hukou population, so urbanization rates from different sources differ widely (Zhou & Ma, 2005). Cleaning thresholds, deduplication rules, and record-linkage matching thresholds change the sample distribution and linkage errors; these rules must be recorded and sensitivity-tested [Experience]. Evidence strength: monographs and empirical work; the cleaning/linkage step itself lacks dedicated references in the table. Inference: fix the definition and processing rules first, then compare results.
 
-9. **数据的边界由制度与权力划出：谁被统计、按什么分类、为谁统计。** 数据不是中立的资源，而是被平台、机构与
-   政策塑造的产物 (Kitchin, 2014a)；"原始数据"是矛盾修辞，采集、标注与呈现的每一步都包含选择与解释
-   (Gitelman, 2013)；谁被计数、如何分类、为谁服务受权力结构决定 (D'Ignazio & Klein, 2020)；以西方数据、概念
-   与基础设施为中心的技术转移会忽视本地情境 (Birhane, 2020)。证据强度：理论/批判性著作与评论，非实证；给的
-   是"该问什么"的框架。推论：数据局限不只在技术误差，还有"这个类别、口径与边界是谁定的、为谁服务"。
+9. **The boundaries of data are drawn by institutions and power: who is counted, under what classification, and for whom.** Data are not a neutral resource but a product shaped by platforms, institutions, and policy (Kitchin, 2014a); “raw data” is an oxymoron—collection, annotation, and presentation each involve choice and interpretation (Gitelman, 2013); who is counted, how they are classified, and whom the data serve are determined by power structures (D'Ignazio & Klein, 2020); technology transfer centered on Western data, concepts, and infrastructure ignores local context (Birhane, 2020). Evidence strength: theoretical/critical works and commentary, not empirical; provides a framework for “what to ask”. Inference: data limits are not only technical error but also “who set this category, definition, and boundary, and whom does it serve”.
 
-## 给建议时怎么用
+## How to use this when giving advice
 
-**用户问"这个数据有什么偏差 / 能不能信"**
-- 按误差来源清单过：代表性（抽样框、覆盖、无回答）→ 测量（构念、标度、代理）→ 处理（清洗、链接、聚合）→
-  推断（泄漏、验证划分）→ 制度（谁被记录） (Groves & Lyberg, 2010; Suresh & Guttag, 2021; Mehrabi et al.,
-  2022)。
-- 要求分层：按地区、人群、时段报告，而不是总平均 (Shankar et al., 2017; Olofsson et al., 2014)。
-- 写清"哪些偏差低估、哪些高估、方向与大小"；不能量化的写"未知"【经验】。
+**The user asks “what bias does this data have / can I trust it”**
+- Go through the error-source checklist: representation (sampling frame, coverage, nonresponse) → measurement (construct, scale, proxy) → processing (cleaning, linkage, aggregation) → inference (leakage, validation split) → institutions (who is recorded) (Groves & Lyberg, 2010; Suresh & Guttag, 2021; Mehrabi et al., 2022).
+- Require stratification: report by region, population, and period, not just the overall average (Shankar et al., 2017; Olofsson et al., 2014).
+- State “which biases underestimate and which overestimate, and in what direction and magnitude”; where it cannot be quantified, write “unknown” [Experience].
 
-**用户处理缺失数据**
-- 先判断机制：缺失与结果无关 → MCAR；与观测变量有关 → MAR；与未观测值有关 → MNAR (Rubin, 1976)。
-- 不要默认删行：完整案例分析在 MAR/MNAR 下可能偏 (Rubin, 1976; Little & Rubin, 2019)；MAR 可用多重插补或似然
-  方法，MNAR 要做敏感性分析与显式假设 (Little & Rubin, 2019)。
-- 报告缺失比例、缺失模式（按变量、按时段）、机制判断依据【经验】；缺失本身可能是信息（"没来"也是一种结果）。
+**The user is handling missing data**
+- Determine the mechanism first: missingness unrelated to the outcome → MCAR; related to observed variables → MAR; related to unobserved values → MNAR (Rubin, 1976).
+- Do not default to deleting rows: complete-case analysis may be biased under MAR/MNAR (Rubin, 1976; Little & Rubin, 2019); MAR allows multiple imputation or likelihood methods; MNAR needs sensitivity analysis and explicit assumptions (Little & Rubin, 2019).
+- Report the missing proportion, missingness patterns (by variable, by period), and the basis for the mechanism judgment [Experience]; missingness itself can be information (“not showing up” is also an outcome).
 
-**用户报高精度 / 要建模**
-- 过泄漏清单：预处理与特征选择是否在全量数据上做？有没有用预测时拿不到的特征或未来信息？划分是否随机（有结构的
-  数据要分组）？(Kaufman et al., 2012; Kapoor & Narayanan, 2023; Roberts et al., 2017; Ploton et al., 2020)
-- 再看上游：标注缺口与本地情境缺失会在下游复合放大 (Sambasivan et al., 2021)。
-- 验证要外部：换地区、换时间段、换人群后是否仍然成立 (Torralba & Efros, 2011; Shankar et al., 2017)。
+**The user reports high accuracy / wants to build a model**
+- Go through the leakage checklist: were preprocessing and feature selection done on the full data? Are features or future information used that are unavailable at prediction time? Is the split random (structured data need grouping)? (Kaufman et al., 2012; Kapoor & Narayanan, 2023; Roberts et al., 2017; Ploton et al., 2020)
+- Then look upstream: annotation gaps and missing local context compound downstream (Sambasivan et al., 2021).
+- Validate externally: does it still hold in another region, another period, another population (Torralba & Efros, 2011; Shankar et al., 2017).
 
-**用户做空间 / 地理分析**
-- 空间自相关破坏随机划分，用分块或留一区域验证 (Roberts et al., 2017; Ploton et al., 2020)。
-- 面积与精度评估用概率抽样、面积加权、误差调整与置信区间 (Olofsson et al., 2014)。
-- 不确定性显式建模并传播 (Zhang & Goodchild, 2002; Heuvelink, 1998)；聚合前检验尺度与分区敏感性
-  (Openshaw, 1984)。
-- 中国城市统计先统一口径：市辖区/全市、常住/户籍、行政区划年份 (Zhou & Ma, 2005)。
+**The user does spatial / geographic analysis**
+- Spatial autocorrelation breaks random splits; use blocked or leave-one-region-out validation (Roberts et al., 2017; Ploton et al., 2020).
+- Estimate area and accuracy with probability sampling, area weighting, error adjustment, and confidence intervals (Olofsson et al., 2014).
+- Model and propagate uncertainty explicitly (Zhang & Goodchild, 2002; Heuvelink, 1998); test scale and zoning sensitivity before aggregation (Openshaw, 1984).
+- For Chinese urban statistics, unify definitions first: municipal districts vs. whole city, resident vs. hukou population, administrative-division year (Zhou & Ma, 2005).
 
-**用户问标注偏差 / 公平性**
-- 数据层四问：谁被代表 (Shankar et al., 2017)、标签是不是代理 (Obermeyer et al., 2019)、标注者与规范
-  (Snow et al., 2008; Plank, 2022)、测试标签错误 (Northcutt et al., 2021)。
-- 模型会放大偏差，评估也会引入偏差 (Mehrabi et al., 2022; Suresh & Guttag, 2021)；别把单一公平指标当"公平"
-  本身，选指标是价值判断 (Jacobs & Wallach, 2021)。
-- 缓解分预处理/处理中/后处理，定义冲突时把价值判断说清 (Mehrabi et al., 2022)。
+**The user asks about annotation bias / fairness**
+- Four questions at the data layer: who is represented (Shankar et al., 2017), are labels proxies (Obermeyer et al., 2019), annotators and guidelines (Snow et al., 2008; Plank, 2022), test-label errors (Northcutt et al., 2021).
+- Models amplify bias, and evaluation introduces bias too (Mehrabi et al., 2022; Suresh & Guttag, 2021); do not treat a single fairness metric as “fairness” itself—choosing a metric is a value judgment (Jacobs & Wallach, 2021).
+- Mitigation divides into pre-processing/in-processing/post-processing; when definitions conflict, make the value judgment explicit (Mehrabi et al., 2022).
 
-**用户问"样本够不够大"**
-- 算功效与置信区间解决的是随机误差；覆盖、选择、测量与泄漏是系统误差，n 大不消除 (Groves & Lyberg, 2010;
-  Olteanu et al., 2019)。
-- 先诊断误差结构，再谈样本量【经验】。
+**The user asks “is the sample big enough”**
+- Power and confidence-interval calculations address random error; coverage, selection, measurement, and leakage are systematic errors that a large n does not remove (Groves & Lyberg, 2010; Olteanu et al., 2019).
+- Diagnose the error structure before talking about sample size [Experience].
 
-## 常见误区
+## Common misconceptions
 
-| 常见说法 | 学科内怎么看 | 依据 |
+| Common claim | How the field sees it | Basis |
 |---|---|---|
-| 样本大，偏差会被平均掉 | 偏差是系统性的，n 大只降随机误差 | (Groves & Lyberg, 2010; Olteanu et al., 2019) |
-| 缺失值删掉就行 | 完整案例分析在 MAR/MNAR 下可能偏 | (Rubin, 1976; Little & Rubin, 2019) |
-| 缺失机制能从数据里检验出来 | MNAR 不可检验，需显式假设与敏感性分析 | (Rubin, 1976; Little & Rubin, 2019) |
-| 字段名一样，测的就是同一个东西 | 信度不等于效度；先明确构念与标度 | (Cronbach & Meehl, 1955; Stevens, 1946) |
-| 代理变量只是"近似一下" | 代理携带结构性偏差，可系统性低估群体 | (Obermeyer et al., 2019) |
-| 换个数据集掉点，模型不行 | 先看数据集偏差与分布差异 | (Torralba & Efros, 2011; Shankar et al., 2017) |
-| 随机划分 + 高精度 = 泛化好 | 时间/空间/个体结构下随机划分会泄漏 | (Roberts et al., 2017; Ploton et al., 2020) |
-| 用全量数据先预处理/选特征没关系 | 这是泄漏，会让离线评估严重高估 | (Kaufman et al., 2012; Kapoor & Narayanan, 2023) |
-| 标注者一致就说明标对了 | 一致性扣随机后不等于正确或有效 | (Cohen, 1960; Hayes & Krippendorff, 2007) |
-| 标注分歧是噪声 | 人类标签多解性是数据固有属性 | (Plank, 2022) |
-| 清洗、链接、聚合只是技术活 | 口径与聚合单元改变分布与结论 | (Openshaw, 1984; Zhou & Ma, 2005; Sambasivan et al., 2021) |
-| 数据是客观记录下来的 | 数据被平台、机构、政策塑造 | (Kitchin, 2014a; Gitelman, 2013) |
-| 数据问题只是技术问题 | 谁被计数、如何分类、为谁统计是制度与权力问题 | (D'Ignazio & Klein, 2020; Birhane, 2020) |
+| A large sample averages out bias | Bias is systematic; a larger n only reduces random error | (Groves & Lyberg, 2010; Olteanu et al., 2019) |
+| Just delete missing values | Complete-case analysis may be biased under MAR/MNAR | (Rubin, 1976; Little & Rubin, 2019) |
+| The missingness mechanism can be tested from the data | MNAR is not testable; explicit assumptions and sensitivity analysis are needed | (Rubin, 1976; Little & Rubin, 2019) |
+| Same field name, same thing measured | Reliability is not validity; establish the construct and scale first | (Cronbach & Meehl, 1955; Stevens, 1946) |
+| A proxy variable is just an approximation | Proxies carry structural bias and can systematically underestimate groups | (Obermeyer et al., 2019) |
+| Dropping points on another dataset means the model is bad | Look at dataset bias and distribution differences first | (Torralba & Efros, 2011; Shankar et al., 2017) |
+| Random split + high accuracy = good generalization | Random splits leak under temporal/spatial/individual structure | (Roberts et al., 2017; Ploton et al., 2020) |
+| Preprocessing/selecting features on all data is fine | This is leakage and makes offline evaluation badly optimistic | (Kaufman et al., 2012; Kapoor & Narayanan, 2023) |
+| Annotator agreement means labels are correct | Chance-corrected agreement does not equal correctness or validity | (Cohen, 1960; Hayes & Krippendorff, 2007) |
+| Annotation disagreement is noise | Human label ambiguity is an inherent property of the data | (Plank, 2022) |
+| Cleaning, linkage, and aggregation are just technical chores | Definitions and aggregation units change distributions and conclusions | (Openshaw, 1984; Zhou & Ma, 2005; Sambasivan et al., 2021) |
+| Data are objectively recorded | Data are shaped by platforms, institutions, and policy | (Kitchin, 2014a; Gitelman, 2013) |
+| Data problems are purely technical | Who is counted, how they are classified, and for whom are institutional and power questions | (D'Ignazio & Klein, 2020; Birhane, 2020) |
 
-## 争议与前沿
+## Controversies and frontiers
 
-- **数据层去偏够不够**：Mehrabi et al. (2022) 综述预处理/处理中/后处理并指出公平性定义冲突；Suresh & Guttag
-  (2021) 主张贯穿生命周期识别。数据层修正能否消除结构性偏差，没有共识。
-- **缺失机制不可检验**：MNAR 的敏感性分析有多种模型，结论对偏离假设敏感 (Little & Rubin, 2019)；选哪种模型
-  本身有争议。
-- **非概率大数据的代表性修复**：加权或事后调整能否救非概率样本？Groves & Lyberg (2010) 的框架以传统抽样
-  调查为主，不直接处理非概率样本；属开放问题。
-- **数据级联的量化**：Sambasivan et al. (2021) 是基于访谈的质性研究，样本有限，不能量化某类系统的失败率；
-  大规模量化仍缺。
-- **泄漏检测的覆盖**：Kapoor & Narayanan (2023) 的清单是诊断性的，不保证消除泄漏；深度学习预训练的数据污染
-  不在 Kaufman et al. (2012) 范围（见 `dataset-evaluation.md` 的污染检测）。
-- **公平性指标**：定义互相冲突，选指标是价值判断 (Mehrabi et al., 2022; Jacobs & Wallach, 2021)；没有唯一解。
+- **Is data-layer debiasing enough**: Mehrabi et al. (2022) review pre-processing/in-processing/post-processing and note conflicting fairness definitions; Suresh & Guttag (2021) argue for identification across the lifecycle. Whether data-layer fixes can remove structural bias is not settled.
+- **Missingness mechanisms are not testable**: sensitivity analysis for MNAR has several models, and conclusions are sensitive to departure from assumptions (Little & Rubin, 2019); which model to choose is itself contested.
+- **Repairing representativeness in non-probability big data**: can weighting or post-adjustment rescue non-probability samples? The Groves & Lyberg (2010) framework is centered on traditional sample surveys and does not directly address non-probability samples; an open question.
+- **Quantifying data cascades**: Sambasivan et al. (2021) is an interview-based qualitative study with a limited sample and cannot quantify failure rates for a class of systems; large-scale quantification is still missing.
+- **Coverage of leakage detection**: the Kapoor & Narayanan (2023) checklist is diagnostic and does not guarantee eliminating leakage; data contamination in deep-learning pretraining is outside the scope of Kaufman et al. (2012) (see contamination detection in `dataset-evaluation.md`).
+- **Fairness metrics**: definitions conflict; choosing a metric is a value judgment (Mehrabi et al., 2022; Jacobs & Wallach, 2021); there is no unique answer.
 
-## 引用边界
+## Citation boundaries
 
-- Groves & Lyberg (2010)：以传统抽样调查为主，不直接处理大数据与非概率样本；用于概念性评估而非数值校正。
-- Rubin (1976)：经典统计框架，依赖模型正确设定；MNAR 不可检验，需敏感性分析。
-- Little & Rubin (2019)：教材，偏统计方法，不涉及机器学习中缺失值处理的工程细节。
-- Olteanu et al. (2019)：以西方社交媒体平台为主；不提供具体偏差校正公式。Blondel et al. (2015)：2015 年前后的手机通话与位置数据综述。
-- Shankar et al. (2017)：ImageNet、Open Images 等视觉数据集与特定标签，不能直接外推到其他模态。
-- Torralba & Efros (2011)：2010 年前后的数个视觉数据集，不能直接量化今天大规模数据集的偏差。
-- Suresh & Guttag (2021)：概念框架，不是实证评估；Stevens (1946)：四种标度后来受批评，不能机械套用。
-- Cronbach & Meehl (1955)：心理测验框架，不涉及机器学习基准。
-- Zhang & Goodchild (2002)：2002 年专著，偏经典空间数据模型，不涉及机器学习预测不确定性；Heuvelink (1998)：1998 年专著，侧重连续型数值误差与确定性环境模型，不涉及分类误差与深度学习。
-- Obermeyer et al. (2019)：美国特定医疗系统与一个商业算法；说明代理标签问题，不是所有医疗算法的普遍结论。
-- Mehrabi et al. (2022)：综述覆盖到 2020 年左右；年份按 Crossref 注册记录为 2022（ACM CSUR 54(6)），不是 2021。
-- Snow et al. (2008)：任务以分类、情感等为主；不能推广到需要专业判断的标注。
-- Plank (2022)：立场性/综述性论文，不提供统一多标注建模方法。
-- Northcutt et al. (2021)：错误率是统计估计；主要针对分类基准，不直接外推生成式模型评测。
-- Cohen (1960)：只适用两名评定者与名义尺度，对类别不平衡敏感；高 kappa 只说明一致。Hayes & Krippendorff (2007)：高信度只说明一致性，不说明内容效度。
-- Gebru et al. (2021)：文档模板，不保证所填内容真实完整。
-- Kaufman et al. (2012)：面向表格与商业数据挖掘，不覆盖深度学习中的预训练数据污染。
-- Kapoor & Narayanan (2023)：覆盖 2010 年代后的 ML 科学应用；清单是诊断性的，不保证消除泄漏。
-- Roberts et al. (2017)：方法学综述，不提供自动选择划分方案的算法；Ploton et al. (2020) 基于特定生态遥感制图案例，强调验证设计而非否定具体模型。
-- Sambasivan et al. (2021)：质性研究、样本有限，不能量化某类系统的失败率；针对高风险 AI 团队。
-- Openshaw (1984)：1984 年专著；个体层面数据不适用；出版记录标 1983，通行引用 1984。
-- Olofsson et al. (2014)：面向基于样本的精度评估；参考数据本身的质量是前提，不适用于便利样本。
-- Zhou & Ma (2005)：讨论 2000 年前后的统计口径与数据，不涉及之后普查与常住人口制度变化。
-- Kitchin (2014a)：概念性专著，写作于 2014 年，对生成式 AI 训练数据需补后续文献；Gitelman (2013)：概念性文集，不提供量化方法或可操作评估指标。
-- D'Ignazio & Klein (2020)：理论性/规范性著作，案例以欧美为主，不提供统一技术方案；Birhane (2020)：评论性文章（SCRIPTed 2020，按 Crossref 年份为 2020；种子常写 2021），非实证研究。
-- Jacobs & Wallach (2021)：概念与方法论论文，不提供新的公平性算法。
+- Groves & Lyberg (2010): centered on traditional sample surveys, does not directly address big data and non-probability samples; used for conceptual assessment, not numerical correction.
+- Rubin (1976): classic statistical framework, relies on correct model specification; MNAR is not testable and needs sensitivity analysis.
+- Little & Rubin (2019): textbook, leans toward statistical methods, does not cover engineering details of missing-data handling in machine learning.
+- Olteanu et al. (2019): mostly Western social-media platforms; no specific bias-correction formulas. Blondel et al. (2015): review of mobile phone call and location data around 2015.
+- Shankar et al. (2017): visual datasets such as ImageNet and Open Images and specific labels; cannot be extrapolated directly to other modalities.
+- Torralba & Efros (2011): several visual datasets around 2010; cannot directly quantify the bias of today's large-scale datasets.
+- Suresh & Guttag (2021): conceptual framework, not empirical evaluation; Stevens (1946): the four scales were later criticized and cannot be applied mechanically.
+- Cronbach & Meehl (1955): psychometric framework, does not address machine-learning benchmarks.
+- Zhang & Goodchild (2002): 2002 monograph, leans toward classical spatial data models, does not address uncertainty in machine-learning prediction; Heuvelink (1998): 1998 monograph, focused on continuous numerical error and deterministic environmental models, does not cover classification error or deep learning.
+- Obermeyer et al. (2019): one specific US health system and one commercial algorithm; illustrates the proxy-label problem, not a general conclusion about all health algorithms.
+- Mehrabi et al. (2022): review covering up to around 2020; year is 2022 per the Crossref record (ACM CSUR 54(6)), not 2021.
+- Snow et al. (2008): tasks are mainly classification and sentiment; cannot be generalized to annotation requiring expert judgment.
+- Plank (2022): position/review paper, does not provide a unified multi-annotator modeling method.
+- Northcutt et al. (2021): error rates are statistical estimates; mainly about classification benchmarks, not directly extrapolated to generative-model evaluation.
+- Cohen (1960): applies only to two raters and a nominal scale, sensitive to class imbalance; a high kappa only indicates agreement. Hayes & Krippendorff (2007): high reliability only indicates agreement, not content validity.
+- Gebru et al. (2021): documentation template, does not guarantee that the content filled in is true and complete.
+- Kaufman et al. (2012): oriented to tabular and business data mining, does not cover pretraining data contamination in deep learning.
+- Kapoor & Narayanan (2023): covers ML scientific applications after the 2010s; the checklist is diagnostic and does not guarantee eliminating leakage.
+- Roberts et al. (2017): methodological review, no algorithm for automatically choosing a split scheme; Ploton et al. (2020) is based on a specific ecological remote-sensing mapping case and emphasizes validation design rather than rejecting specific models.
+- Sambasivan et al. (2021): qualitative study with a limited sample, cannot quantify failure rates for a class of systems; targeted at high-stakes AI teams.
+- Openshaw (1984): 1984 monograph; does not apply to individual-level data; the publication record says 1983, commonly cited as 1984.
+- Olofsson et al. (2014): oriented to sample-based accuracy assessment; the quality of the reference data is a precondition; does not apply to convenience samples.
+- Zhou & Ma (2005): discusses statistical definitions and data around 2000; does not cover later changes in census and resident-population systems.
+- Kitchin (2014a): conceptual monograph, written in 2014; for generative-AI training data, later literature is needed; Gitelman (2013): conceptual edited volume, no quantitative methods or operational evaluation metrics.
+- D'Ignazio & Klein (2020): theoretical/normative work, cases mostly from Europe and North America, no unified technical solution; Birhane (2020): commentary (SCRIPTed 2020; year 2020 per Crossref; seeds often say 2021), not empirical research.
+- Jacobs & Wallach (2021): conceptual and methodological paper, does not provide a new fairness algorithm.

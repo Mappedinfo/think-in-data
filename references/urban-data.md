@@ -1,160 +1,99 @@
-# 城市数据：城市里的每一类数据是怎么来的、能代表谁，口径和边界如何决定结论
+# Urban data: where each kind of city data comes from, whom it can represent, and how definitions and boundaries decide conclusions
 
-回答城市研究中各类数据的来源、覆盖、代表性与统计口径问题；用户问“手机信令/刷卡/轨迹/兴趣点（POI）/街景/社交媒体数据能不能
-代表城市”“城市标度律靠不靠谱”“中国城市人口数据怎么统一口径”时读。空间统计、遥感精度与空间验证见
-`geoai-data-and-china.md`；位置数据的隐私与治理见 `data-ethics-and-governance.md`。
+Answers questions about the sources, coverage, representativeness, and statistical definitions of the various kinds of urban data; read it when the user asks “Can mobile phone signaling / transit card / trajectory / point-of-interest (POI) / street view / social media data represent the city?”, “Are urban scaling laws reliable?”, or “How do I harmonize Chinese city population data?” For spatial statistics, remote-sensing accuracy, and spatial validation see `geoai-data-and-china.md`; for privacy and governance of location data see `data-ethics-and-governance.md`.
 
-## 核心观点
+## Core claims
 
-1. **城市数据的第一个问题是边界与口径，不是样本量：城市是什么、人口算谁，决定了后面所有统计量。**
-   中国城市人口统计随行政区划与定义变化：市辖区、县级市、常住人口与户籍人口的口径不同，不同数据源给出的城市化率
-   差异很大，使用前必须统一口径并说明来源 (Zhou & Ma, 2005)。城市标度律同样对“城市”的界定高度敏感：用行政边界、
-   通勤流还是聚类来定义城市，标度指数会变，部分结论甚至不再显著 (Arcaute et al., 2015)。证据强度：比较城市研究的
-   共识；Zhou & Ma 讨论的是 2000 年前后的口径，后续变化需对照最新普查与年鉴。
+1. **The first problem with urban data is boundaries and definitions, not sample size: what counts as a city and whom the population count includes determine every statistic that follows.** Chinese city population statistics change with administrative division and definition: municipal districts, county-level cities, permanent resident population, and registered (hukou) population are different statistical populations, urbanization rates from different sources differ widely, and the definition must be harmonized and the source stated before use (Zhou & Ma, 2005). Urban scaling laws are similarly highly sensitive to how “city” is defined: define cities by administrative boundaries, commuting flows, or clusters, and the scaling exponent changes, with some conclusions no longer significant (Arcaute et al., 2015). Evidence strength: consensus in comparative urban research; Zhou & Ma discuss definitions around 2000, and later changes need checking against the latest census and yearbooks.
 
-2. **普查、统计年鉴与行政记录是“权威”数据，但权威来自制度，不来自无误差：定义、登记时点与统计单元都在筛人。**
-   年鉴里的“全市”“市辖区”“城区”“常住人口/户籍人口”是不同的统计总体；行政区划调整（撤县设区、合并）会让同一
-   城市的多年序列断裂 (Zhou & Ma, 2005)。即使抽样调查，误差也来自覆盖、无回答、测量与处理等多个环节，而不只是
-   抽样误差 (Groves & Lyberg, 2010)。做法：记录年鉴版本、指标定义、区划代码与数据年份；跨年比较先查区划调整并做
-   桥接【经验】。证据强度：制度事实与调查误差框架均为共识。
+2. **Censuses, statistical yearbooks, and administrative records are “authoritative” data, but the authority comes from institutions, not from being error-free: definitions, reference dates, and statistical units all screen people.** In yearbooks, “whole city,” “municipal districts,” “urban districts,” and “permanent resident / registered population” are different statistical populations; administrative division changes (county-to-district conversion, mergers) break the multi-year series for the same city (Zhou & Ma, 2005). Even for sample surveys, error comes from coverage, nonresponse, measurement, and processing, not sampling error alone (Groves & Lyberg, 2010). Practice: record the yearbook edition, indicator definitions, division codes, and data year; before comparing across years, check for division changes and build a bridge [Experience]. Evidence strength: both the institutional facts and the survey-error framework are consensus.
 
-3. **遥感能给出“地从上面看”的物理量，但城市边界、建成区与土地利用是由定义、阈值和尺度造出来的。**
-   土地覆盖/变化制图若要用面积和精度说话，必须用概率抽样（推荐分层随机）获取参考数据，按地图面积加权估计用户精度、
-   生产者精度，并用误差调整得到无偏面积估计与置信区间 (Olofsson et al., 2014)。空间自相关会让随机交叉验证高估制图
-   模型的泛化能力 (Roberts et al., 2017; Ploton et al., 2020)；聚合单元的大小与划分会改变结果，即可塑性面积单元
-   问题（modifiable areal unit problem, MAUP）(Openshaw, 1984)。推论：比较“城市扩张”之前，先确认建成区/城市用地的
-   定义与阈值是否一致。证据强度：方法学共识；具体城市的结论依赖数据与分类体系。
+3. **Remote sensing can give physical quantities “as seen from above,” but city boundaries, built-up area, and land use are constructed by definitions, thresholds, and scale.** For land cover/change mapping to speak in terms of area and accuracy, reference data must come from probability sampling (stratified random recommended), user's and producer's accuracy must be estimated with area weights from the map, and error-adjusted unbiased area estimates with confidence intervals must be reported (Olofsson et al., 2014). Spatial autocorrelation makes random cross-validation overestimate the generalization of mapping models (Roberts et al., 2017; Ploton et al., 2020); the size and delineation of aggregation units change results — the modifiable areal unit problem (MAUP) (Openshaw, 1984). Implication: before comparing “urban expansion,” first confirm that the definitions and thresholds of built-up / urban land are consistent. Evidence strength: methodological consensus; conclusions for a specific city depend on the data and classification system.
 
-4. **兴趣点（point of interest, POI）、路网与志愿地理信息（volunteered geographic information, VGI）由“有人用、有人画、有生意”驱动：覆盖本身是选择的结果，中国尤其要逐城核查。**
-   OpenStreetMap（OSM）就是这类众源地理数据的代表。以百度地图为参照的评估显示，2011–2013 年全国超过 94% 的区域
-   属于要素很少或没有的“不完整区域”，北京、上海最完整，约 71% 的 OSM 数据比百度简略，平均约 66% 的数据准确
-   (Zheng & Zheng, 2014)；2014 年 5 月 340 个地级市的路网分析显示道路密度
-   东高西低、类型多样性差异明显 (Zhang et al., 2015)；2014–2020 年的多尺度评估显示全国质量先升后降再趋稳，省、市
-   尺度差异显著，路网长度完整性、道路名称与 POI 名称属性完整度都在评价指标里 (Han et al., 2025)。商业 POI 与平台
-   地图也有覆盖与许可问题【经验】。证据强度：上述比例来自 2011–2013 与 2014 年，不能当今天的现状；当下缺口要拿
-   当下的数据重评。
+4. **Points of interest (POIs), road networks, and volunteered geographic information (VGI) are driven by “someone uses it, someone draws it, there is business in it”: coverage is itself the result of selection, and in China it must be checked city by city.** OpenStreetMap (OSM) is the representative of this kind of crowdsourced geographic data. An evaluation using Baidu Maps as the reference found that in 2011–2013 more than 94% of the country's area was “incomplete” — with few or no features — that Beijing and Shanghai were the most complete, that about 71% of OSM data was less detailed than Baidu, and that on average about 66% of the data was accurate (Zheng & Zheng, 2014); an analysis of road networks in 340 prefecture-level cities in May 2014 found road density higher in the east than in the west and clear differences in type diversity (Zhang et al., 2015); a multi-scale evaluation for 2014–2020 found national quality first rising, then falling, then stabilizing, with marked differences at the provincial and city scales, and included road-length completeness and the attribute completeness of road names and POI names among its metrics (Han et al., 2025). Commercial POIs and platform maps also have coverage and licensing issues [Experience]. Evidence strength: the above percentages come from 2011–2013 and 2014 and cannot be taken as the current state; today's gaps must be re-evaluated with current data.
 
-5. **手机信令、公交刷卡与全球定位系统（Global Positioning System, GPS）轨迹记录的是“设备/乘客/车辆”，不是“居民”或“人口”：覆盖率与抽样偏差决定能推断谁。**
-   手机数据能研究人口流动、社交网络与经济，但存在覆盖率、单运营商与用户群体抽样偏差、隐私与数据获取限制
-   (Blondel et al., 2015)。人类移动高度异质：有人主要回到少数常去地点（返回者），有人持续探索新地点（探索者），
-   分类依赖时间窗口与地点识别方法 (Pappalardo et al., 2015)。公交刷卡只覆盖该公交系统与该支付方式的乘客；GPS 与
-   出租车轨迹只覆盖装有设备的车辆 (Zheng, 2015; Zheng et al., 2014)。位置数据能再识别个体：仅 4 个时空点即可唯一
-   识别 95% 的手机用户 (de Montjoye et al., 2013)，隐私与合规见 `data-ethics-and-governance.md`。推论：把手机用户数
-   当城市人口、把轨迹点数当出行量，通常都站不住。证据强度：综述与实证的共识；具体偏差取决于运营商份额与出行方式。
+5. **Mobile phone signaling, transit card taps, and Global Positioning System (GPS) trajectories record “devices / passengers / vehicles,” not “residents” or “population”: coverage and sampling bias determine whom you can infer about.** Mobile phone data can be used to study population movement, social networks, and the economy, but suffer from coverage limits, sampling bias from a single operator and from user groups, and privacy and data-access constraints (Blondel et al., 2015). Human mobility is highly heterogeneous: some people mostly return to a few frequented places (returners), others keep exploring new places (explorers), and the classification depends on the time window and place-identification method (Pappalardo et al., 2015). Transit card data cover only the passengers of that transit system using that payment method; GPS and taxi trajectories cover only vehicles with devices (Zheng, 2015; Zheng et al., 2014). Location data can re-identify individuals: just 4 spatiotemporal points uniquely identify 95% of mobile phone users (de Montjoye et al., 2013); for privacy and compliance see `data-ethics-and-governance.md`. Implication: treating the number of mobile phone users as the city population, or trajectory point counts as trip volume, usually does not hold up. Evidence strength: consensus from reviews and empirical studies; the specific bias depends on operator share and travel mode.
 
-6. **社交媒体、街景与平台交易数据：平台的用户结构、抓取规则与推荐算法，决定了“谁被看见”。**
-   社交媒体数据的偏差贯穿产生、选择、过滤与解释各环节：平台用户不代表总体，推荐、内容审核与机器人都会改变样本
-   (Olteanu et al., 2019)。街景覆盖跟着采集线路与平台投入走，图像是某一时点的快照；平台交易数据只记录该平台的交易，
-   现金与其它平台不在其中【经验】。做法：报告数据产生机制、抓取规则、时间窗口与过滤规则 (Olteanu et al., 2019)，
-   不要外推到城市总体【经验】。证据强度：社交媒体偏差有系统综述；街景与平台交易的代表性在本文献表里没有专门实证。
+6. **Social media, street view, and platform transaction data: the platform's user composition, crawling rules, and recommendation algorithms determine “who gets seen.”** Bias in social media data runs through generation, selection, filtering, and interpretation: platform users do not represent the population, and recommendation, content moderation, and bots all alter the sample (Olteanu et al., 2019). Street-view coverage follows the collection routes and platform investment, and images are a snapshot at one point in time; platform transaction data record only transactions on that platform — cash and other platforms are not in it [Experience]. Practice: report the data-generation mechanism, crawling rules, time window, and filtering rules (Olteanu et al., 2019), and do not extrapolate to the city population [Experience]. Evidence strength: there is a systematic review of social media bias; the representativeness of street view and platform transactions has no dedicated empirical work in this reference list.
 
-7. **城市标度律是“定义出来”的经验规律：换边界、换国家、换指标，指数会变，不能当自然常数。**
-   用美国都市区数据，城市规模与国内生产总值（GDP）、专利、工资、犯罪等呈超线性标度（约 N^1.15），与道路、加油站等基础设施呈
-   亚线性（约 N^0.85），解释为互动密度随规模上升 (Bettencourt et al., 2007)。但用英国多种城市定义（行政边界、通勤流、
-   聚类等）重做，标度指数高度依赖边界定义，部分结论不再显著 (Arcaute et al., 2015)。把城市看作网络与流而非单纯
-   位置，是同一问题的另一面 (Batty, 2013)。推论：不要把美国都市区的指数直接套到中国城市或任意网格上，先做边界
-   定义与指数的敏感性检验。证据强度：两派实证都成立——标度现象存在，但数值与显著条件依赖定义；因果解释仍有争议。
+7. **Urban scaling laws are an empirical regularity “defined into existence”: change the boundary, the country, or the indicator, and the exponent changes; it is not a natural constant.** With US metropolitan-area data, city size scales superlinearly with gross domestic product (GDP), patents, wages, and crime (about N^1.15) and sublinearly with infrastructure such as roads and gas stations (about N^0.85), interpreted as interaction density rising with size (Bettencourt et al., 2007). But redoing the analysis with several UK city definitions (administrative boundaries, commuting flows, clusters, etc.) shows the scaling exponents depend heavily on the boundary definition, with some conclusions no longer significant (Arcaute et al., 2015). Treating the city as a network of flows rather than a mere location is the other side of the same question (Batty, 2013). Implication: do not apply US metropolitan exponents directly to Chinese cities or to arbitrary grids; first test the sensitivity of the exponents to the boundary definition. Evidence strength: both bodies of empirical work hold — the scaling phenomenon exists, but the values and significance conditions depend on definitions; the causal interpretation is still debated.
 
-8. **大数据与实时城市：数据让治理更实时，但数据是选择性的、算法与仪表盘不是中立的，全面规划在计算上也不可行。**
-   实时城市依赖传感器与数据流做监测与预报，但指标选择、算法与仪表盘承载城市权力关系，应反思“数据驱动的实时治理”
-   (Kitchin, 2014b)。大数据在城市中的价值更多是促进信息流动、学习与协调：即使数据充足，大规模城市的全面规划在计算
-   上也不可行，城市本身是嵌入空间的自组织社会网络 (Bettencourt, 2014)；城市科学应以流与网络来定义城市 (Batty, 2013)。
-   推论：对“城市大脑/实时监测”保持追问——谁定义指标、谁被监测、反馈回路如何改变行为。证据强度：理论/观点性文献；
-   案例以西方智慧城市为主，不是实证评估。
+8. **Big data and the real-time city: data make governance more real-time, but data are selective, algorithms and dashboards are not neutral, and comprehensive planning is computationally infeasible.** The real-time city relies on sensors and data streams for monitoring and forecasting, but metric choice, algorithms, and dashboards carry urban power relations, and “data-driven real-time governance” should be interrogated (Kitchin, 2014b). The value of big data in cities is more about enabling information flow, learning, and coordination: even with abundant data, comprehensive planning of a large city is computationally infeasible; the city itself is a self-organizing social network embedded in space (Bettencourt, 2014); urban science should define cities by flows and networks (Batty, 2013). Implication: keep pressing on “city brains / real-time monitoring” — who defines the metrics, who gets monitored, how feedback loops change behavior. Evidence strength: theoretical/opinion literature; the cases are mostly Western smart cities, not empirical evaluations.
 
-9. **中国城市统计口径必须显式统一：城区/市辖区/常住/户籍、区划调整、港澳台单列或资料暂缺，都会让“同一座城市”的数据不可比。**
-   Zhou & Ma (2005) 指出中国城市人口统计因行政区划（市辖区、县级市）及常住/户籍定义变化而难以比较，不同数据源的
-   城市化率差异很大；使用前必须统一口径并说明来源。实操上：先选定一个口径（如城区常住人口或市辖区常住人口）并在
-   全篇保持一致；跨年比较先核对行政区划代码与撤县设区、合并事件；全国性年鉴中港澳台常单列或资料暂缺、部分区域数据
-   不完整，不要强行插补或并入全国合计【经验】。城市边界与区划变化也会影响标度律与面板回归（MAUP）(Openshaw, 1984)。
-   证据强度：Zhou & Ma 为 2000 年前后的系统评估；之后的变化（普查、常住人口统计、区划调整）文献表未覆盖，以最新
-   官方数据为准。
+9. **Chinese city statistics must be explicitly harmonized: urban district / municipal district / permanent resident / registered population, division changes, and Hong Kong, Macao, and Taiwan being listed separately or missing all make “the same city” incomparable.** Zhou & Ma (2005) point out that Chinese city population statistics are hard to compare because of administrative divisions (municipal districts, county-level cities) and changes in the permanent-resident/registered definitions, and that urbanization rates from different sources differ widely; before use, harmonize the definition and state the source. In practice: pick one definition (e.g., urban-district permanent resident population or municipal-district permanent resident population) and keep it consistent throughout; before comparing across years, check administrative division codes and county-to-district conversions and mergers; in national yearbooks Hong Kong, Macao, and Taiwan are often listed separately or missing, and some regional data are incomplete — do not force imputation or fold them into the national total [Experience]. Changes in city boundaries and divisions also affect scaling laws and panel regressions (MAUP) (Openshaw, 1984). Evidence strength: Zhou & Ma is a systematic assessment around 2000; later changes (censuses, permanent resident statistics, division adjustments) are not covered by the reference list, so follow the latest official data.
 
-## 给建议时怎么用
+## How to use this when giving advice
 
-**用户问“用手机信令 / 刷卡 / GPS 轨迹研究城市”**
-- 先问清：哪家运营商、覆盖多少用户、样本时间窗多长、是否只含一种交通方式或一类车辆 (Blondel et al., 2015;
-  Zheng, 2015)。
-- 把“设备”与“人”分开：去重、识别常住/通勤/游客、处理机主与设备多对多；用普查或出行调查做外部校核 (Blondel et al.,
-  2015; Pappalardo et al., 2015)【经验】。
-- 停留点检测、出行阈值与时间窗口会改变结果，写清参数并做敏感性分析 (Pappalardo et al., 2015; Zheng, 2015)。
-- 隐私：哪怕是“匿名”轨迹也可能被重识别 (de Montjoye et al., 2013)；共享与发布方案见 `data-ethics-and-governance.md`。
-- 跨部门获取按当地法规与合同办；不要默认“运营商数据=全量人口”【经验】。
+**The user asks “Using mobile signaling / transit card / GPS trajectories to study the city”**
+- Ask first: which operator, what share of users is covered, how long is the sample window, does it include only one travel mode or one class of vehicles (Blondel et al., 2015; Zheng, 2015).
+- Separate “device” from “person”: deduplicate, identify residents/commuters/tourists, handle the many-to-many mapping between phone owners and devices; validate externally against census or travel surveys (Blondel et al., 2015; Pappalardo et al., 2015) [Experience].
+- Stop detection, trip thresholds, and time windows change results; write down the parameters and run sensitivity analyses (Pappalardo et al., 2015; Zheng, 2015).
+- Privacy: even “anonymous” trajectories can be re-identified (de Montjoye et al., 2013); for sharing and release options see `data-ethics-and-governance.md`.
+- Cross-department data acquisition follows local regulations and contracts; do not assume “operator data = the whole population” [Experience].
 
-**用户问“POI / 路网 / OSM 能不能用”**
-- 先按城市与要素类型查覆盖与属性完整度，别只看有没有 (Zheng & Zheng, 2014; Zhang et al., 2015; Han et al., 2025)。
-- 中国：大城市中心区相对更完整，省、市与要素类型差异显著；做可达性或设施覆盖前，先与官方/商业地图抽样比对
-  (Zheng & Zheng, 2014; Han et al., 2025)。
-- 记录 OSM 快照日期；不同时间下载的两份数据不可直接比较【经验】；历史对比要注意质量随时间与地区变化 (Han et al., 2025)。
+**The user asks “Can POI / road network / OSM data be used?”**
+- First check coverage and attribute completeness by city and feature type, not just whether features exist (Zheng & Zheng, 2014; Zhang et al., 2015; Han et al., 2025).
+- China: central areas of large cities are relatively more complete, and differences by province, city, and feature type are marked; before accessibility or facility-coverage analysis, sample-compare against official/commercial maps (Zheng & Zheng, 2014; Han et al., 2025).
+- Record the OSM snapshot date; two downloads at different times cannot be compared directly [Experience]; for historical comparisons, note that quality changes over time and across regions (Han et al., 2025).
 
-**用户问“城市标度律 / 规模效应”**
-- 先定义城市：行政边界、通勤流、功能区还是网格？做备选定义并比较指数 (Arcaute et al., 2015; Batty, 2013)。
-- 标度指数按国家、年份、边界与指标都会变，不能从美国都市区直接外推 (Bettencourt et al., 2007; Arcaute et al., 2015)。
-- 指标口径（GDP 用市辖区还是全市、人口用常住还是户籍）先统一 (Zhou & Ma, 2005)。
+**The user asks “Urban scaling laws / size effects”**
+- Define the city first: administrative boundary, commuting flow, functional area, or grid? Try alternative definitions and compare exponents (Arcaute et al., 2015; Batty, 2013).
+- Scaling exponents vary by country, year, boundary, and indicator; do not extrapolate directly from US metropolitan areas (Bettencourt et al., 2007; Arcaute et al., 2015).
+- Harmonize indicator definitions first (GDP for municipal districts or the whole city; population permanent resident or registered) (Zhou & Ma, 2005).
 
-**用户问“中国城市人口 / 城市化率 / 城市排名”**
-- 用官方普查与年鉴，写明指标：城区、市辖区还是全市；常住还是户籍；数据年份与版本 (Zhou & Ma, 2005)【经验】。
-- 跨年比较先查行政区划调整（撤县设区、合并、改名），建立区划代码映射；必要时分段或注明断裂 (Zhou & Ma, 2005)【经验】。
-- 港澳台单列或资料暂缺、部分区域数据不完整：照实说明，不要硬凑全国城市面板【经验】。
-- 不同来源的城市化率差异很大，别把不同口径的数字放在一张图里比较 (Zhou & Ma, 2005)。
+**The user asks “Chinese city population / urbanization rate / city rankings”**
+- Use official censuses and yearbooks and state the indicator: urban district, municipal district, or whole city; permanent resident or registered; data year and edition (Zhou & Ma, 2005) [Experience].
+- Before comparing across years, check administrative division changes (county-to-district conversion, mergers, renamings) and build a division-code mapping; split the series or flag the break where necessary (Zhou & Ma, 2005) [Experience].
+- Hong Kong, Macao, and Taiwan listed separately or missing, and incomplete regional data: say so plainly, do not force a national city panel [Experience].
+- Urbanization rates from different sources differ widely; do not put numbers on different definitions in the same chart (Zhou & Ma, 2005).
 
-**用户问“遥感测城市扩张 / 土地覆盖 / 建成区”**
-- 用概率抽样与面积加权的精度评估，报告混淆矩阵与面积置信区间 (Olofsson et al., 2014)。
-- 空间自相关会高估性能：用空间分块交叉验证 (Roberts et al., 2017; Ploton et al., 2020)。
-- 换尺度或换分区检验稳健性 (Openshaw, 1984)；定义与阈值要一致。
+**The user asks “Remote sensing for urban expansion / land cover / built-up area”**
+- Use probability sampling and area-weighted accuracy assessment, and report the confusion matrix and area confidence intervals (Olofsson et al., 2014).
+- Spatial autocorrelation overestimates performance: use spatially blocked cross-validation (Roberts et al., 2017; Ploton et al., 2020).
+- Test robustness by changing scale or zoning (Openshaw, 1984); definitions and thresholds must be consistent.
 
-**用户问“大数据城市 / 智慧城市 / 实时监测靠不靠谱”**
-- 先问指标谁定、数据覆盖谁、仪表盘如何改变行为 (Kitchin, 2014b)。
-- 把大数据定位为信息流动与协调的工具，而不是“全知规划”的依据 (Bettencourt, 2014)；城市是流与网络 (Batty, 2013)。
-- 社交媒体/街景/平台数据要报告平台机制与过滤规则，不做总体外推 (Olteanu et al., 2019)【经验】。
+**The user asks “Is big-data urbanism / smart city / real-time monitoring reliable?”**
+- First ask who sets the metrics, whose data are covered, and how the dashboard changes behavior (Kitchin, 2014b).
+- Position big data as a tool for information flow and coordination, not the basis for “omniscient planning” (Bettencourt, 2014); the city is flows and networks (Batty, 2013).
+- Social media / street view / platform data: report platform mechanisms and filtering rules, and do not extrapolate to the population (Olteanu et al., 2019) [Experience].
 
-## 常见误区
+## Common misconceptions
 
-| 常见说法 | 学科内怎么看 | 依据 |
+| Common claim | How the field sees it | Basis |
 |---|---|---|
-| 城市规模越大、指标按约 1.15 幂增长，这是自然规律 | 标度指数依赖边界定义、国家与指标；换定义会变，甚至不显著 | (Bettencourt et al., 2007; Arcaute et al., 2015) |
-| 手机信令数据就是全城市人口 | 单运营商与用户群抽样偏差；覆盖与代表性有限 | (Blondel et al., 2015) |
-| 手机用户约等于居民 | “设备”不等于“人”：机主、通勤者、游客与多设备都混在里面 | (Zheng, 2015; Pappalardo et al., 2015) |
-| 轨迹点越多，数据越好 | 时间窗、采样率与停留点算法会改变结论 | (Pappalardo et al., 2015; Zheng, 2015) |
-| 刷卡/手机数据可以直接算全城出行需求 | 只覆盖单一系统或运营商；需要与调查或普查校核 | (Blondel et al., 2015; Zheng et al., 2014) |
-| 社交媒体与街景是“全城人的声音” | 平台用户不代表总体；推荐、审核与抓取规则造成偏差 | (Olteanu et al., 2019) |
-| 统计年鉴的多年数据可以直接跨年比较 | 行政区划调整与口径变化会让序列断裂 | (Zhou & Ma, 2005) |
-| 中国城市化率只有一个官方口径 | 市辖区/全市、常住/户籍、城区定义不同，不同来源差异大 | (Zhou & Ma, 2005) |
-| 遥感看到建成区就等于城市 | 城市边界定义、阈值与尺度决定结果；精度评估要概率抽样 | (Olofsson et al., 2014; Openshaw, 1984) |
-| 实时仪表盘客观中立 | 数据是选择性的，指标、算法与仪表盘承载权力关系 | (Kitchin, 2014b) |
-| 城市数据是客观记录的“事实” | 数据被基础设施、平台与制度塑造；城市是流与网络 | (Kitchin, 2014b; Batty, 2013; Zheng et al., 2014) |
+| The bigger the city, the more its indicators grow with an exponent of about 1.15; this is a natural law | Scaling exponents depend on boundary definition, country, and indicator; change the definition and they change, or even lose significance | (Bettencourt et al., 2007; Arcaute et al., 2015) |
+| Mobile signaling data are the whole city population | Sampling bias from a single operator and from user groups; limited coverage and representativeness | (Blondel et al., 2015) |
+| Mobile phone users are roughly residents | A “device” is not a “person”: owners, commuters, tourists, and multiple devices are all mixed in | (Zheng, 2015; Pappalardo et al., 2015) |
+| More trajectory points means better data | Time window, sampling rate, and stop-detection algorithm change conclusions | (Pappalardo et al., 2015; Zheng, 2015) |
+| Transit card / mobile data can directly give citywide travel demand | Covers only a single system or operator; needs validation against surveys or censuses | (Blondel et al., 2015; Zheng et al., 2014) |
+| Social media and street view are “the voice of the whole city” | Platform users do not represent the population; recommendation, moderation, and crawling rules create bias | (Olteanu et al., 2019) |
+| Multi-year statistical yearbook data can be compared across years directly | Administrative division adjustments and definition changes break the series | (Zhou & Ma, 2005) |
+| China's urbanization rate has a single official definition | Municipal district / whole city, permanent resident / registered, and urban-district definitions differ; sources vary widely | (Zhou & Ma, 2005) |
+| Built-up area seen from remote sensing is the city | City boundary definitions, thresholds, and scale determine the result; accuracy assessment needs probability sampling | (Olofsson et al., 2014; Openshaw, 1984) |
+| Real-time dashboards are objective and neutral | Data are selective; metrics, algorithms, and dashboards carry power relations | (Kitchin, 2014b) |
+| Urban data are objectively recorded “facts” | Data are shaped by infrastructure, platforms, and institutions; the city is flows and networks | (Kitchin, 2014b; Batty, 2013; Zheng et al., 2014) |
 
-## 争议与前沿
+## Controversies and frontiers
 
-- **城市标度律是否普遍**：Bettencourt et al. (2007) 报告美国都市区的稳定标度指数；Arcaute et al. (2015) 用英国多种
-  城市定义发现指数对边界高度敏感、部分不显著。两派都同意标度现象与“城市如何定义”有关；是否存在跨国通用的
-  “城市本质”指数没有定论。
-- **手机数据能否替代普查与调查**：Blondel et al. (2015) 肯定其研究价值，同时强调单运营商与用户群体偏差；与调查
-  融合是前沿方向，尚未成为标准。
-- **实时城市治理**：Kitchin (2014b) 批判数据驱动治理的中立性；Bettencourt (2014) 从计算可行性出发主张数据用于协调
-  与学习。这是规范性争论，不是一组实证能裁决的。
-- **城市边界与功能区划**：Batty (2013) 主张以流定义城市，Arcaute et al. (2015) 用通勤流做定义——但边界构造与数据
-  可得性仍在发展，属前沿。
-- **街景/平台交易数据的代表性**：文献表无系统审计（Olteanu et al., 2019 只覆盖社交媒体），属开放问题，不能替文献
-  下结论。
-- **中国口径的持续变化**：Zhou & Ma (2005) 是 2000 年前后的评估；普查制度、常住人口与行政区划后续仍在变，需以
-  最新官方数据与文献补查。
+- **Are urban scaling laws universal?** Bettencourt et al. (2007) report stable scaling exponents for US metropolitan areas; Arcaute et al. (2015), using several UK city definitions, find the exponents highly sensitive to boundaries and some not significant. Both camps agree the scaling phenomenon is tied to how the city is defined; whether there is a cross-nationally valid “essence of the city” exponent is unresolved.
+- **Can mobile phone data replace censuses and surveys?** Blondel et al. (2015) affirm their research value while stressing single-operator and user-group bias; combining them with surveys is a frontier direction, not yet standard.
+- **Real-time urban governance**: Kitchin (2014b) critiques the neutrality of data-driven governance; Bettencourt (2014), starting from computational feasibility, argues data should serve coordination and learning. This is a normative debate, not something a single empirical study can settle.
+- **City boundaries and functional zoning**: Batty (2013) argues for defining cities by flows, Arcaute et al. (2015) define them with commuting flows — but boundary construction and data availability are still developing; this is a frontier.
+- **Representativeness of street view / platform transaction data**: the reference list has no systematic audit (Olteanu et al., 2019 cover social media only); it is an open question, and the literature should not be made to answer it.
+- **Continuing changes in Chinese definitions**: Zhou & Ma (2005) is an assessment around 2000; the census system, permanent resident statistics, and administrative divisions have kept changing, and must be checked against the latest official data and literature.
 
-## 引用边界
+## Citation boundaries
 
-- Zhou & Ma (2005)：讨论 2000 年前后的城市人口统计口径；不覆盖之后的普查与常住人口制度变化，数字不能当今天现状。
-- Bettencourt et al. (2007)：美国都市区截面；指数随国家、边界与指标而变，不是因果律。
-- Arcaute et al. (2015)：英国数据；说明城市定义与标度估计的敏感性，不是否定标度现象。
-- Blondel et al. (2015)：2015 年前后的手机数据综述；以运营商通话与位置数据为主，不覆盖之后的智能手机与平台数据。
-- Pappalardo et al. (2015)：欧美手机与调查样本；分类依赖时间窗口与地点识别方法。
-- Zheng (2015)：方法综述，以当时 GPS、手机与出租车轨迹为主，未覆盖深度学习时代。
-- Zheng et al. (2014)：2014 年前的案例，不提供统一的数据质量标准。
-- Bettencourt (2014)、Kitchin (2014b)、Batty (2013)：理论/观点性文献，案例多为西方城市，不是实证评估。Kitchin 同年
-  有 2014a 专著与 2014b 本文，引用须写 Kitchin (2014b)。
-- Olteanu et al. (2019)：以西方社交媒体为主，不提供偏差校正公式；不覆盖街景与平台交易数据。
-- de Montjoye et al. (2013)：单一国家手机数据；“4 个时空点”依赖数据分辨率，细节与合规见 `data-ethics-and-governance.md`。
-- Olofsson et al. (2014)、Roberts et al. (2017)、Ploton et al. (2020)、Openshaw (1984) 在 `geoai-data-and-china.md`
-  展开；此处只借其方法学结论。
-- Zheng & Zheng (2014)、Zhang et al. (2015)、Han et al. (2025)：中国 OSM 的数据时点为 2011–2013、2014、2014–2020，
-  不能当今天现状；详见 `geoai-data-and-china.md`。
-- Groves & Lyberg (2010)：以传统抽样调查为主，不直接处理非概率大数据样本。
+- Zhou & Ma (2005): discusses Chinese city population statistics around 2000; does not cover later changes in the census and permanent resident systems, and the numbers cannot be taken as the current state.
+- Bettencourt et al. (2007): a cross-section of US metropolitan areas; exponents vary by country, boundary, and indicator, and it is not a causal law.
+- Arcaute et al. (2015): UK data; shows the sensitivity of city definitions and scaling estimates, not a refutation of the scaling phenomenon.
+- Blondel et al. (2015): a review of mobile phone data around 2015; centered on operator call and location data, does not cover later smartphones and platform data.
+- Pappalardo et al. (2015): European and US mobile phone and survey samples; classification depends on time window and place-identification method.
+- Zheng (2015): a methods review centered on the GPS, mobile phone, and taxi trajectories of the time; does not cover the deep-learning era.
+- Zheng et al. (2014): cases from before 2014; provides no unified data quality standard.
+- Bettencourt (2014), Kitchin (2014b), Batty (2013): theoretical/opinion literature, with cases mostly from Western cities, not empirical evaluations. Kitchin has both a 2014a book and this 2014b paper, so cite Kitchin (2014b).
+- Olteanu et al. (2019): mostly Western social media; provides no bias-correction formulas; does not cover street view or platform transaction data.
+- de Montjoye et al. (2013): mobile phone data from a single country; the “4 spatiotemporal points” result depends on data resolution; for details and compliance see `data-ethics-and-governance.md`.
+- Olofsson et al. (2014), Roberts et al. (2017), Ploton et al. (2020), Openshaw (1984) are expanded in `geoai-data-and-china.md`; only their methodological conclusions are borrowed here.
+- Zheng & Zheng (2014), Zhang et al. (2015), Han et al. (2025): the data dates for Chinese OSM are 2011–2013, 2014, and 2014–2020, and cannot be taken as the current state; see `geoai-data-and-china.md` for details.
+- Groves & Lyberg (2010): focused on traditional sample surveys; does not directly handle non-probability big-data samples.

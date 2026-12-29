@@ -1,159 +1,155 @@
-# AI 数据与基准：模型的训练语料、标注数据与评测集是怎么被造出来的，分数能信到什么程度
+# AI data and benchmarks: how training corpora, annotated data, and evaluation sets are made, and how far their scores can be trusted
 
-回答预训练语料、标注与偏好数据、benchmark 的构建、质量、污染与许可问题；用户问“这个数据集靠不靠谱、榜单分数能不能信、
-数据配比和筛选怎么做”时读。数据越多越好与缩放律见 `data-quantity-vs-quality.md`；数据许可与版权的治理细节见
-`data-ethics-and-governance.md`。
+This answers questions about pretraining corpora, annotated and preference data, and the construction, quality, contamination, and licensing of benchmarks. Read it when the user asks “Is this dataset reliable?”, “Can I trust leaderboard scores?”, or “How should I set data mixtures and filtering?” For “more data is better” and scaling laws see `data-quantity-vs-quality.md`; for governance details on data licensing and copyright see `data-ethics-and-governance.md`.
 
-## 核心观点
+## Core claims
 
-1. **预训练语料不是“互联网”，而是清洗、过滤与去重流水线的产物。**
-   The Pile 把约 800GB、22 个子集（学术、代码、网页、对话等）的来源构成与去重方法写进文档 (Gao et al., 2021)；
-   Dolma 发布约 3 万亿 token 的英文语料，逐项记录 Common Crawl、学术、代码、书籍、Reddit 等来源及过滤与去重流程，
-   并附工具与数据文档 (Soldaini et al., 2024)；LAION-5B 的 58.5 亿图像—文本对来自 Common Crawl，再用 CLIP 过滤得到
-   (Schuhmann et al., 2022)。每加一个阈值、一次去重、一道语言或安全过滤，都在决定“什么留在训练集里”。证据强度：
-   构建者自己文档化的流程，属于领域共识；语料组成是设计选择，不是对总体的随机抽样。
+1. **A pretraining corpus is not “the internet” but the output of cleaning, filtering, and deduplication pipelines.**
+   The Pile documents the source composition and deduplication method of roughly 800 GB across 22 subsets (academic, code, web, dialogue, etc.) (Gao et al., 2021);
+   Dolma releases a roughly 3 trillion-token English corpus, recording source by source (Common Crawl, academic, code, books, Reddit, etc.) plus the filtering and deduplication pipeline,
+   with tools and data documentation (Soldaini et al., 2024); LAION-5B's 5.85 billion image–text pairs come from Common Crawl and are then filtered with CLIP
+   (Schuhmann et al., 2022). Every added threshold, deduplication pass, and language or safety filter decides “what stays in the training set.” Evidence strength:
+   the builders' own documented pipelines, a domain consensus; corpus composition is a design choice, not a random sample of a population.
 
-2. **语料规模大不等于有代表性：谁被收录、谁被过滤掉，是价值判断，不是中立事实。**
-   网络文本受抓取规则、站点结构与平台用户构成影响，不能当作“人类语言”的随机样本 (Bender et al., 2021)；数据集从
-   构想到使用的每一步都嵌入价值判断，评估数据与基准也有代表性、污染与“有用即真理”的循环 (Paullada et al., 2021)。
-   The Pile 是英文文本语料 (Gao et al., 2021)，Dolma 也明确以英文为主 (Soldaini et al., 2024)——英语世界的网页与
-   学术文本被系统性放大。推论：讨论“语料够不够大”之前，先问它覆盖了谁、缺了谁。证据强度：批判性立场文与综述；
-   网络语料不具人口代表性是学界共识，具体偏差量级因语料而异。
+2. **Large corpus scale does not mean representativeness: who is included and who is filtered out is a value judgment, not a neutral fact.**
+   Web text is shaped by crawl rules, site structure, and platform user composition and cannot be treated as a random sample of “human language” (Bender et al., 2021); every step from
+   conception to use of a dataset embeds value judgments, and the evaluation of data and benchmarks also carries representativeness, contamination, and “useful = true” circularity (Paullada et al., 2021).
+   The Pile is an English-text corpus (Gao et al., 2021), and Dolma is also explicitly English-dominant (Soldaini et al., 2024) — Anglophone web and
+   academic text is systematically overrepresented. Implication: before asking “is the corpus big enough?”, ask whom it covers and whom it omits. Evidence strength: critical position papers and reviews;
+   that web corpora are not demographically representative is a scholarly consensus, while the size of the bias varies by corpus.
 
-3. **标注数据的类别体系和图片来源，把一种看世界的方式固化进数据集。**
-   ImageNet 按 WordNet 层级组织类别、靠众包标注，图片来源是搜索引擎与 Flickr，类别体系与来源都带有选择偏差
-   (Deng et al., 2009)；COCO 以 30 余万张图像、80 类日常物体为主，强调非图标式场景与多任务标注，面向日常场景而非
-   专业影像 (Lin et al., 2014)。跨数据集实验表明，在一个数据集上训练的模型换到另一个数据集会显著掉点，数据集名称
-   携带着隐含的采样与拍摄偏差 (Torralba & Efros, 2011)；开放视觉数据集中“全球南方”国家的样本严重不足，模型在这些
-   地区的精度下降 (Shankar et al., 2017)。证据强度：对特定数据集的实证审计；偏差存在是共识，大小随数据集和标签而变。
+3. **The category system and image sources of annotated data freeze a way of seeing the world into the dataset.**
+   ImageNet organizes classes along the WordNet hierarchy and relies on crowdsourced annotation, with images drawn from search engines and Flickr; both its category system and its sources carry selection bias
+   (Deng et al., 2009); COCO centers on more than 300,000 images and 80 everyday object categories, emphasizing non-iconic scenes and multi-task annotation, and is aimed at everyday scenes rather than
+   professional imagery (Lin et al., 2014). Cross-dataset experiments show that a model trained on one dataset drops significantly when moved to another, and dataset names
+   carry implicit sampling and photographic bias (Torralba & Efros, 2011); “global” vision datasets severely undersample Global South countries, and model accuracy drops in those
+   regions (Shankar et al., 2017). Evidence strength: empirical audits of specific datasets; bias is consensual, its size varies with dataset and labels.
 
-4. **众包标注能以低成本接近专家质量，但前提是冗余、质控与任务适配。**
-   Snow et al. (2008) 用 Mechanical Turk 做非专家标注，在若干大规模自然语言任务上多数投票的质量可接近专家，但依赖
-   合理的冗余与质量控制；SQuAD 的 10 万以上问题由众包工人基于维基百科段落提出，答案是从段落抽取的片段
-   (Rajpurkar et al., 2016)。边界：这些任务以分类、情感与抽取式阅读理解为主；需要专业判断的标注（医学、法律、地理
-   判读）不能默认由众包替代。做法：多标注者加一致性指标（Cohen, 1960; Hayes & Krippendorff, 2007），并把一致性当作
-   质控证据而非正确性证明。证据强度：实证研究，任务范围有限。
+4. **Crowdsourced annotation can approach expert quality at low cost, provided redundancy, quality control, and task fit.**
+   Snow et al. (2008) use Mechanical Turk for non-expert annotation and find that majority voting approaches expert quality on several large-scale natural language tasks, but depends on
+   reasonable redundancy and quality control; SQuAD's 100,000+ questions were written by crowd workers from Wikipedia paragraphs, with answers extracted as spans
+   (Rajpurkar et al., 2016). Boundary: these tasks are mainly classification, sentiment, and extractive reading comprehension; annotation requiring professional judgment (medical, legal, geographic
+   interpretation) cannot be assumed to be replaceable by crowdsourcing. Practice: multiple annotators plus agreement metrics (Cohen, 1960; Hayes & Krippendorff, 2007), and treat agreement as
+   quality-control evidence, not proof of correctness. Evidence strength: empirical studies with limited task coverage.
 
-5. **人类标注不是金标准：偏好数据标的是价值，测试标签既有错也有多解。**
-   基于人类反馈的强化学习（reinforcement learning from human feedback, RLHF）的偏好来自特定标注者与准则：InstructGPT
-   先收集人工示范做监督微调，再用偏好排序训练奖励模型并做近端策略优化（proximal policy optimization, PPO），13 亿参数的
-   InstructGPT 在人类偏好评估上优于 1750 亿参数的 GPT-3 (Ouyang et al., 2022)；Helpful and Harmless 的偏好
-   标注同样依赖标注者与红队测试 (Bai et al., 2022)。人类标签本身多解，同一文本可以有多条合理标注 (Plank, 2022)；
-   测试集还存在显著比例的标签错误，修正后许多模型的精度与排名明显变化 (Northcutt et al., 2021)。一致性指标只说明
-   标注者彼此一致，不说明正确 (Cohen, 1960; Hayes & Krippendorff, 2007)。证据强度：错误率是统计估计而非逐条核验。
+5. **Human labels are not gold: preference data label values, and test labels are both erroneous and variable.**
+   Reinforcement learning from human feedback (RLHF) preferences come from particular annotators and guidelines: InstructGPT
+   first collects human demonstrations for supervised fine-tuning, then trains a reward model on preference rankings and applies proximal policy optimization (PPO); the 1.3-billion-parameter
+   InstructGPT outperforms the 175-billion-parameter GPT-3 on human preference evaluation (Ouyang et al., 2022); the Helpful and Harmless preference
+   annotation likewise depends on annotators and red-teaming (Bai et al., 2022). Human labels are themselves variable: the same text can have multiple reasonable annotations (Plank, 2022);
+   test sets also contain a substantial share of label errors, and correcting them noticeably changes model accuracy and rankings (Northcutt et al., 2021). Agreement metrics show only that
+   annotators agree with one another, not that they are correct (Cohen, 1960; Hayes & Krippendorff, 2007). Evidence strength: error rates are statistical estimates, not item-by-item verification.
 
-6. **benchmark 是测量仪器：它有构念覆盖、饱和与污染问题，“分数高”推不出“能力强”。**
-   MMLU 用 57 个学科、约 1.6 万道来自考试与教材的多项选择题测“大规模多任务理解”，当时最大的 GPT-3 也远未达到
-   人类专家水平 (Hendrycks et al., 2020)；GLUE 用 9 个任务加诊断集统一评估迁移能力，后来出现饱和与版本更新
-   (Wang et al., 2018)；SQuAD 用精确匹配与词重叠评抽取式阅读理解 (Rajpurkar et al., 2016)。静态基准会被刷榜、过拟合
-   与污染，形成“评测危机”；Dynabench 主张“人在回路”的动态评测 (Kiela et al., 2021)；大语言模型（large language
-   model, LLM）的训练语料可能已包含基准样本，需对每个基准报告污染水平 (Sainz et al., 2023)。选哪个指标其实是把
-   “能力”操作化，本身包含价值判断，应像测量一样检验
-   构念效度 (Jacobs & Wallach, 2021)。证据强度：污染与饱和是共识问题，具体基准受影响多大仍有争议。
+6. **A benchmark is a measuring instrument: it has construct coverage, saturation, and contamination problems, and a high score does not imply strong capability.**
+   MMLU uses 57 subjects and about 16,000 multiple-choice questions from exams and textbooks to measure “massive multitask understanding”; even the largest GPT-3 at the time fell far short of
+   human expert level (Hendrycks et al., 2020); GLUE unifies transfer evaluation with 9 tasks plus a diagnostic set, and later saturated and went through version updates
+   (Wang et al., 2018); SQuAD scores extractive reading comprehension with exact match and token overlap (Rajpurkar et al., 2016). Static benchmarks get gamed, overfit,
+   and contaminated, producing an “evaluation crisis”; Dynabench argues for dynamic “human-in-the-loop” evaluation (Kiela et al., 2021); the training corpora of large language models (LLMs)
+   may already contain benchmark samples, so contamination levels should be reported for every benchmark (Sainz et al., 2023). Choosing a metric is in fact operationalizing
+   “capability” and involves value judgments; it should be tested for
+   construct validity like any measure (Jacobs & Wallach, 2021). Evidence strength: contamination and saturation are consensus problems; how much any given benchmark is affected is still debated.
 
-7. **污染与泄漏来自数据流水线，不是模型缺陷：训练语料与评测集同源，离线分数就会虚高。**
-   数据挖掘里的“泄漏”指训练与评估用到了真实预测时拿不到的信息 (Kaufman et al., 2012)；对机器学习科学的系统审查
-   表明，预处理、特征选择与划分不当等泄漏模式大量存在 (Kapoor & Narayanan, 2023)。大模型时代，预训练语料可能含
-   基准样本 (Sainz et al., 2023)；The Pile 也引发对数据许可与污染的讨论 (Gao et al., 2021)。做法：按文档、URL、
-   来源与时间划分，做 n-gram 重叠检查，报告去污染流程。证据强度：泄漏机制是共识；某个基准被污染多少，只有拿到
-   训练语料才能估计。
+7. **Contamination and leakage come from the data pipeline, not a model defect: when training corpus and test set share a source, offline scores are inflated.**
+   In data mining, “leakage” means training and evaluation use information unavailable at prediction time (Kaufman et al., 2012); a systematic review of machine-learning science
+   shows that leakage patterns such as improper preprocessing, feature selection, and splitting are widespread (Kapoor & Narayanan, 2023). In the LLM era, pretraining corpora may contain
+   benchmark samples (Sainz et al., 2023); The Pile also raises questions about data licensing and contamination (Gao et al., 2021). Practice: split by document, URL,
+   source, and time, run n-gram overlap checks, and report the decontamination procedure. Evidence strength: leakage mechanisms are consensus; how much a given benchmark is contaminated can only be estimated with access to the training corpus.
 
-8. **数据质量筛选与配比往往比单纯加量更决定模型表现；DataComp 把这件事做成了受控实验。**
-   DataComp 固定计算预算，在 12.8B 图像—文本对上比较过滤、去重、CLIP 分数等策展方法，发现数据质量与筛选策略对
-   下游性能影响巨大 (Gadre et al., 2023)。文档化、去重与过滤是 The Pile 与 Dolma 的共同做法 (Gao et al., 2021;
-   Soldaini et al., 2024)；data-centric AI 把重心从模型架构转向训练数据、标签与评估数据 (Zha et al., 2023)。边界：
-   DataComp 的结论针对图像—文本对比学习，不能自动平移到语言模型；配比、合成数据与“数据墙”的系统证据在文献表里
-   不足，按验证集调比例、做消融并报告配比属于经验做法【经验】。更多讨论见 `data-quantity-vs-quality.md`。
+8. **Data quality filtering and mixtures often matter more for model performance than simply adding volume; DataComp turned this into a controlled experiment.**
+   DataComp fixes the compute budget and compares curation methods — filtering, deduplication, CLIP score, etc. — on 12.8B image–text pairs, finding that data quality and selection strategy strongly affect
+   downstream performance (Gadre et al., 2023). Documentation, deduplication, and filtering are common practice in The Pile and Dolma (Gao et al., 2021;
+   Soldaini et al., 2024); data-centric AI shifts the focus from model architecture to training data, labels, and evaluation data (Zha et al., 2023). Boundary:
+   DataComp's conclusions concern image–text contrastive learning and do not automatically transfer to language models; systematic evidence on mixtures, synthetic data, and the “data wall” is thin
+   in the reference list, and tuning mixture ratios on a validation set, running ablations, and reporting the mixture is practitioner practice [Experience]. See `data-quantity-vs-quality.md` for more.
 
-9. **数据许可与版权是数据集的一部分，不是拿到数据之后才想的事。**
-   The Pile、LAION-5B 与 Dolma 的边界都指向同一件事：开放可得不等于逐条清权，网络内容带有版权与安全风险
-   (Gao et al., 2021; Soldaini et al., 2024)，LAION 只发布 URL、不做逐条人工审核 (Schuhmann et al., 2022)。数据集生命周期
-   中的价值判断会进入模型，也应进入文档 (Paullada et al., 2021; Gebru et al., 2021; Bender & Friedman, 2018)。
-   法律与伦理边界见 `data-ethics-and-governance.md` 与 `data-protection-by-region.md`。
+9. **Data licensing and copyright are part of the dataset, not something to think about after the data arrive.**
+   The boundaries of The Pile, LAION-5B, and Dolma all point to the same thing: being openly available does not mean rights are cleared item by item, and web content carries copyright and safety risks
+   (Gao et al., 2021; Soldaini et al., 2024); LAION releases only URLs and does no item-by-item human review (Schuhmann et al., 2022). Value judgments across the dataset lifecycle
+   enter the model and should also enter the documentation (Paullada et al., 2021; Gebru et al., 2021; Bender & Friedman, 2018).
+   For legal and ethical boundaries see `data-ethics-and-governance.md` and `data-protection-by-region.md`.
 
-## 给建议时怎么用
+## How to use this when giving advice
 
-**用户问“这个预训练/图文数据集靠不靠谱”**
-- 先看数据文档：来源构成、子集、过滤与去重、语言与领域覆盖、许可、版本与快照日期 (Gao et al., 2021; Soldaini et al.,
-  2024; Schuhmann et al., 2022)；文档字段不全就按缺失处理【经验】。
-- 对“开放语料”别默认已清权：开放可得不等于逐条许可 (Gao et al., 2021; Schuhmann et al., 2022; Soldaini et al.,
-  2024)，法务问题转 `data-ethics-and-governance.md` 与 `data-protection-by-region.md`。
-- 检查覆盖是否匹配你的目标语言、领域与人群；网络语料不是总体样本 (Bender et al., 2021; Paullada et al., 2021)。
-- LAION 类只含 URL 的数据集要查链接失效、快照与安全过滤 (Schuhmann et al., 2022)；训练前固定一份可复现的快照【经验】。
+**The user asks “Is this pretraining / image–text dataset reliable?”**
+- Read the data documentation first: source composition, subsets, filtering and deduplication, language and domain coverage, license, version and snapshot date (Gao et al., 2021; Soldaini et al.,
+  2024; Schuhmann et al., 2022); if documentation fields are missing, treat them as missing [Experience].
+- Do not assume “open corpora” have cleared rights: open availability is not item-by-item licensing (Gao et al., 2021; Schuhmann et al., 2022; Soldaini et al.,
+  2024); for legal questions refer to `data-ethics-and-governance.md` and `data-protection-by-region.md`.
+- Check whether coverage matches your target language, domain, and population; web corpora are not population samples (Bender et al., 2021; Paullada et al., 2021).
+- For URL-only datasets such as LAION, check link rot, snapshots, and safety filtering (Schuhmann et al., 2022); fix a reproducible snapshot before training [Experience].
 
-**用户问“榜单分数能不能信 / 该用哪个 benchmark 评测”**
-- 先查构念：这个基准测的是知识记忆、推理还是任务迁移？题目来自哪里？ (Hendrycks et al., 2020; Wang et al., 2018;
+**The user asks “Can I trust leaderboard scores / which benchmark should I use?”**
+- Check the construct first: does this benchmark measure knowledge recall, reasoning, or task transfer? Where do the items come from? (Hendrycks et al., 2020; Wang et al., 2018;
   Rajpurkar et al., 2016)
-- 查污染与泄漏：训练语料是否可能含测试样本，是否报告过去污染流程 (Sainz et al., 2023; Kaufman et al., 2012;
-  Kapoor & Narayanan, 2023)；不要只凭“我没看到”就断言干净。
-- 查标签：抽样人工复核、估计错误率，报告修正前后结果 (Northcutt et al., 2021) 与标注分歧 (Plank, 2022)。
-- 静态单一榜单会饱和：多基准、人类基线与动态/对抗评测并用 (Wang et al., 2018; Kiela et al., 2021)；这是测量而非
-  排名问题 (Jacobs & Wallach, 2021)。
-- 把“分数”限定在基准分布内：MMLU 这类分数不能直接外推为真实任务能力 (Hendrycks et al., 2020)。
+- Check contamination and leakage: could the training corpus contain test items, and was a contamination procedure reported? (Sainz et al., 2023; Kaufman et al., 2012;
+  Kapoor & Narayanan, 2023); do not claim cleanliness just because “I didn't see it.”
+- Check the labels: sample human re-verification, estimate the error rate, and report results before and after correction (Northcutt et al., 2021) and annotation disagreement (Plank, 2022).
+- A single static leaderboard saturates: combine multiple benchmarks, human baselines, and dynamic/adversarial evaluation (Wang et al., 2018; Kiela et al., 2021); this is a measurement issue, not a
+  ranking issue (Jacobs & Wallach, 2021).
+- Confine “scores” to the benchmark distribution: a score like MMLU cannot be directly extrapolated to real task ability (Hendrycks et al., 2020).
 
-**用户要构建标注数据集 / RLHF 偏好数据**
-- 写清标注手册、标注者是谁、如何培训与抽检；给标注者足够信息、保留“不确定”选项 (Snow et al., 2008; Ouyang et al.,
-  2022; Bai et al., 2022)。
-- 用多标注者与一致性指标（Cohen, 1960; Hayes & Krippendorff, 2007），但别把一致性当正确性；多解任务保留标注分布
-  而不是用多数票压平 (Plank, 2022)。
-- 需要专业判断的任务别用众包替代专家：Snow et al. (2008) 的结论限于普通分类与情感类任务。
-- 发布数据卡/数据说明书：Gebru et al. (2021)、Bender & Friedman (2018)、Pushkarna et al. (2022)；记录来源、标注者、
-  用途限制与已知偏差。
-- 数据工作被低估会引发“数据级联”：上游的抽样与标注问题会在下游放大 (Sambasivan et al., 2021)。
+**The user wants to build an annotated dataset / RLHF preference data**
+- Write down the annotation manual, who the annotators are, and how they are trained and spot-checked; give annotators enough information and keep an “uncertain” option (Snow et al., 2008; Ouyang et al.,
+  2022; Bai et al., 2022).
+- Use multiple annotators and agreement metrics (Cohen, 1960; Hayes & Krippendorff, 2007), but do not treat agreement as correctness; for tasks with multiple valid answers, keep the annotation distribution
+  instead of flattening it with majority vote (Plank, 2022).
+- Do not replace experts with crowdsourcing for tasks requiring professional judgment: Snow et al. (2008) is limited to ordinary classification and sentiment tasks.
+- Publish a data card / data statement: Gebru et al. (2021), Bender & Friedman (2018), Pushkarna et al. (2022); record sources, annotators,
+  use limits, and known bias.
+- Underestimating data work causes “data cascades”: upstream sampling and annotation problems amplify downstream (Sambasivan et al., 2021).
 
-**用户问“数据配比、清洗、筛选怎么做”**
-- 先固定计算与评测预算，再比较过滤、去重、相似度分数等策略 (Gadre et al., 2023)；不要在预算不同的结果之间比较。
-- 去重先做（文档级与近似重复），再做质量与安全过滤；记录每一步阈值与保留数量 (Soldaini et al., 2024;
-  Gao et al., 2021)【经验】。
-- 配比按来源与验证集做消融，写进数据卡；没有万能配方 (Zha et al., 2023)【经验】。
-- 合成数据与“数据墙”不在本文献表内，系统结论仍初步；不要把合成数据当作“免费的规模扩张”【经验】。
-- 若讨论“是不是越多越好”，转到 `data-quantity-vs-quality.md`（缩放律、剪枝与数据受限训练）。
+**The user asks “How should I set data mixtures, cleaning, and filtering?”**
+- Fix the compute and evaluation budget first, then compare filtering, deduplication, similarity-score strategies, etc. (Gadre et al., 2023); do not compare results obtained with different budgets.
+- Deduplicate first (document-level and near-duplicate), then run quality and safety filtering; record each step's thresholds and retained counts (Soldaini et al., 2024;
+  Gao et al., 2021) [Experience].
+- Tune mixture ratios by source against the validation set, run ablations, and write them into the data card; there is no universal recipe (Zha et al., 2023) [Experience].
+- Synthetic data and the “data wall” are outside this reference list, and systematic conclusions remain preliminary; do not treat synthetic data as “free scale” [Experience].
+- If the discussion is “is more better”, move to `data-quantity-vs-quality.md` (scaling laws, pruning, and data-constrained training).
 
-## 常见误区
+## Common misconceptions
 
-| 常见说法 | 学科内怎么看 | 依据 |
+| Common claim | How the field sees it | Basis |
 |---|---|---|
-| 语料规模大就代表真实世界 | 覆盖由来源、过滤与去重决定；网络文本不是人口或语言的随机样本 | (Bender et al., 2021; Paullada et al., 2021) |
-| Common Crawl 就是“整个互联网” | 受抓取、robots、站点与过滤影响；构建者还会做语言识别、质量与安全过滤 | (Schuhmann et al., 2022; Soldaini et al., 2024) |
-| 众包标注一定不如专家 | 分类、情感、抽取式任务上多数投票可接近专家，但要冗余与质控 | (Snow et al., 2008; Rajpurkar et al., 2016) |
-| 标注一致性高就说明标对了 | kappa/alpha 测一致不测正确；多解任务尤其如此 | (Cohen, 1960; Hayes & Krippendorff, 2007; Plank, 2022) |
-| 测试集标签是金标准 | 常用基准测试集存在显著标签错误，修正会改变排名 | (Northcutt et al., 2021) |
-| 榜单分数高 = 模型能力强 | 基准有构念覆盖、饱和、污染与标签噪声；要带测量效度视角 | (Hendrycks et al., 2020; Wang et al., 2018; Sainz et al., 2023; Jacobs & Wallach, 2021) |
-| RLHF 的偏好就是“人类价值观” | 是特定标注者、准则与评估协议下的偏好样本 | (Ouyang et al., 2022; Bai et al., 2022; Plank, 2022) |
-| 模型没见过测试集，所以没污染 | 污染可能来自预训练语料、近重复与间接泄漏；要检测并报告 | (Sainz et al., 2023; Kaufman et al., 2012; Kapoor & Narayanan, 2023) |
-| 数据越多越好 | 质量、筛选与配比往往更关键；DataComp 在固定预算下比较策展方法 | (Gadre et al., 2023) |
-| 开源语料没有版权问题 | 开放可得不等于逐条清权；只含 URL 的数据集还会链接失效 | (Gao et al., 2021; Schuhmann et al., 2022; Soldaini et al., 2024) |
+| Large corpus scale means it represents the real world | Coverage is determined by sources, filtering, and deduplication; web text is not a random sample of people or language | (Bender et al., 2021; Paullada et al., 2021) |
+| Common Crawl is “the whole internet” | It is shaped by crawling, robots, sites, and filtering; builders also run language identification, quality, and safety filtering | (Schuhmann et al., 2022; Soldaini et al., 2024) |
+| Crowdsourced annotation is always worse than experts | Majority voting approaches experts on classification, sentiment, and extraction tasks, but needs redundancy and quality control | (Snow et al., 2008; Rajpurkar et al., 2016) |
+| High annotation agreement means the labels are right | kappa/alpha measure agreement, not correctness — especially for tasks with multiple valid answers | (Cohen, 1960; Hayes & Krippendorff, 2007; Plank, 2022) |
+| Test-set labels are gold | Common benchmark test sets contain substantial label errors; correcting them changes rankings | (Northcutt et al., 2021) |
+| High leaderboard score = strong model capability | Benchmarks have construct coverage, saturation, contamination, and label noise; bring a measurement-validity lens | (Hendrycks et al., 2020; Wang et al., 2018; Sainz et al., 2023; Jacobs & Wallach, 2021) |
+| RLHF preferences are “human values” | They are a preference sample from particular annotators, guidelines, and evaluation protocols | (Ouyang et al., 2022; Bai et al., 2022; Plank, 2022) |
+| The model never saw the test set, so there is no contamination | Contamination can come from pretraining corpora, near-duplicates, and indirect leakage; detect and report it | (Sainz et al., 2023; Kaufman et al., 2012; Kapoor & Narayanan, 2023) |
+| More data is always better | Quality, filtering, and mixtures often matter more; DataComp compares curation methods under a fixed budget | (Gadre et al., 2023) |
+| Open-source corpora have no copyright issues | Open availability is not item-by-item clearance; URL-only datasets also suffer link rot | (Gao et al., 2021; Schuhmann et al., 2022; Soldaini et al., 2024) |
 
-## 争议与前沿
+## Controversies and frontiers
 
-- **基准污染有多严重**：Sainz et al. (2023) 主张对每个基准报告污染；具体污染率取决于能否拿到训练语料，检测方法也
-  不统一。“静态基准还能不能用”没有共识。
-- **动态基准是不是解法**：Kiela et al. (2021) 主张人在回路的对抗式评测；代价是持续人工投入，且对抗样本最终也会被
-  模型适应。静态基准的支持者则强调可复现与可比性。
-- **标签“错误”还是“多解”**：Northcutt et al. (2021) 把分歧当可纠正的错误，Plank (2022) 把它当应保留的分布；对
-  事实型任务前者更适用，对主观任务后者更适用，尚无统一评估标准。
-- **数据配比与合成数据**：DataComp (Gadre et al., 2023) 是图像—文本对比学习的受控实验；语言模型的配比、合成数据
-  收益与“数据墙”在文献表内缺少系统证据，属前沿，结论只能算初步。
-- **RLHF 偏好的普适性**：Bai et al. (2022) 与 Ouyang et al. (2022) 的偏好数据来自特定标注群体，跨文化、跨语言的
-  稳定性仍是开放问题。
+- **How bad is benchmark contamination**: Sainz et al. (2023) argue that contamination should be reported for every benchmark; the actual contamination rate depends on access to the training corpus, and detection methods are
+  not standardized. There is no consensus on “can static benchmarks still be used?”
+- **Are dynamic benchmarks the solution**: Kiela et al. (2021) argue for human-in-the-loop adversarial evaluation; the cost is continuous human effort, and models eventually adapt to adversarial examples as well. Defenders of static benchmarks emphasize reproducibility and comparability.
+- **Label “error” or “variation”**: Northcutt et al. (2021) treat disagreement as correctable error, while Plank (2022) treats it as a distribution to preserve;
+  the former fits factual tasks better, the latter subjective tasks, and there is no unified evaluation standard.
+- **Data mixtures and synthetic data**: DataComp (Gadre et al., 2023) is a controlled experiment on image–text contrastive learning; systematic evidence on language-model mixtures, synthetic-data returns,
+  and the “data wall” is missing from the reference list — this is frontier work, and conclusions can only be preliminary.
+- **Universality of RLHF preferences**: preference data in Bai et al. (2022) and Ouyang et al. (2022) come from specific annotator groups; cross-cultural and cross-lingual
+  stability remains an open question.
 
-## 引用边界
+## Citation boundaries
 
-- Gao et al. (2021)：arXiv 年份按 2021（种子常写 2020）；The Pile 含网络内容，偏差与版权争议都在；组成数字只属该版本。
-- Schuhmann et al. (2022)：LAION-5B 只发布 URL、不含原图，无逐条人工审核；链接失效、安全过滤与版权问题不能由
-  “开放”一词掩盖。
-- Soldaini et al. (2024)：Dolma 以英文为主；过滤器与去重策略会改变语料构成；未逐一核对版权与许可。
-- Deng et al. (2009)：ImageNet 的类别体系与图片来源（搜索引擎、Flickr）带当时的选择偏差；不等于今天的图像分布。
-- Lin et al. (2014)：COCO 以日常物体与场景为主，不覆盖医学、遥感等专业影像；划分版本会更新。
-- Snow et al. (2008)：任务以分类、情感等为主，依赖众包平台与任务设计；不能推广到需要专业判断的标注。
-- Rajpurkar et al. (2016)：SQuAD 基于维基百科、语言受限；精确匹配与词重叠存在标注与答案歧义。
-- Wang et al. (2018)：GLUE 后来饱和并出现版本更新（SuperGLUE）；构念覆盖有限；年份按表为 2018（ICLR 2019 常被引作 2019）。
-- Hendrycks et al. (2020)：年份按 arXiv 为 2020（ICLR 2021 常被引作 2021）；题目来自考试与教材，知识记忆与推理混杂。
-- Ouyang et al. (2022)、Bai et al. (2022)：arXiv 预印本；依赖大量人工标注与特定标注者，偏好评估主观。
-- Northcutt et al. (2021)：错误率是统计估计而非逐条核验；主要针对分类基准，不直接外推到生成式模型。
-- Sainz et al. (2023)：只谈污染，不评估能力；检测依赖基准与训练语料的可获得性。
-- Kiela et al. (2021)：依赖持续人工投入；对抗数据会被模型再次适应。
-- Gadre et al. (2023)：结论针对图像—文本对比学习，不自动适用于语言模型。
-- Plank (2022)：立场/综述文，不提供统一的多标注建模方法；Paullada et al. (2021) 是综述，不提供统一量化指标。
-- Bender et al. (2021)：立场性论文，不是对所有大模型用途的否定。
-- Jacobs & Wallach (2021)：讨论的是公平性测量的构念效度，不是基准设计的操作手册。
+- Gao et al. (2021): arXiv year taken as 2021 (seeds often write 2020); The Pile contains web content, with both bias and copyright controversies; the composition numbers apply only to that version.
+- Schuhmann et al. (2022): LAION-5B releases only URLs, not original images, and has no item-by-item human review; link rot, safety filtering, and copyright issues cannot be masked by
+  the word “open”.
+- Soldaini et al. (2024): Dolma is English-dominant; filters and deduplication strategies change corpus composition; copyright and licenses were not checked item by item.
+- Deng et al. (2009): ImageNet's category system and image sources (search engines, Flickr) carry the selection bias of their time; not equal to today's image distribution.
+- Lin et al. (2014): COCO is mostly everyday objects and scenes, not covering professional imagery such as medical or remote sensing; split versions get updated.
+- Snow et al. (2008): tasks are mainly classification and sentiment, relying on the crowdsourcing platform and task design; cannot be generalized to annotation requiring professional judgment.
+- Rajpurkar et al. (2016): SQuAD is Wikipedia-based and language-limited; exact match and token overlap carry annotation and answer ambiguity.
+- Wang et al. (2018): GLUE later saturated and saw a version update (SuperGLUE); construct coverage is limited; the year follows the table's 2018 (ICLR 2019 is often cited as 2019).
+- Hendrycks et al. (2020): the year follows arXiv's 2020 (ICLR 2021 is often cited as 2021); items come from exams and textbooks, mixing knowledge recall and reasoning.
+- Ouyang et al. (2022), Bai et al. (2022): arXiv preprints; depend on large amounts of human annotation and particular annotators; preference evaluation is subjective.
+- Northcutt et al. (2021): error rates are statistical estimates, not item-by-item verification; focused on classification benchmarks, not directly extrapolated to generative models.
+- Sainz et al. (2023): only about contamination, not capability; detection depends on the availability of benchmarks and training corpora.
+- Kiela et al. (2021): depends on continuous human effort; adversarial data are re-adapted to by models.
+- Gadre et al. (2023): conclusions concern image–text contrastive learning and do not automatically apply to language models.
+- Plank (2022): a position/review paper, not providing a unified multi-annotation modeling method; Paullada et al. (2021) is a review and does not provide unified quantitative metrics.
+- Bender et al. (2021): a position paper, not a rejection of all large-model uses.
+- Jacobs & Wallach (2021): discusses construct validity for fairness measurement, not an operations manual for benchmark design.

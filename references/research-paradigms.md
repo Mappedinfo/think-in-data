@@ -1,162 +1,147 @@
-# 研究范式与学科地图：数据研究的范式、框架、流程、数据、方法、指标
+# Research paradigms and the disciplinary map: paradigms, frameworks, workflows, data, methods, and metrics in data research
 
-这是跨学科的数据研究方法地图：回答「数据研究有哪些范式与传统、用什么框架、走什么流程、用什么数据与方法、
-按什么指标评价」。用户问「数据科学 / 数据治理 / 数据伦理各在做什么」「一个数据研究的完整流程」「怎么评数据
-质量」时读。逐维案例解析见 GIStudioNote 的 [数据研究范式与学科地图](https://notes.gistudio.xyz/think/research-map-data)。
+This is a cross-disciplinary map of data research methods: it answers “what paradigms and traditions does data research have, what frameworks does it use, what workflow does it follow, what data and methods does it use, and by what metrics is it evaluated.” Read it when the user asks “What do data science, data governance, and data ethics each actually do?”, “What does a complete data research workflow look like?”, or “How should data quality be assessed?” For the dimension-by-dimension case analysis, see the GIStudioNote [Data research paradigms and the disciplinary map](https://notes.gistudio.xyz/think/research-map-data).
 
-## 核心观点
+## Core claims
 
-1. **数据不是「收集」来的，是被制造出来的；范式决定「什么算数据」。** 统计看数据是测量的样本，数据工程看它是流水线上的记录，批判数据研究看它是制度、平台与权力的铭刻，数据治理看它是受规则约束的资产；「原始数据」（raw data）是矛盾修辞，
-   采集、整理、标注、呈现每一步都在做选择 (Gitelman, 2013; Kitchin, 2014a; Borgman, 2015; Leonelli, 2016)。看数据集先问：在哪个范式下、谁造的、为谁造、哪些选择被做掉了。证据强度：概念性文献与科学史案例的共识。
-2. **测量先于数据：构念（construct）与构念效度决定变量能支持什么推断。** 四种标度决定什么统计有意义 (Stevens, 1946)；信度高不等于有效，效度看测量在名义网络中与理论构念及预测是否一致 (Cronbach & Meehl, 1955)；
-   选哪个指标本身是价值判断，公平性测量也要用效度评估 (Jacobs & Wallach, 2021)。同名变量不保证同构念：先问「这个构念是什么」，再谈数据质量。
-3. **数据的价值在生命周期整条链上决定，而不是在采集那一刻。** 数据价值取决于持续的管理、文档与社群实践 (Borgman, 2015; Leonelli, 2016)；数据管理计划覆盖全周期 (Michener, 2015)；机器学习的数据收集可拆为获取、标注与改进 (Roh et al., 2021)，
-   数据集全生命周期的价值判断会进入模型 (Paullada et al., 2021)。证据强度：信息学与数据管理领域共识。
-4. **质量是多维的「适合使用」，偏差与泄漏常来自流程而不是模型。** 质量除准确性外还包括完整性、一致性、时效性、可解释性与可访问性 (Wang & Strong, 1996)，评估与改进要有流程与治理 (Batini et al., 2009)，模型性能上界由数据质量决定 (Jain et al., 2020)；
-   总调查误差来自代表性（抽样、覆盖、无回答、调整）与测量 (Groves & Lyberg, 2010)；上游的数据与情境缺失会复合放大 (Sambasivan et al., 2021)；泄漏让离线评估严重高估 (Kaufman et al., 2012; Kapoor & Narayanan, 2023)。
-5. **数据是权力、伦理与合规对象：能不能收、用、共享、出境，由保护法与许可共同决定。** 计数、分类与算法嵌在权力结构中 (D'Ignazio & Klein, 2020)，平台把人类经验变成行为预测资产 (Zuboff, 2019)，轨迹高度独特、匿名化挡不住重识别 (de Montjoye et al., 2013)；
-   中国以个人信息保护法与数据安全法为底线 (个人信息保护法, 2021; 数据安全法, 2021)，欧盟以 GDPR 为基线，全球已有大量司法辖区立法 (GDPR, 2016; Greenleaf, 2021)。合规是数据规格的一部分，不是附录。
-6. **可复现是数据研究的底线：数据、代码、版本、文档与引用链条要完整。** FAIR 要求可发现、可访问、可互操作、可复用 (Wilkinson et al., 2016)；研究者自由度足以制造假阳性 (Simmons et al., 2011; Gelman & Loken, 2014)，预注册把验证性与探索性分开 (Nosek et al., 2018)，
-   可复现科学需要从设计到激励的系统改革 (Munafò et al., 2017)；可复现性分方法、结果、推断三层 (Goodman et al., 2016)。
-7. **没有单一「最好的范式」：问题类型决定传统、框架与指标的组合，跨范式要显式说明。** 问总体推断用统计与总调查误差 (Groves & Lyberg, 2010)，问构念用测量效度 (Cronbach & Meehl, 1955)，问流程与性能用 data-centric AI (Zha et al., 2023)，
-   问谁被排除用批判数据研究 (D'Ignazio & Klein, 2020)，问合法与问责用治理与合规 (Khatri & Brown, 2010; Floridi & Taddeo, 2016)，问复用用科学数据管理 (Wilkinson et al., 2016)。证据强度：本文件的综合框架【经验】。
+1. **Data are not “collected”; they are made, and the paradigm decides what counts as data.** Statistics treats data as a sample of measurements, data engineering as records on a production line, critical data studies as inscriptions of institutions, platforms, and power, and data governance as assets constrained by rules; “raw data” is an oxymoron, because collection, curation, annotation, and presentation each make choices (Gitelman, 2013; Kitchin, 2014a; Borgman, 2015; Leonelli, 2016). Before examining a dataset, ask: under which paradigm was it made, by whom, for whom, and which choices have already been made for you? Evidence strength: consensus across conceptual literature and history-of-science cases.
+2. **Measurement precedes data: the construct and construct validity determine what inferences a variable can support.** The four scales determine which statistics are meaningful (Stevens, 1946); high reliability does not equal validity, and validity asks whether a measure agrees with theoretical constructs and predictions in a nomological network (Cronbach & Meehl, 1955); choosing a metric is itself a value judgment, and fairness measurement must also be evaluated for validity (Jacobs & Wallach, 2021). Variables with the same name are not guaranteed to be the same construct: ask “what construct is this?” before talking about data quality.
+3. **The value of data is determined along the whole lifecycle chain, not at the moment of collection.** Value depends on sustained management, documentation, and community practice (Borgman, 2015; Leonelli, 2016); data management plans cover the full cycle (Michener, 2015); data collection for machine learning can be decomposed into acquisition, annotation, and improvement (Roh et al., 2021), and value judgments across the dataset lifecycle enter the model (Paullada et al., 2021). Evidence strength: consensus in information science and data management.
+4. **Quality is multidimensional “fitness for use”, and bias and leakage usually come from the pipeline, not the model.** Quality includes completeness, consistency, timeliness, interpretability, and accessibility in addition to accuracy (Wang & Strong, 1996); assessment and improvement require process and governance (Batini et al., 2009); data quality sets the upper bound on model performance (Jain et al., 2020); total survey error comes from representation (sampling, coverage, nonresponse, adjustment) and measurement (Groves & Lyberg, 2010); missing upstream data and context compound and amplify (Sambasivan et al., 2021); leakage makes offline evaluation severely optimistic (Kaufman et al., 2012; Kapoor & Narayanan, 2023).
+5. **Data are an object of power, ethics, and compliance: whether you may collect, use, share, or export them is jointly determined by protection law and licenses.** Counting, classification, and algorithms are embedded in power structures (D'Ignazio & Klein, 2020); platforms turn human experience into behavioral prediction assets (Zuboff, 2019); trajectories are highly unique and anonymization cannot stop re-identification (de Montjoye et al., 2013); China sets its baseline with the Personal Information Protection Law (PIPL, 2021) and the Data Security Law (DSL, 2021), the EU uses GDPR as its baseline, and jurisdictions worldwide have legislated (GDPR, 2016; Greenleaf, 2021). Compliance is part of the data specification, not an appendix.
+6. **Reproducibility is the floor for data research: data, code, versions, documentation, and the citation chain must be complete.** FAIR requires data to be findable, accessible, interoperable, and reusable (Wilkinson et al., 2016); researcher degrees of freedom are enough to manufacture false positives (Simmons et al., 2011; Gelman & Loken, 2014), preregistration separates confirmatory from exploratory research (Nosek et al., 2018), reproducible science requires systemic reform from design to incentives (Munafò et al., 2017), and reproducibility has three layers — methods, results, and inference (Goodman et al., 2016).
+7. **There is no single “best paradigm”: the problem type determines the combination of tradition, framework, and metrics, and moving across paradigms must be made explicit.** For population inference use statistics and total survey error (Groves & Lyberg, 2010); for constructs use measurement validity (Cronbach & Meehl, 1955); for process and performance use data-centric AI (Zha et al., 2023); for who is excluded use critical data studies (D'Ignazio & Klein, 2020); for legality and accountability use governance and compliance (Khatri & Brown, 2010; Floridi & Taddeo, 2016); for reuse use scientific data management (Wilkinson et al., 2016). Evidence strength: the integrative framework of this file [Experience].
 
-## 学科地图速览
+## Discipline map at a glance
 
-| 维度 | 速览 |
+| Dimension | At a glance |
 |---|---|
-| 主导范式 | 统计推断 · 测量与心理计量 · 数据工程 / data-centric AI · 批判数据研究 · 治理与合规 · 科学数据管理 |
-| 研究框架 | 数据生命周期 · FAIR · Datasheets / Data Statements / Data Cards · 质量维度 · 总调查误差 · 构念效度 · 数据集七问 · 分法域合规 |
-| 典型流程 | 用途 → 构念与规格 → 抽样/采集 → 标注/清洗 → 文档/版本 → 分析/建模 → 评价/审计 → 共享/归档/治理 |
-| 常用数据 | 调查/实验 · 行政记录 · 传感器/遥感 · 网络/文本/图像 · 模拟 · AI 语料/基准 · 城市/地理空间 |
-| 常用方法 | 抽样调查 · 测量效度 · EDA · 统计推断 · ML/DL · 因果推断 · 数据审计 · 基准评测 · DPIA |
-| 数据处理 | 清洗/去重 · 缺失机制 · 标准化 · 记录链接 · 标注一致性 · 增强/合成 · 脱敏/差分隐私 · 版本快照 |
-| 评价指标 | 质量维度 · 覆盖/代表性 · 标注一致性与标签错误 · 基准分数 · 公平性 · 可复现 · FAIR · 合规 |
+| Dominant paradigms | Statistical inference · Measurement and psychometrics · Data engineering / data-centric AI · Critical data studies · Governance and compliance · Scientific data management |
+| Research frameworks | Data lifecycle · FAIR · Datasheets / Data Statements / Data Cards · Quality dimensions · Total survey error · Construct validity · Seven questions for a dataset · Jurisdiction-specific compliance |
+| Typical workflow | Purpose → construct and spec → sampling/collection → annotation/cleaning → documentation/versioning → analysis/modeling → evaluation/audit → sharing/archiving/governance |
+| Common data | Surveys/experiments · Administrative records · Sensors/remote sensing · Web/text/images · Simulation · AI corpora/benchmarks · Urban/geospatial |
+| Common methods | Sampling surveys · Measurement validity · EDA · Statistical inference · ML/DL · Causal inference · Data audit · Benchmark evaluation · DPIA |
+| Data processing | Cleaning/deduplication · Missingness mechanisms · Standardization · Record linkage · Annotation agreement · Augmentation/synthesis · De-identification/differential privacy · Version snapshots |
+| Evaluation metrics | Quality dimensions · Coverage/representativeness · Annotation agreement and label errors · Benchmark scores · Fairness · Reproducibility · FAIR · Compliance |
 
-## 范式与传统
+## Paradigms and traditions
 
-| 传统 | 核心假设 | 典型问题 | 代表引用 | 局限 |
+| Tradition | Core assumption | Typical question | Representative citations | Limitations |
 |---|---|---|---|---|
-| 统计与数据科学推断 | 总体、样本与不确定性可用概率模型刻画；数据分析是独立方法论 | 样本能推到谁？效应多大？模型假设成立吗？ | (Hand, 2008; Tukey, 1962; Donoho, 2017) | 常默认抽样框与测量质量；对非概率大数据与非抽样误差覆盖弱 (Groves & Lyberg, 2010) |
-| 测量理论与心理计量 | 构念先于变量；效度靠名义网络；信度 ≠ 效度；标度决定运算 | 变量测的是构念还是代理？指标有效吗？ | (Stevens, 1946; Cronbach & Meehl, 1955; Jacobs & Wallach, 2021) | 偏心理与社科测量；每个构念单独做效度检验；不覆盖大规模语料工程 |
-| 数据工程与 data-centric AI | 模型性能上界由数据决定；采集、标注、清洗、文档是可工程化流程 | 数据怎么采、标、筛？质量与规模的边际收益？ | (Roh et al., 2021; Zha et al., 2023; Jain et al., 2020) | 常以基准性能为判据；对权力、伦理与法域差异着墨少【经验】 |
-| 批判数据研究与数据正义 | 数据被制度、平台与权力塑造；谁被记录、如何分类是政治问题 | 谁被排除？分类与指标服务谁？数据主权归谁？ | (Kitchin, 2014a; D'Ignazio & Klein, 2020; Zuboff, 2019; Birhane, 2020; Carroll et al., 2020) | 规范性与理论性强，常缺可操作指标与因果证据；不能替代技术质量评估 |
-| 数据治理、伦理与合规 | 数据使用受法律、伦理与组织问责约束；合规是数据规格的一部分 | 能不能收、用、共享、出境？合法性基础与许可？谁负责？ | (Floridi & Taddeo, 2016; Khatri & Brown, 2010; 个人信息保护法, 2021; GDPR, 2016) | 法规因地而异且会修订 (Greenleaf, 2021)；合规 ≠ 伦理，合法不必然正当【经验】 |
-| 科学数据管理与可复现 | 数据是需长期治理的基础设施；可发现、可访问、可互操作、可复用 | 怎么存、引用、复现？数据管理计划怎么写？ | (Borgman, 2015; Wilkinson et al., 2016; Munafò et al., 2017; Michener, 2015) | FAIR 是原则非认证；复现还受激励与出版制度约束 (Munafò et al., 2017) |
+| Statistical and data-science inference | Population, sample, and uncertainty can be captured by probability models; data analysis is a distinct methodology | Whom can the sample generalize to? How large is the effect? Do model assumptions hold? | (Hand, 2008; Tukey, 1962; Donoho, 2017) | Often assumes sampling-frame and measurement quality; weak on non-probability big data and non-sampling error (Groves & Lyberg, 2010) |
+| Measurement theory and psychometrics | Construct precedes variable; validity rests on a nomological network; reliability ≠ validity; scale determines admissible operations | Does the variable measure the construct or a proxy? Is the metric valid? | (Stevens, 1946; Cronbach & Meehl, 1955; Jacobs & Wallach, 2021) | Biased toward psychological and social-science measurement; validity must be tested construct by construct; does not cover large-scale corpus engineering |
+| Data engineering and data-centric AI | Data sets the upper bound on model performance; collection, annotation, cleaning, and documentation are engineerable processes | How to collect, label, and filter data? What are the marginal returns of quality and scale? | (Roh et al., 2021; Zha et al., 2023; Jain et al., 2020) | Often uses benchmark performance as the criterion; says little about power, ethics, and jurisdictional differences [Experience] |
+| Critical data studies and data justice | Data are shaped by institutions, platforms, and power; who is counted and how categories are defined are political questions | Who is excluded? Whom do classifications and metrics serve? Who holds data sovereignty? | (Kitchin, 2014a; D'Ignazio & Klein, 2020; Zuboff, 2019; Birhane, 2020; Carroll et al., 2020) | Strongly normative and theoretical, often lacking operational metrics and causal evidence; cannot replace technical quality assessment |
+| Data governance, ethics, and compliance | Data use is constrained by law, ethics, and organizational accountability; compliance is part of the data spec | May it be collected, used, shared, exported? What is the legal basis and license? Who is accountable? | (Floridi & Taddeo, 2016; Khatri & Brown, 2010; PIPL, 2021; GDPR, 2016) | Rules vary by jurisdiction and are amended (Greenleaf, 2021); compliance ≠ ethics, and legality is not necessarily legitimacy [Experience] |
+| Scientific data management and reproducibility | Data are infrastructure requiring long-term stewardship; findable, accessible, interoperable, reusable | How to store, cite, and reproduce? How to write a data management plan? | (Borgman, 2015; Wilkinson et al., 2016; Munafò et al., 2017; Michener, 2015) | FAIR is a principle, not a certification; reproducibility is also constrained by incentives and publishing institutions (Munafò et al., 2017) |
 
-## 研究框架
+## Research frameworks
 
-1. **数据生命周期（data lifecycle）**：采集 → 处理/标注 → 分析 → 共享 → 重用 → 归档；价值与风险在整条链上决定 (Borgman, 2015; Leonelli, 2016; Paullada et al., 2021)；
-   数据管理计划覆盖全周期 (Michener, 2015)；Roh et al. (2021) 把数据收集拆为获取、标注与改进。
-2. **FAIR 原则**：可发现、可访问、可互操作、可复用，含持久标识符、元数据、开放许可与溯源 (Wilkinson et al., 2016)；原住民数据治理补充 CARE（集体利益、控制权、责任、伦理）(Carroll et al., 2020)。FAIR 是原则不是认证。
-3. **数据集文档**：Datasheets 记动机、构成、采集、清洗、用途、分发与维护 (Gebru et al., 2021)；Data Statements 记语言变体、说话人与标注者特征、用途限制 (Bender & Friedman, 2018)；
-   Data Cards 记来源、代表性、公平性与使用边界 (Pushkarna et al., 2022)；Croissant 是机器可读元数据 (Akhtar et al., 2024)；模型侧对应模型卡 (Mitchell et al., 2019)。
-4. **质量维度与总调查误差**：质量按内在、情境、表征、可及四类与准确 / 完整 / 一致 / 时效 / 可解释 / 可访问逐维评估 (Wang & Strong, 1996; Batini et al., 2009; Jain et al., 2020)；
-   总调查误差 = 代表性（抽样、覆盖、无回答、调整）+ 测量（问卷、受访者、访谈员、处理）(Groves & Lyberg, 2010)，配合缺失机制 MCAR / MAR / MNAR 判断 (Rubin, 1976; Little & Rubin, 2019)。
-5. **构念效度与「数据集七问」**：构念效度看名义网络与预测关系 (Cronbach & Meehl, 1955)；「数据集七问」把审计压成七问——谁造、样本是谁、变量怎么测、怎么采标洗、
-   质量哪几维有证据、能支持什么推断、怎么复现与引用（见 SKILL.md 招牌模板；Gebru et al., 2021; Groves & Lyberg, 2010; Wilkinson et al., 2016）。
-6. **数据保护合规（主要法域）**：中国看个人信息保护法与数据安全法 (个人信息保护法, 2021; 数据安全法, 2021)；欧盟 GDPR (GDPR, 2016)；英国 DPA 2018 与 OGL 3.0 (DPA 2018, 2018; OGL 3.0, 2014)；
-   美国联邦无统一隐私法，看 HIPAA 等部门法与州法 CCPA (HIPAA, 1996; CCPA, 2018)；日本 APPI 与 PDL 1.0 (APPI, 2003; PDL 1.0, 2024)；香港 PDPO 与 DATA.GOV.HK 条款 (PDPO, 1995; DATA.GOV.HK Terms, 2025)。
-   规则以官方最新文本为准；细节见 `data-protection-by-region.md`。
+1. **Data lifecycle**: collection → processing/annotation → analysis → sharing → reuse → archiving; value and risk are determined along the whole chain (Borgman, 2015; Leonelli, 2016; Paullada et al., 2021); data management plans cover the full cycle (Michener, 2015); Roh et al. (2021) decompose data collection into acquisition, annotation, and improvement.
+2. **FAIR principles**: findable, accessible, interoperable, reusable, including persistent identifiers, metadata, open licenses, and provenance (Wilkinson et al., 2016); Indigenous data governance adds CARE (collective benefit, authority to control, responsibility, ethics) (Carroll et al., 2020). FAIR is a principle, not a certification.
+3. **Dataset documentation**: Datasheets record motivation, composition, collection, cleaning, uses, distribution, and maintenance (Gebru et al., 2021); Data Statements record language variety, speaker and annotator characteristics, and use limits (Bender & Friedman, 2018); Data Cards record provenance, representativeness, fairness, and use boundaries (Pushkarna et al., 2022); Croissant is machine-readable metadata (Akhtar et al., 2024); the model-side counterpart is the model card (Mitchell et al., 2019).
+4. **Quality dimensions and total survey error**: quality is evaluated along four categories — intrinsic, contextual, representational, and accessibility — and six dimensions: accuracy, completeness, consistency, timeliness, interpretability, and accessibility (Wang & Strong, 1996; Batini et al., 2009; Jain et al., 2020); total survey error = representation (sampling, coverage, nonresponse, adjustment) + measurement (questionnaire, respondent, interviewer, processing) (Groves & Lyberg, 2010), combined with the missingness mechanisms MCAR / MAR / MNAR (Rubin, 1976; Little & Rubin, 2019).
+5. **Construct validity and the “seven questions for a dataset”**: construct validity examines the nomological network and predictive relations (Cronbach & Meehl, 1955); the “seven questions for a dataset” compress an audit into seven questions — who made it, who is the sample, how are variables measured, how were data collected, labeled, and cleaned, which quality dimensions have evidence, what inferences can it support, and how can it be reproduced and cited (see the signature template in SKILL.md; Gebru et al., 2021; Groves & Lyberg, 2010; Wilkinson et al., 2016).
+6. **Data protection compliance (major jurisdictions)**: China: Personal Information Protection Law (PIPL, 2021) and Data Security Law (DSL, 2021); EU: GDPR (GDPR, 2016); UK: DPA 2018 and OGL 3.0 (DPA 2018, 2018; OGL 3.0, 2014); the US has no federal comprehensive privacy law, so look to sectoral laws such as HIPAA and state law CCPA (HIPAA, 1996; CCPA, 2018); Japan: APPI and PDL 1.0 (APPI, 2003; PDL 1.0, 2024); Hong Kong: PDPO and DATA.GOV.HK terms (PDPO, 1995; DATA.GOV.HK Terms, 2025). Rules are governed by the latest official texts; see `data-protection-by-region.md` for details.
 
-## 典型流程
+## Typical workflow
 
-1. **问题与用途**：写用途句——支持什么决定、对谁、不能用来说明什么；质量是「适合使用」(Wang & Strong, 1996)。
-2. **构念与数据规格**：分析单位、构念、变量定义与标度、标签空间、覆盖与粒度、许可 (Cronbach & Meehl, 1955; Stevens, 1946; Gebru et al., 2021)。
-3. **抽样与采集**：总体、抽样框、抽样 / 招募设计；数据获取路径与来源许可 (Groves & Lyberg, 2010; Roh et al., 2021)。
-4. **标注与清洗**：编码本预试、多标注者、一致性（kappa / alpha）、仲裁；去重、缺失机制、记录链接 (Cohen, 1960; Hayes & Krippendorff, 2007; Rubin, 1976)。
-5. **文档与版本**：Datasheets / Data Statements / Data Cards、版本快照、持久标识符、许可 (Gebru et al., 2021; Pushkarna et al., 2022; Starr et al., 2015)。
-6. **分析 / 建模**：先划分后预处理；按时间、空间、层级分组验证；缺失与权重写明；防泄漏 (Kaufman et al., 2012; Roberts et al., 2017; Kapoor & Narayanan, 2023)。
-7. **评价 / 审计**：质量维度逐维给证据、代表性、标签错误、基准效度与污染 (Wang & Strong, 1996; Shankar et al., 2017; Northcutt et al., 2021; Sainz et al., 2023)。
-8. **共享 / 归档 / 治理**：去标识或差分隐私、受控访问与许可、合规审查、归档与数据引用 (de Montjoye et al., 2013; Dwork & Roth, 2014; Wilkinson et al., 2016; Khatri & Brown, 2010)。
+1. **Question and purpose**: write a purpose sentence — what decision it supports, for whom, and what it cannot be used to claim; quality is “fitness for use” (Wang & Strong, 1996).
+2. **Construct and data spec**: unit of analysis, construct, variable definitions and scales, label space, coverage and granularity, license (Cronbach & Meehl, 1955; Stevens, 1946; Gebru et al., 2021).
+3. **Sampling and collection**: population, sampling frame, sampling/recruitment design; data access paths and source licenses (Groves & Lyberg, 2010; Roh et al., 2021).
+4. **Annotation and cleaning**: codebook pilot, multiple annotators, agreement (kappa / alpha), arbitration; deduplication, missingness mechanisms, record linkage (Cohen, 1960; Hayes & Krippendorff, 2007; Rubin, 1976).
+5. **Documentation and versioning**: Datasheets / Data Statements / Data Cards, version snapshots, persistent identifiers, licenses (Gebru et al., 2021; Pushkarna et al., 2022; Starr et al., 2015).
+6. **Analysis/modeling**: split before preprocessing; group validation by time, space, and hierarchy; state missingness and weights; prevent leakage (Kaufman et al., 2012; Roberts et al., 2017; Kapoor & Narayanan, 2023).
+7. **Evaluation/audit**: give evidence dimension by dimension on quality, representativeness, label errors, benchmark validity, and contamination (Wang & Strong, 1996; Shankar et al., 2017; Northcutt et al., 2021; Sainz et al., 2023).
+8. **Sharing/archiving/governance**: de-identification or differential privacy, controlled access and licenses, compliance review, archiving and data citation (de Montjoye et al., 2013; Dwork & Roth, 2014; Wilkinson et al., 2016; Khatri & Brown, 2010).
 
-## 常用数据
+## Common data
 
-| 数据类型 | 来源 / 例子 | 典型用途 | 主要局限 |
+| Data type | Sources / examples | Typical uses | Main limitations |
 |---|---|---|---|
-| 调查数据 | 普查、抽样调查、问卷、面板 | 推断总体、社会统计、政策评估 | 抽样 / 覆盖 / 无回答与测量误差；自报偏差 (Groves & Lyberg, 2010) |
-| 观测与实验数据 | 实测、对照实验、A/B 测试、田野观察 | 因果效应、机制验证 | 外部效度有限；实验条件与真实场景有差距【经验】 |
-| 行政记录 | 户籍、税务、医疗、登记、统计年鉴 | 全量覆盖、长期趋势、跨源链接 | 口径变化、部门壁垒、可及性；中国城市人口口径须统一 (Zhou & Ma, 2005) |
-| 传感器与遥感 | 物联网、手机信令、GPS、遥感影像、环境监测 | 实时监测、时空预测、环境制图 | 覆盖与校准偏差、误差传播、空间自相关 (Blondel et al., 2015; Heuvelink, 1998; Olofsson et al., 2014) |
-| 网络 / 文本 / 图像 | 社交媒体、网页、平台日志、众包、影像 | 行为研究、NLP / 视觉、舆情 | 平台选择偏差、样本不代表总体、同意与隐私 (Olteanu et al., 2019; Torralba & Efros, 2011) |
-| 模拟与合成数据 | 仿真、多主体模型、生成模型、合成样本 | 稀缺场景、隐私保护、压力测试 | 模拟假设决定结论；合成数据的偏差与效用需单独评估【经验】 |
-| AI 语料与基准 | 预训练语料（The Pile、Dolma、LAION-5B）、标注集（ImageNet、COCO、SQuAD、MMLU）、榜单 | 训练与评测模型、比较能力 | 许可与版权、污染、饱和、标签错误、代表性 (Gao et al., 2021; Soldaini et al., 2024; Sainz et al., 2023; Northcutt et al., 2021) |
-| 城市与地理空间数据 | 普查区 / 网格、POI、手机信令、轨迹、OSM、街景、地图 | 城市计算、可达性、空间统计、制图 | MAUP、坐标系、边界与标准版图、位置隐私、更新滞后 (Openshaw, 1984; de Montjoye et al., 2013; 自然资源部, 2023) |
+| Survey data | Censuses, sample surveys, questionnaires, panels | Population inference, social statistics, policy evaluation | Sampling/coverage/nonresponse and measurement error; self-report bias (Groves & Lyberg, 2010) |
+| Observational and experimental data | Field measurements, controlled experiments, A/B tests, field observation | Causal effects, mechanism validation | Limited external validity; gap between experimental conditions and real settings [Experience] |
+| Administrative records | Household registration, tax, health care, registries, statistical yearbooks | Full coverage, long-run trends, cross-source linkage | Definition changes, agency silos, accessibility; Chinese city population definitions must be harmonized (Zhou & Ma, 2005) |
+| Sensors and remote sensing | IoT, mobile phone signaling, GPS, remote sensing imagery, environmental monitoring | Real-time monitoring, spatiotemporal prediction, environmental mapping | Coverage and calibration bias, error propagation, spatial autocorrelation (Blondel et al., 2015; Heuvelink, 1998; Olofsson et al., 2014) |
+| Web/text/image | Social media, web pages, platform logs, crowdsourcing, imagery | Behavioral research, NLP/vision, public opinion | Platform selection bias, samples not representative of the population, consent and privacy (Olteanu et al., 2019; Torralba & Efros, 2011) |
+| Simulation and synthetic data | Simulation, agent-based models, generative models, synthetic samples | Rare scenarios, privacy protection, stress testing | Simulation assumptions drive conclusions; the bias and utility of synthetic data must be evaluated separately [Experience] |
+| AI corpora and benchmarks | Pretraining corpora (The Pile, Dolma, LAION-5B), annotated sets (ImageNet, COCO, SQuAD, MMLU), leaderboards | Training and evaluating models, comparing capabilities | Licensing and copyright, contamination, saturation, label errors, representativeness (Gao et al., 2021; Soldaini et al., 2024; Sainz et al., 2023; Northcutt et al., 2021) |
+| Urban and geospatial data | Census tracts/grids, POI, mobile phone signaling, trajectories, OSM, street view, maps | Urban computing, accessibility, spatial statistics, mapping | MAUP, coordinate systems, boundaries and the standard territorial map, location privacy, updating lag (Openshaw, 1984; de Montjoye et al., 2013; MNR, 2023) |
 
-## 常用方法
+## Common methods
 
-| 方法族 | 何时用 | 代表做法 | 局限 |
+| Method family | When to use | Representative practice | Limitations |
 |---|---|---|---|
-| 抽样调查 | 要从样本推总体 | 概率抽样、分层、加权、无回答调整、总调查误差评估 (Groves & Lyberg, 2010) | 非概率样本不能直接外推；成本高 |
-| 测量效度 | 定义变量、选指标、评公平性 | 构念 / 内容 / 收敛效度、标度检查、信度（kappa / alpha）(Cronbach & Meehl, 1955; Stevens, 1946; Jacobs & Wallach, 2021; Cohen, 1960) | 效度检验依赖理论；信度 ≠ 效度 |
-| 探索性数据分析 | 初看分布、异常与模式 | 可视化、汇总统计、迭代假设 (Tukey, 1962; Drucker, 2011) | 探索发现须与验证分开；多重比较与研究者自由度 (Simmons et al., 2011; Gelman & Loken, 2014) |
-| 统计推断 | 估计效应、检验、量化不确定性 | 估计与置信区间、假设检验、回归、贝叶斯与频率推断 (Hand, 2008; Donoho, 2017) | 依赖模型假设与抽样设计；p-hacking 与可复现危机 (Open Science Collaboration, 2015) |
-| 机器学习 / 深度学习 | 预测、分类、生成、模式识别 | 训练 / 验证 / 测试划分、交叉验证、正则化、缩放律 (Roberts et al., 2017; Kaplan et al., 2020) | 泄漏、过拟合、数据依赖；基准分数不等于能力 (Kapoor & Narayanan, 2023; Northcutt et al., 2021) |
-| 因果推断 | 问「有没有因果效应、多大」 | 实验与准实验（双重差分、工具变量、断点、合成控制）【经验】 | 识别假设不可检验；观察数据有混杂（如网络中的同质性与传染）(Shalizi & Thomas, 2011) |
-| 数据审计 / 质量评估 | 验收、审计一个数据集 | 七问、质量维度逐项、代表性抽样核查、标签错误估计、文档比对 (Wang & Strong, 1996; Gebru et al., 2021; Northcutt et al., 2021; Jain et al., 2020) | 只能按证据给边界；错误率为估计；文档是自报 |
-| 基准评测 | 比较模型或系统能力 | 固定测试集、多任务、分层报告、污染检测、动态评测 (Wang et al., 2018; Hendrycks et al., 2020; Sainz et al., 2023; Kiela et al., 2021) | 饱和、污染、构念效度、对测试集适应 |
-| 数据保护影响评估（DPIA）与合规审查 | 涉个人数据、敏感数据、跨境或公开地图 | 分类分级、合法性基础、目的限制与最小必要、风险评估、许可核对 (GDPR, 2016; 个人信息保护法, 2021; 数据安全法, 2021; 国务院, 2015) | 法规因法域与修订而异；非法律意见；合规 ≠ 伦理 |
+| Sampling surveys | To infer a population from a sample | Probability sampling, stratification, weighting, nonresponse adjustment, total survey error assessment (Groves & Lyberg, 2010) | Non-probability samples cannot be extrapolated directly; costly |
+| Measurement validity | Defining variables, choosing metrics, evaluating fairness | Construct/content/convergent validity, scale checks, reliability (kappa / alpha) (Cronbach & Meehl, 1955; Stevens, 1946; Jacobs & Wallach, 2021; Cohen, 1960) | Validity testing depends on theory; reliability ≠ validity |
+| Exploratory data analysis | First look at distributions, outliers, and patterns | Visualization, summary statistics, iterative hypotheses (Tukey, 1962; Drucker, 2011) | Exploratory findings must be separated from confirmation; multiple comparisons and researcher degrees of freedom (Simmons et al., 2011; Gelman & Loken, 2014) |
+| Statistical inference | Estimating effects, testing, quantifying uncertainty | Estimation and confidence intervals, hypothesis tests, regression, Bayesian and frequentist inference (Hand, 2008; Donoho, 2017) | Depends on model assumptions and sampling design; p-hacking and the reproducibility crisis (Open Science Collaboration, 2015) |
+| Machine learning / deep learning | Prediction, classification, generation, pattern recognition | Train/validation/test splits, cross-validation, regularization, scaling laws (Roberts et al., 2017; Kaplan et al., 2020) | Leakage, overfitting, data dependence; benchmark scores are not capability (Kapoor & Narayanan, 2023; Northcutt et al., 2021) |
+| Causal inference | Asking “is there a causal effect, and how large?” | Experiments and quasi-experiments (difference-in-differences, instrumental variables, regression discontinuity, synthetic control) [Experience] | Identification assumptions are untestable; observational data contain confounding (e.g., homophily and contagion in networks) (Shalizi & Thomas, 2011) |
+| Data audit / quality assessment | Accepting or auditing a dataset | Seven questions, quality dimensions item by item, representative sampling checks, label-error estimation, documentation comparison (Wang & Strong, 1996; Gebru et al., 2021; Northcutt et al., 2021; Jain et al., 2020) | Can only state boundaries based on evidence; error rates are estimates; documentation is self-reported |
+| Benchmark evaluation | Comparing model or system capabilities | Fixed test sets, multiple tasks, stratified reporting, contamination detection, dynamic evaluation (Wang et al., 2018; Hendrycks et al., 2020; Sainz et al., 2023; Kiela et al., 2021) | Saturation, contamination, construct validity, adaptation to the test set |
+| Data protection impact assessment (DPIA) and compliance review | Involving personal data, sensitive data, cross-border transfer, or public maps | Classification and grading, legal basis, purpose limitation and data minimization, risk assessment, license checks (GDPR, 2016; PIPL, 2021; DSL, 2021; State Council, 2015) | Rules vary by jurisdiction and revision; not legal advice; compliance ≠ ethics |
 
-## 数据处理
+## Data processing
 
-| 环节 | 做什么 | 要点 / 依据 |
+| Stage | What is done | Key points / basis |
 |---|---|---|
-| 清洗与去重 | 异常值、重复记录、格式与编码错误 | 规则与阈值留痕；清洗决策属研究者自由度 (Simmons et al., 2011; Gitelman, 2013) |
-| 缺失处理 | 删除、完整案例、加权、多重插补、似然与贝叶斯 | 先判机制 MCAR / MAR / MNAR；MNAR 需敏感性分析 (Rubin, 1976; Little & Rubin, 2019) |
-| 标准化与口径统一 | 统一单位、分类、地理单元、时间口径 | 口径变化会造成假差异；中国城市人口先统一市辖区 / 常住等口径 (Zhou & Ma, 2005)；标度决定运算 (Stevens, 1946) |
-| 记录链接与实体解析 | 跨源匹配个体、机构、地点 | 匹配误差与漏配；链接后的数据仍是个人信息，注意合规【经验】 |
-| 标注与标注一致性 | 编码本、多标注者、冗余、仲裁、一致性指标 | kappa / alpha 只说明一致；多解性是数据固有属性 (Cohen, 1960; Hayes & Krippendorff, 2007; Plank, 2022)；众包需冗余与质控 (Snow et al., 2008) |
-| 增强与合成 | 数据增强、生成 / 合成样本、合成少数类 | 可补稀缺与隐私，但会引入新偏差；长尾稀有类仍需被记住 (Feldman, 2020) |
-| 脱敏 / 去标识 / 差分隐私 | 删直接标识、假名化、粗化、加噪、合成 | 去标识 ≠ 匿名，轨迹 4 个时空点可重识别约 95% (de Montjoye et al., 2013)；差分隐私有可证明保证但需权衡效用 (Dwork & Roth, 2014) |
-| 版本快照 | 版本号、快照日期、变更记录、持久标识符 | 标注与划分会更新；只存 URL 会失效 (Lin et al., 2014; Schuhmann et al., 2022; Starr et al., 2015) |
+| Cleaning and deduplication | Outliers, duplicate records, format and coding errors | Keep an audit trail of rules and thresholds; cleaning decisions are researcher degrees of freedom (Simmons et al., 2011; Gitelman, 2013) |
+| Missing-data handling | Deletion, complete cases, weighting, multiple imputation, likelihood and Bayesian methods | Determine the mechanism first: MCAR / MAR / MNAR; MNAR requires sensitivity analysis (Rubin, 1976; Little & Rubin, 2019) |
+| Standardization and harmonization of definitions | Unify units, classifications, geographic units, and temporal definitions | Definition changes create spurious differences; for Chinese city population, first harmonize municipal districts vs. permanent resident population (Zhou & Ma, 2005); scale determines admissible operations (Stevens, 1946) |
+| Record linkage and entity resolution | Matching individuals, institutions, places across sources | Matching error and missed matches; linked data are still personal information, so check compliance [Experience] |
+| Annotation and annotation agreement | Codebooks, multiple annotators, redundancy, arbitration, agreement metrics | kappa / alpha show agreement only; variation is inherent to the data (Cohen, 1960; Hayes & Krippendorff, 2007; Plank, 2022); crowdsourcing requires redundancy and quality control (Snow et al., 2008) |
+| Augmentation and synthesis | Data augmentation, generative/synthetic samples, synthetic minority classes | Can fill scarcity and privacy gaps but introduce new bias; long-tail rare classes still need to be remembered (Feldman, 2020) |
+| De-identification / pseudonymization / differential privacy | Removing direct identifiers, pseudonymization, coarsening, noise addition, synthesis | De-identification ≠ anonymity; four spatiotemporal points re-identify about 95% of trajectories (de Montjoye et al., 2013); differential privacy gives provable guarantees but trades off utility (Dwork & Roth, 2014) |
+| Version snapshots | Version numbers, snapshot dates, change logs, persistent identifiers | Annotations and splits get updated; storing only a URL will break (Lin et al., 2014; Schuhmann et al., 2022; Starr et al., 2015) |
 
-## 评价指标
+## Evaluation metrics
 
-| 指标 | 衡量什么 | 注意 |
+| Metric | What it measures | Caveats |
 |---|---|---|
-| 质量维度（完整 / 准确 / 一致 / 时效 / 可追溯 / 可访问） | 数据是否「适合使用」 | 权重随任务变；逐维给证据，不报单一总分 (Wang & Strong, 1996; Batini et al., 2009; Jain et al., 2020) |
-| 覆盖与代表性 | 样本覆盖了谁、漏了谁 | 按地区、群体、场景分层报告；大样本不消除覆盖偏差 (Groves & Lyberg, 2010; Shankar et al., 2017; Torralba & Efros, 2011) |
-| 标注一致性与标签错误 | 标注者间一致性、标签错误比例 | 一致性 ≠ 正确；标签错误改变排名；多解性是信号 (Cohen, 1960; Northcutt et al., 2021; Plank, 2022) |
-| 基准分数 | 模型在测试集上的任务表现 | 看构念覆盖、污染、饱和与版本；不等于真实能力 (Hendrycks et al., 2020; Sainz et al., 2023; Kiela et al., 2021) |
-| 公平性指标 | 不同子群的误差与机会差异 | 指标互相冲突，选指标是价值判断；用效度检验 (Mehrabi et al., 2022; Jacobs & Wallach, 2021) |
-| 可复现性 | 别人能否复现数据、结果与推断 | 分方法、结果、推断三层；需数据、代码、版本、环境与文档 (Goodman et al., 2016; Wilkinson et al., 2016; Munafò et al., 2017) |
-| FAIR 符合度 | 可发现、可访问、可互操作、可复用 | 原则不是认证；查持久标识、元数据、开放许可与溯源 (Wilkinson et al., 2016; Starr et al., 2015) |
-| 合规与许可 | 合法性基础、目的限制、跨境、许可义务 | 按法域与用途逐项核对；法规会修订；不构成法律意见 (GDPR, 2016; 个人信息保护法, 2021; 数据安全法, 2021; OGL 3.0, 2014) |
+| Quality dimensions (complete / accurate / consistent / timely / traceable / accessible) | Whether the data are “fit for use” | Weights vary by task; give evidence per dimension, not a single total score (Wang & Strong, 1996; Batini et al., 2009; Jain et al., 2020) |
+| Coverage and representativeness | Whom the sample covers and whom it misses | Report stratified by region, group, and setting; large samples do not remove coverage bias (Groves & Lyberg, 2010; Shankar et al., 2017; Torralba & Efros, 2011) |
+| Annotation agreement and label errors | Inter-annotator agreement, share of label errors | Agreement ≠ correctness; label errors change rankings; variation is a signal (Cohen, 1960; Northcutt et al., 2021; Plank, 2022) |
+| Benchmark scores | Task performance of a model on a test set | Check construct coverage, contamination, saturation, and version; not equal to real capability (Hendrycks et al., 2020; Sainz et al., 2023; Kiela et al., 2021) |
+| Fairness metrics | Differences in error and opportunity across subgroups | Metrics conflict; choosing a metric is a value judgment; use validity testing (Mehrabi et al., 2022; Jacobs & Wallach, 2021) |
+| Reproducibility | Whether others can reproduce the data, results, and inferences | Three layers — methods, results, inference; requires data, code, versions, environment, and documentation (Goodman et al., 2016; Wilkinson et al., 2016; Munafò et al., 2017) |
+| FAIR compliance | Findable, accessible, interoperable, reusable | A principle, not a certification; check persistent identifiers, metadata, open licenses, and provenance (Wilkinson et al., 2016; Starr et al., 2015) |
+| Compliance and licenses | Legal basis, purpose limitation, cross-border transfer, license obligations | Check item by item by jurisdiction and use; rules are amended; not legal advice (GDPR, 2016; PIPL, 2021; DSL, 2021; OGL 3.0, 2014) |
 
-## 常见误区
+## Common misconceptions
 
-| 常见说法 | 学科内怎么看 | 依据 |
+| Common claim | How the field sees it | Basis |
 |---|---|---|
-| 数据研究就是跑模型、堆数据 | 先定构念、抽样与质量边界；模型常不是瓶颈 | (Cronbach & Meehl, 1955; Sambasivan et al., 2021) |
-| 数据是客观的，拿来就能用 | 采集、标注、清洗每一步都是选择 | (Gitelman, 2013; Kitchin, 2014a) |
-| 样本大就代表总体 | 覆盖、无回答与测量误差不因 n 大消失 | (Groves & Lyberg, 2010; Torralba & Efros, 2011) |
-| 标注一致就说明标对了 | 一致性只说明一致，不等于正确或有效 | (Cohen, 1960; Hayes & Krippendorff, 2007) |
-| 离线分数高，模型就能用 | 查泄漏：预处理、划分、时间 / 空间 / 个体信息 | (Kaufman et al., 2012; Kapoor & Narayanan, 2023) |
-| 数据越多越好 | 边际收益递减；质量、覆盖与算力匹配更关键 | (Kaplan et al., 2020; Hoffmann et al., 2022; Muennighoff et al., 2023) |
-| 合规审过就能共享 | 去标识 ≠ 匿名；伦理与许可是另一层 | (de Montjoye et al., 2013; Floridi & Taddeo, 2016) |
-| 数据集文档是形式 | 文档决定复用与误用，但它是自报，需抽查 | (Gebru et al., 2021; Pushkarna et al., 2022) |
+| Data research is just running models and piling up data | Define the construct, sampling, and quality boundaries first; the model is often not the bottleneck | (Cronbach & Meehl, 1955; Sambasivan et al., 2021) |
+| Data are objective and ready to use | Collection, annotation, and cleaning are choices at every step | (Gitelman, 2013; Kitchin, 2014a) |
+| A large sample represents the population | Coverage, nonresponse, and measurement error do not vanish as n grows | (Groves & Lyberg, 2010; Torralba & Efros, 2011) |
+| High annotation agreement means the labels are right | Agreement shows agreement only, not correctness or validity | (Cohen, 1960; Hayes & Krippendorff, 2007) |
+| A high offline score means the model is usable | Check for leakage: preprocessing, splits, temporal/spatial/individual information | (Kaufman et al., 2012; Kapoor & Narayanan, 2023) |
+| More data is always better | Marginal returns diminish; quality, coverage, and compute fit matter more | (Kaplan et al., 2020; Hoffmann et al., 2022; Muennighoff et al., 2023) |
+| Once compliance is approved, the data can be shared | De-identification ≠ anonymity; ethics and licenses are another layer | (de Montjoye et al., 2013; Floridi & Taddeo, 2016) |
+| Dataset documentation is a formality | Documentation decides reuse and misuse, but it is self-reported and needs spot checks | (Gebru et al., 2021; Pushkarna et al., 2022) |
 
-## 争议与前沿
+## Controversies and frontiers
 
-1. **静态基准 vs 动态与污染检测**：固定考卷便于比较，但会饱和、污染与过拟合；动态收集与逐基准污染检测仍在发展 (Kiela et al., 2021; Sainz et al., 2023)。
-2. **人类标签多解性**：是抹平成分歧（唯一金标准 + 一致性），还是显式建模标注分布 (Plank, 2022)；后者尚无统一方法。
-3. **「N=all、相关即够」vs 统计抽样与误差框架**：商业话语被统计与社会科学广泛批评 (Mayer-Schönberger & Cukier, 2013; Groves & Lyberg, 2010)；非概率大数据如何校准仍是前沿。
-4. **合成数据与数据墙**：数据受限时重复训练收益递减，优先级回到质量与去重 (Muennighoff et al., 2023)；合成数据能否替代真实数据、如何审计其中偏差，属初步证据。
-5. **范式整合**：data-centric AI 问流程与性能，批判数据研究与数据正义问权力与谁被排除 (Zha et al., 2023; D'Ignazio & Klein, 2020)；把正义与治理指标写进数据规格仍在探索【经验】。
+1. **Static benchmarks vs. dynamic evaluation and contamination detection**: fixed exams are comparable but saturate, get contaminated, and get overfit; dynamic collection and per-benchmark contamination detection are still developing (Kiela et al., 2021; Sainz et al., 2023).
+2. **Variation in human labels**: flatten it into consensus (single gold standard + agreement) or explicitly model the annotation distribution (Plank, 2022); the latter has no unified method.
+3. **“N=all, correlation is enough” vs. statistical sampling and error frameworks**: the business rhetoric has been widely criticized by statistics and the social sciences (Mayer-Schönberger & Cukier, 2013; Groves & Lyberg, 2010); how to calibrate non-probability big data remains a frontier.
+4. **Synthetic data and the data wall**: when data are limited, repeated training has diminishing returns and priority returns to quality and deduplication (Muennighoff et al., 2023); whether synthetic data can replace real data and how to audit its bias remain preliminary evidence.
+5. **Paradigm integration**: data-centric AI asks about process and performance, while critical data studies and data justice ask about power and who is excluded (Zha et al., 2023; D'Ignazio & Klein, 2020); writing justice and governance metrics into the data spec is still exploratory [Experience].
 
-## 引用边界
+## Citation boundaries
 
-- Mayer-Schönberger & Cukier (2013)：面向商业与公众的论点式著作，「N=all」「相关即够」被大量统计与社会科学文献批评，不可当作方法论依据。
-- Stevens (1946)：四种标度的划分后来受到批评，不能机械套用。
-- Cronbach & Meehl (1955)：心理测验的经典框架，不涉及机器学习基准；概念依据，不是操作手册。
-- Groves & Lyberg (2010)：以传统抽样调查为主，不直接处理大数据与非概率样本的误差；概念性评估而非数值校正。
-- Wang & Strong (1996)：基于信息系统用户问卷，维度权重随任务而变；不是自动化质量度量方法。
-- Batini et al. (2009)：偏信息系统与数据库、止于 2010 年前；不涉及机器学习标签质量与基准评估。
-- Jain et al. (2020)：KDD 2020 教程短文（2 页），概览性综述而非实证评估；指标与阈值需按任务设计。
-- Roh et al. (2021)：数据管理与机器学习交叉视角的综述，覆盖到 2019 年前后的技术；不提供统一质量度量或合规条款。
-- Paullada et al. (2021)、Zha et al. (2023)：分别以视觉与 NLP、data-centric AI 为主；Zha et al. (2023) 缺统一实验基准，所引性能数字不可直接比较。
-- Gebru et al. (2021)、Bender & Friedman (2018)、Pushkarna et al. (2022)：文档模板与流程主张，不保证内容真实完整。
-- Wilkinson et al. (2016)、Carroll et al. (2020)：原则性框架，不是合规标准或认证；CARE 面向原住民数据治理。
-- de Montjoye et al. (2013)：单一国家手机数据；4 个点的结论依赖数据的时空分辨率。
-- Torralba & Efros (2011)：基于 2010 年前后的视觉数据集，不能直接量化今天大规模数据集的偏差。
-- 法规类（GDPR, 2016; 个人信息保护法, 2021; 数据安全法, 2021; DPA 2018, 2018; CCPA, 2018; HIPAA, 1996; APPI, 2003; PDL 1.0, 2024; PDPO, 1995; OGL 3.0, 2014; DATA.GOV.HK Terms, 2025）均为概览性转述，以官方最新文本为准，不构成法律意见。
+- Mayer-Schönberger & Cukier (2013): an argumentative book for business and the public; “N=all” and “correlation is enough” have been widely criticized in statistics and the social sciences and cannot be used as a methodological basis.
+- Stevens (1946): the four-scale classification has since been criticized and cannot be applied mechanically.
+- Cronbach & Meehl (1955): a classic framework for psychological testing, not covering machine-learning benchmarks; a conceptual basis, not an operations manual.
+- Groves & Lyberg (2010): focused on traditional sample surveys, not directly addressing error in big data and non-probability samples; a conceptual assessment, not numerical correction.
+- Wang & Strong (1996): based on questionnaires of information-system users; dimension weights vary by task; not an automated quality measurement method.
+- Batini et al. (2009): oriented to information systems and databases and stopping before 2010; does not cover machine-learning label quality or benchmark evaluation.
+- Jain et al. (2020): a 2-page KDD 2020 tutorial paper, an overview rather than an empirical evaluation; metrics and thresholds need to be designed per task.
+- Roh et al. (2021): a review from the intersection of data management and machine learning, covering technology up to around 2019; does not provide unified quality metrics or compliance clauses.
+- Paullada et al. (2021), Zha et al. (2023): focused respectively on vision and NLP, and on data-centric AI; Zha et al. (2023) lack a unified experimental benchmark, so the performance numbers they cite are not directly comparable.
+- Gebru et al. (2021), Bender & Friedman (2018), Pushkarna et al. (2022): documentation templates and process claims; do not guarantee truthful or complete content.
+- Wilkinson et al. (2016), Carroll et al. (2020): principled frameworks, not compliance standards or certifications; CARE is for Indigenous data governance.
+- de Montjoye et al. (2013): mobile phone data from a single country; the four-point result depends on the data's spatiotemporal resolution.
+- Torralba & Efros (2011): based on vision datasets from around 2010; cannot directly quantify the bias of today's large-scale datasets.
+- Regulatory sources (GDPR, 2016; PIPL, 2021; DSL, 2021; DPA 2018, 2018; CCPA, 2018; HIPAA, 1996; APPI, 2003; PDL 1.0, 2024; PDPO, 1995; OGL 3.0, 2014; DATA.GOV.HK Terms, 2025) are overview paraphrases; the latest official texts govern, and nothing here is legal advice.

@@ -1,42 +1,41 @@
 # Think in Data
 
-像数据科学家、统计学家与数据治理研究者一样思考并回答问题的 skill。
+A skill for thinking and answering like a data scientist, statistician, and data-governance researcher.
 
-用数据思维、测量与构念效度、抽样与代表性、数据质量、数据集构建与评估、数据偏差与局限、数据伦理与主要国家/地区的数据保护与使用规则等领域的经典理论、
-学科常识、共识与争议，给出观点、建议和常见做法——每条有文献依据的判断都带 APA 第 7 版引用，文末列参考文献。
-只转述文献，不放原文全文。
+It draws on classic theory, disciplinary common knowledge, consensus, and debates in data thinking, measurement and construct validity, sampling and representativeness, data quality, dataset construction and evaluation, data bias and limitations, and data ethics plus the data protection and use rules of major countries and regions to give judgments, recommendations, and common practice — every claim backed by a cited source carries an APA 7th edition citation, with a reference list at the end.
+It paraphrases the literature only and does not reproduce full texts.
 
-> 在线预览：<https://mappedinfo.github.io/think-series/think-in-data/> · 系列站：<https://mappedinfo.github.io/think-series/>
+> Online preview: <https://mappedinfo.github.io/think-series/think-in-data/> · Series site: <https://mappedinfo.github.io/think-series/>
 
-## 内容
+## Contents
 
-| 文件 | 说明 |
+| File | Description |
 |---|---|
-| `SKILL.md` | 入口：数据看世界的方式、研究范式与学科地图、核心概念速查、常见误区、**招牌模板「数据集七问」**、常见做法、回答流程、引用规则、路由表 |
-| `references/<主题>.md` | 13 个主题文件（见下） |
-| `references/references.md` | 参考文献表（124 条，APA 第 7 版） |
-| `references/source-notes.md` | 要点卡：短引用 → 主张转述 → 引用边界 |
-| `references/sources.json` | 文献元数据快照（Crossref / DataCite / 官方文件与书页核对） |
-| `scripts/build_references.py` | 文献入库、生成与核对脚本 |
+| `SKILL.md` | Entry point: how data sees the world, research paradigms and the disciplinary map, core concepts at a glance, common misconceptions, **signature template “the seven questions for a dataset”**, common practice, answer workflow, citation rules, routing table |
+| `references/<topic>.md` | 13 topic files (see below) |
+| `references/references.md` | Reference list (124 entries, APA 7th edition) |
+| `references/source-notes.md` | Key-point cards: short citation → paraphrase of the claim → citation boundary |
+| `references/sources.json` | Snapshot of bibliographic metadata (verified against Crossref / DataCite / official documents and book pages) |
+| `scripts/build_references.py` | Script for adding, generating, and checking references |
 
-主题文件：`research-paradigms` · `data-thinking-foundations` · `dataset-construction` · `dataset-evaluation` ·
+Topic files: `research-paradigms` · `data-thinking-foundations` · `dataset-construction` · `dataset-evaluation` ·
 `data-quantity-vs-quality` · `data-limitations-and-bias` · `ai-data-and-benchmarks` · `urban-data` · `geoai-data-and-china` ·
 `research-data-reproducibility` · `complexity-network-data` · `data-ethics-and-governance` · `data-protection-by-region`
 
-## 使用
+## Usage
 
-把本目录放到 ZCode 的 skill 目录（如 `~/.zcode/skills/think-in-data/`）即可被自动发现；
-也可以直接让 agent 读 `SKILL.md` 并按其中的路由表查阅 `references/`。
+Drop this directory into ZCode's skill directory (e.g. `~/.zcode/skills/think-in-data/`) and it will be discovered automatically;
+or just point an agent at `SKILL.md` and have it consult `references/` via the routing table inside.
 
-## 维护
+## Maintenance
 
-文献表不手改。增删文献走 `scripts/build_references.py`：
+The reference list is not edited by hand. Add or remove references through `scripts/build_references.py`:
 
 ```
-python scripts/build_references.py search "…"     # Crossref 检索
+python scripts/build_references.py search "…"     # Crossref search
 python scripts/build_references.py add DOI --author … --year … --expect "…" --theme "…" --note "…" --caveat "…"
-python scripts/build_references.py build          # 重新生成 references.md 与 source-notes.md
-python scripts/build_references.py check          # 核对正文引用
+python scripts/build_references.py build          # regenerate references.md and source-notes.md
+python scripts/build_references.py check          # verify in-text citations
 ```
 
 ## License
